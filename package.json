@@ -1,7 +1,7 @@
 {
   "name": "email",
   "displayName": "Email",
-  "description": "Feature-rich email support for VS Code and Open VSX",
+  "description": "Feature-rich email support for Visual Studio Code and Open VSX",
   "version": "0.1.0",
   "publisher": "mariozaizar",
   "icon": "images/icon.png",

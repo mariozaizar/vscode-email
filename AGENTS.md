@@ -16,8 +16,8 @@ This document provides operational context, technical constraints, verification 
 ## 2. Technical Guidelines & Constraints for Agents
 
 ### Scope Naming
-- Strictly follow standard TextMate / VS Code scope naming conventions (`keyword.other.eml`, `constant.numeric.ip-address.*`, `comment.block.eml`, `markup.underline.link.*`, `entity.name.tag.header.eml`).
-- Do not invent non-standard top-level scopes; VS Code color themes depend on standard hierarchical scope prefixes across light, dark, and high-contrast themes.
+- Strictly follow standard TextMate / Visual Studio Code scope naming conventions (`keyword.other.eml`, `constant.numeric.ip-address.*`, `comment.block.eml`, `markup.underline.link.*`, `entity.name.tag.header.eml`).
+- Do not invent non-standard top-level scopes; Visual Studio Code color themes depend on standard hierarchical scope prefixes across light, dark, and high-contrast themes.
 
 ### Regular Expressions & ReDoS Guardrails
 - Avoid unbounded quantifier nesting (`(?:a+)+`) or ambiguous overlapping regex branches that can cause catastrophic backtracking in Oniguruma (TextMate grammar) or V8 (TypeScript).
@@ -25,7 +25,7 @@ This document provides operational context, technical constraints, verification 
 - Cap header scanning on large `.eml` files so multi-MB Base64 attachments never stall the extension host.
 
 ### Security & Escaping
-- Always escape untrusted email header values (`Subject`, `From`, `To`, `Received`, etc.) before rendering in VS Code `MarkdownString` hovers (`isTrusted = false` unless strictly scoped) or generated Markdown/Mermaid reports.
+- Always escape untrusted email header values (`Subject`, `From`, `To`, `Received`, etc.) before rendering in Visual Studio Code `MarkdownString` hovers (`isTrusted = false` unless strictly scoped) or generated Markdown/Mermaid reports.
 - Never allow raw HTML, tracking-pixel images, or code-fence breakouts (` ``` `) from untrusted email input.
 
 ### Whitespace & Formatting

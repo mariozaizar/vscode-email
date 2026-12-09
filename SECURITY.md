@@ -8,7 +8,7 @@ Security fixes and regular updates are provided for the latest release line.
 
 | Version | Supported          | Notes                                              |
 | ------- | ------------------ | -------------------------------------------------- |
-| `0.x`   | :white_check_mark: | Active initial development line (VS Code extension) |
+| `0.x`   | :white_check_mark: | Active initial development line (Visual Studio Code extension) |
 
 ## Reporting a Vulnerability
 
@@ -37,7 +37,7 @@ To help us reproduce and resolve the issue quickly, please include:
 
 - **Type of vulnerability**: e.g., ReDoS, hover/report injection, unsafe file export, or workflow issue.
 - **Proof of Concept**: A minimal sanitized `.eml` file or steps to reproduce.
-- **Environment**: Operating system (macOS, Linux, Windows), VS Code version, and extension version.
+- **Environment**: Operating system (macOS, Linux, Windows), Visual Studio Code version, and extension version.
 - **Impact**: A brief description of what an attacker could achieve.
 - **Suggested Fix**: Any proposed patch or mitigation, if known.
 

@@ -2,7 +2,7 @@
 
 ## Visual Studio Code Marketplace & Open VSX
 
-`vscode-email` targets both the Visual Studio Code Marketplace and the [Open VSX Registry](https://open-vsx.org/) (for VSCodium, Cursor, Windsurf, Antigravity, and other VS Code forks) using the exact same `.vsix` package:
+`vscode-email` targets both the Visual Studio Code Marketplace and the [Open VSX Registry](https://open-vsx.org/) (for VSCodium, Cursor, Windsurf, Antigravity, and other Visual Studio Code forks) using the exact same `.vsix` package:
 
 1. Open your editor and go to the Extensions view (`Cmd+Shift+X` on macOS / `Ctrl+Shift+X` on Windows & Linux).
 2. Search for **Email** (`mariozaizar.email`) and click **Install**.
@@ -16,16 +16,16 @@
    npm install
    npm run compile
    ```
-2. Press **`F5`** inside VS Code (or a compatible fork) to launch an Extension Development Host window pre-opened to `tests/fixtures/emails/`.
+2. Press **`F5`** inside Visual Studio Code (or a compatible fork) to launch an Extension Development Host window pre-opened to `tests/fixtures/emails/`.
 3. Alternatively, symlink the local repository directly into your editor's extensions folder:
    ```bash
-   ./scripts/link_vscode.sh          # VS Code (~/.vscode/extensions)
-   ./scripts/link_vscode.sh --all    # VS Code + installed forks (VSCodium, Cursor, Windsurf, Antigravity)
+   ./scripts/link_vscode.sh            # Visual Studio Code (~/.vscode/extensions)
+   ./scripts/link_vscode.sh cursor     # Or pass a fork: codium, cursor, windsurf, antigravity
    ```
 
 ## Installing from a `.vsix` Package
 
-Build the `.vsix` locally and install it into VS Code or any compatible fork:
+Build the `.vsix` locally and install it into Visual Studio Code or any compatible fork:
 
 ```bash
 npm run vsix

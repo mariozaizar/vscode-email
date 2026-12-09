@@ -1,6 +1,6 @@
 # <img src="images/icon.png" alt="Email extension icon" width="36" height="36" align="top"> vscode-email
 
-Feature-rich email support for [VS Code](https://code.visualstudio.com/) and [Open VSX](https://open-vsx.org/) (VSCodium, Cursor, Windsurf, Antigravity), built on open RFC standards.
+Feature-rich email support for [Visual Studio Code](https://code.visualstudio.com/) and [Open VSX](https://open-vsx.org/) (VSCodium, Cursor, Windsurf, Antigravity), built on open RFC standards.
 
 ![vscode-email preview](.github/social.png)
 

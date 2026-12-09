@@ -4,7 +4,7 @@ const production = process.argv.includes('--production');
 const watch = process.argv.includes('--watch');
 
 /**
- * Emits markers consumed by the VS Code `$esbuild-watch` problem matcher.
+ * Emits markers consumed by the Visual Studio Code `$esbuild-watch` problem matcher.
  * @type {import('esbuild').Plugin}
  */
 const esbuildProblemMatcherPlugin = {

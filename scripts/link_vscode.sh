@@ -7,10 +7,10 @@ EXT_VERSION="$(node -p "require('${REPO_ROOT}/package.json').version")"
 
 usage() {
   cat <<'EOF'
-Usage: ./scripts/link_vscode.sh [--target <editor> | --all] [--unlink]
+Usage: ./scripts/link_vscode.sh [editor] [--unlink]
 
 Symlinks this repository into your editor's local extensions directory and
-registers it in extensions.json (required by VS Code >= 1.75 and forks).
+registers it in extensions.json (required by Visual Studio Code >= 1.75 and forks).
 
 Targets:
   vscode       ~/.vscode/extensions (default)
@@ -18,10 +18,10 @@ Targets:
   cursor       ~/.cursor/extensions
   windsurf     ~/.windsurf/extensions
   antigravity  ~/.antigravity/extensions
-  --all        Link into ~/.vscode/extensions and any installed fork directories
 
 Options:
-  --unlink     Remove the symlink and extensions.json entry
+  --target <editor>  Explicitly specify a target editor
+  --unlink           Remove the symlink and extensions.json entry
 EOF
 }
 
@@ -110,10 +110,6 @@ while [ "$#" -gt 0 ]; do
       usage
       exit 0
       ;;
-    --all)
-      TARGET="all"
-      shift
-      ;;
     --unlink)
       ACTION="unlink"
       shift
@@ -155,7 +151,7 @@ apply_target() {
 
 case "${TARGET}" in
   vscode)
-    apply_target "VS Code" "${HOME}/.vscode/extensions"
+    apply_target "Visual Studio Code" "${HOME}/.vscode/extensions"
     ;;
   codium)
     apply_target "VSCodium" "${HOME}/.vscode-oss/extensions"
@@ -168,13 +164,6 @@ case "${TARGET}" in
     ;;
   antigravity)
     apply_target "Antigravity" "${HOME}/.antigravity/extensions"
-    ;;
-  all)
-    apply_target "VS Code" "${HOME}/.vscode/extensions"
-    [ -d "${HOME}/.vscode-oss" ] && apply_target "VSCodium" "${HOME}/.vscode-oss/extensions"
-    [ -d "${HOME}/.cursor" ] && apply_target "Cursor" "${HOME}/.cursor/extensions"
-    [ -d "${HOME}/.windsurf" ] && apply_target "Windsurf" "${HOME}/.windsurf/extensions"
-    [ -d "${HOME}/.antigravity" ] && apply_target "Antigravity" "${HOME}/.antigravity/extensions"
     ;;
   *)
     echo "Unknown target: ${TARGET}" >&2

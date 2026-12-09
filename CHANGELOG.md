@@ -8,15 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - 2026-12-09
 
 ### Added
-- Initialized VS Code extension scaffold (`package.json`, `tsconfig.json`, `esbuild.mjs`, `src/extension.ts`) configured for identical `.vsix` publishing to both Visual Studio Marketplace (`@vscode/vsce`) and Open VSX (`ovsx`).
-- Registered the `email` language for `.eml`, `.msg`, `.mbx`, `.mbox`, and `.mboxz`, including `firstLine` Maildir/MBOX header detection.
-- Added `language-configuration.json` with reply-quote line comment toggling (`>`), RFC 5322 header block comments (`( ... )`), bracket matching, and auto-closing/surrounding pairs.
-- Added `.vscode/launch.json`, `.vscode/tasks.json`, and `scripts/link_vscode.sh` (supporting VS Code, VSCodium, Cursor, Windsurf, and Antigravity) for local Extension Development Host debugging.
-- Added `images/icon.png` (`256×256` PNG extension icon) and Marketplace `galleryBanner` configuration.
-- Added Node native test suite (`tests/manifest.test.mjs`) and `.github/workflows/ci.yml` covering type-checking, production bundling, unit tests, and `.vsix` package verification.
+- Initialized Visual Studio Code extension scaffold (`package.json`, `tsconfig.json`, `esbuild.mjs`, `src/extension.ts`) configured for identical `.vsix` publishing to both Visual Studio Code Marketplace (`@vscode/vsce`) and Open VSX (`ovsx`) ([#3](https://github.com/mariozaizar/vscode-email/pull/3)).
+- Registered the `email` language for `.eml`, `.msg`, `.mbx`, `.mbox`, and `.mboxz`, including `firstLine` Maildir/MBOX header detection ([#3](https://github.com/mariozaizar/vscode-email/pull/3)).
+- Added `language-configuration.json` with reply-quote line comment toggling (`>`), RFC 5322 header block comments (`( ... )`), bracket matching, and auto-closing/surrounding pairs ([#3](https://github.com/mariozaizar/vscode-email/pull/3)).
+- Added `.vscode/launch.json`, `.vscode/tasks.json`, and `scripts/link_vscode.sh` (defaulting to Visual Studio Code, with optional target selection for VSCodium, Cursor, Windsurf, or Antigravity) for local Extension Development Host debugging ([#3](https://github.com/mariozaizar/vscode-email/pull/3)).
+- Added `images/icon.png` (`256×256` transparent rounded PNG extension icon) and Marketplace `galleryBanner` configuration ([#3](https://github.com/mariozaizar/vscode-email/pull/3)).
+- Added Node native test suite (`tests/manifest.test.mjs`) and `.github/workflows/ci.yml` covering type-checking, production bundling, unit tests, and `.vsix` package verification ([#3](https://github.com/mariozaizar/vscode-email/pull/3)).
 
 ### Changed
-- Updated `.vscodeignore`, `TODO.md`, `FEATURES.md`, `INSTALL.md`, `RELEASE.md`, and `README.md` for Milestone 1 and Open VSX publishing.
+- Updated `.github/social.png` with matching rounded cyan-to-amber border styling ([#3](https://github.com/mariozaizar/vscode-email/pull/3)).
+- Standardized references to `Visual Studio Code` and updated `.vscodeignore`, `TODO.md`, `FEATURES.md`, `INSTALL.md`, `RELEASE.md`, and `README.md` for Milestone 1 and Open VSX publishing ([#3](https://github.com/mariozaizar/vscode-email/pull/3)).
 
 ## [0.0.2] - 2026-12-09
 
