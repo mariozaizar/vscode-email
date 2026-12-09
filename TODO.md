@@ -27,18 +27,22 @@ Planned features and milestones for `vscode-email`, targeting parity with [`emai
 - [ ] Cross-file `Message-ID` lookup (`WorkspaceSymbolProvider` / `Cmd+T`)
 - [ ] Folding range provider for header blocks, MIME multipart sections, and Base64 payloads
 - [ ] Reply quote (`> `) and header comment (`( ... )`) toggling via `Cmd+/` / `Ctrl+/`
+- [ ] Email authoring snippets (plain-text, HTML, multipart, and attachments `.eml` templates)
 
-## 4. Hover Previews
+## 4. Previews
 
-- [ ] Local + UTC timestamp conversion with relative time on `Date:` and `Received:` timestamps
-- [ ] Decoded Unicode preview on RFC 2047 encoded-words
-- [ ] Decoded text preview (first 50 lines) and inline image preview (PNG, JPEG, GIF) on Base64 blocks
+- [ ] Live HTML email preview pane (Webview Panel)
+- [ ] Hover: Local + UTC timestamp conversion with relative time on `Date:` and `Received:` timestamps
+- [ ] Hover: Decoded Unicode preview on RFC 2047 encoded-words
+- [ ] Hover: Decoded text preview (first 50 lines) and inline image preview (PNG, JPEG, GIF) on Base64 blocks
 
 ## 5. Commands
 
 - [ ] `Email: Decode Base64` (in-place with binary safeguard)
+- [ ] `Email: Encode Base64` (in-place)
 - [ ] `Email: Decode Encoded-Words` (in-place Unicode decoding)
 - [ ] `Email: Decode Quoted-Printable` (in-place charset-aware decoding)
+- [ ] `Email: Encode Quoted-Printable` (in-place)
 - [ ] `Email: Export Attachment to File`
 - [ ] `Email: Generate Delivery Report` (Mermaid flowchart, relay table, and delay pie chart)
 - [ ] `Email: Anonymize Emails and Names` *(experimental)*
