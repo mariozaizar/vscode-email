@@ -7,7 +7,7 @@ For complete operational details, test commands, and architectural constraints, 
 ## Key Conventions
 
 1. **TextMate Scope Naming**:
-   - Follow standard TextMate / VS Code scope naming conventions (`keyword.other.eml`, `constant.numeric.*`, `markup.underline.link.*`, `comment.block.eml`).
+   - Follow standard TextMate / Visual Studio Code scope naming conventions (`keyword.other.eml`, `constant.numeric.*`, `markup.underline.link.*`, `comment.block.eml`).
    - Never invent arbitrary top-level scope names; themes rely on standard hierarchical prefixes.
 
 2. **Regex Safety**:

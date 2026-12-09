@@ -42,11 +42,11 @@ If you discover a potential security vulnerability, please do not open a public 
 
 ## Release Process
 
-For versioning conventions, changelog management, and VS Code Marketplace publishing, see [RELEASE.md](RELEASE.md).
+For versioning conventions, changelog management, and Visual Studio Code Marketplace publishing, see [RELEASE.md](RELEASE.md).
 
 ## References
 
 - [RFC 5322: Internet Message Format](https://datatracker.ietf.org/doc/html/rfc5322)
 - [RFC 2045: MIME Part One](https://datatracker.ietf.org/doc/html/rfc2045)
 - [RFC 2047: MIME Message Header Extensions for Non-ASCII Text](https://datatracker.ietf.org/doc/html/rfc2047)
-- [VS Code Extension API Documentation](https://code.visualstudio.com/api)
+- [Visual Studio Code Extension API Documentation](https://code.visualstudio.com/api)

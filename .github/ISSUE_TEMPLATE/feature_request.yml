@@ -15,7 +15,7 @@ body:
     id: solution
     attributes:
       label: Proposed behavior
-      description: Describe what you'd like to see in VS Code.
+      description: Describe what you'd like to see in Visual Studio Code.
     validations:
       required: true
 

@@ -1,11 +1,8 @@
-# vscode-email
+# <img src="images/icon.png" alt="Email extension icon" width="36" height="36" align="top"> vscode-email
 
-Feature-rich email language support (`.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`) for [Visual Studio Code](https://code.visualstudio.com/), built on open RFC standards.
+Feature-rich email support for [Visual Studio Code](https://code.visualstudio.com/) and [Open VSX](https://open-vsx.org/) (VSCodium, Cursor, Windsurf, Antigravity), built on open RFC standards.
 
 ![vscode-email preview](.github/social.png)
-
-> [!NOTE]
-> This repository is currently in initial setup — extension implementation coming next.
 
 ## Highlights
 
@@ -18,23 +15,18 @@ See **[FEATURES.md](FEATURES.md)** for the full feature overview.
 
 ## Installation
 
-During pre-Marketplace development, clone the repository locally:
+Clone the repository locally to build or run in an Extension Development Host:
 
 ```bash
 git clone https://github.com/mariozaizar/vscode-email.git
 cd vscode-email
+npm install
+npm run compile
 ```
 
-For Marketplace, `.vsix`, and local Extension Development Host (`F5`) details, see **[INSTALL.md](INSTALL.md)**.
+For Visual Studio Marketplace, Open VSX Registry, `.vsix`, and local Extension Development Host (`F5`) details, see **[INSTALL.md](INSTALL.md)**.
 
 ## FAQ
-
-- **Which file extensions are supported?**
-  `.eml`, `.msg` (raw RFC 5322 text), `.mbx`, `.mbox`, and `.mboxz`.
-- **Will it support Base64 / Quoted-Printable / RFC 2047 decoding and hover previews?**
-  Yes — the goal is full feature parity with [`email.sublime-syntax`](https://github.com/mariozaizar/email.sublime-syntax), including hover previews, in-place decoders, attachment export, and delivery reports.
-- **Where do the test fixtures come from?**
-  Raw sanitized test fixtures in `tests/fixtures/emails/` are synced automatically from [`mariozaizar/emails`](https://github.com/mariozaizar/emails) releases and verified via SHA-256 checksums.
 
 ## References
 

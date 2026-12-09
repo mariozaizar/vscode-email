@@ -1,13 +1,17 @@
 .vscode/**
 .vscode-test/**
 .github/**
+node_modules/**
 scripts/**
 tests/**
 src/**
 .editorconfig
 .gitattributes
 .gitignore
+esbuild.mjs
+package-lock.json
 tsconfig.json
+*.vsix
 **/*.map
 **/*.ts
 ACCESSIBILITY.md

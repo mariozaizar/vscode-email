@@ -29,9 +29,9 @@ body:
   - type: input
     id: version
     attributes:
-      label: VS Code version, extension version & OS
-      description: Include your OS, extension version, and VS Code version.
-      placeholder: e.g. VS Code 1.96.0, vscode-email v0.1.0, macOS 15
+      label: Visual Studio Code version, extension version & OS
+      description: Include your OS, extension version, and Visual Studio Code version.
+      placeholder: e.g. Visual Studio Code 1.96.0, vscode-email v0.1.0, macOS 15
     validations:
       required: true
 

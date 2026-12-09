@@ -1,0 +1,82 @@
+{
+  "name": "email",
+  "displayName": "Email",
+  "description": "Feature-rich email support for Visual Studio Code and Open VSX",
+  "version": "0.1.0",
+  "publisher": "mariozaizar",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0d1117",
+    "theme": "dark"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Mario Zaizar",
+    "url": "https://about.me/mariozaizar"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mariozaizar/vscode-email.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mariozaizar/vscode-email/issues"
+  },
+  "homepage": "https://github.com/mariozaizar/vscode-email#readme",
+  "qna": "https://github.com/mariozaizar/vscode-email/issues",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "email",
+    "eml",
+    "vscode",
+    "open-vsx"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "email",
+        "aliases": [
+          "Email",
+          "email",
+          "EML",
+          "MBOX"
+        ],
+        "extensions": [
+          ".eml",
+          ".msg",
+          ".mbx",
+          ".mbox",
+          ".mboxz"
+        ],
+        "firstLine": "^(?:From \\S+|(?:Return-Path|Delivered-To|Received|(?:MIME|Mime)-Version|Message-(?:ID|Id)|From|To|Subject|Date):[ \\t])",
+        "configuration": "./language-configuration.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "package": "npm run check-types && node esbuild.mjs --production",
+    "check-types": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "vsix": "vsce package --no-dependencies",
+    "vsix:ls": "vsce ls --no-dependencies",
+    "publish:marketplace": "vsce publish --no-dependencies",
+    "publish:openvsx": "ovsx publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.25.0",
+    "ovsx": "^0.10.0",
+    "typescript": "^5.7.0"
+  }
+}
