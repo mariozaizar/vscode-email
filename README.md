@@ -2,6 +2,8 @@
 
 Feature-rich email language support (`.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`) for [Visual Studio Code](https://code.visualstudio.com/), built on open RFC standards.
 
+![vscode-email preview](.github/social.png)
+
 > [!NOTE]
 > This repository is currently in initial setup — extension implementation coming next.
 
