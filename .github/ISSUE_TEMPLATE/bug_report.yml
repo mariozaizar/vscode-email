@@ -1,0 +1,53 @@
+name: Bug report
+description: Report incorrect highlighting, parsing errors, folding/symbol issues, or extension bugs
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue!
+        **Security vulnerabilities** should not be reported here — please use [GitHub Private Vulnerability Reporting](https://github.com/mariozaizar/vscode-email/security/advisories/new) instead.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+      placeholder: e.g. A folded header isn't highlighted as expected, or hovering over a Base64 PNG shows an error.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal email sample
+      description: Paste a minimal, sanitized `.eml` snippet that reproduces the issue (remove any private data).
+      render: email
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: VS Code version, extension version & OS
+      description: Include your OS, extension version, and VS Code version.
+      placeholder: e.g. VS Code 1.96.0, vscode-email v0.1.0, macOS 15
+    validations:
+      required: true
+
+  - type: input
+    id: theme
+    attributes:
+      label: Color theme
+      description: Optional — helpful for highlighting or hover contrast issues.
+      placeholder: e.g. Dark Modern, Light Modern, Monokai, Dracula
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: "Screenshots, Token Inspector output (`Developer: Inspect Editor Tokens and Scopes`), or extra notes."
+    validations:
+      required: false
