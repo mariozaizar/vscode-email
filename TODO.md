@@ -7,7 +7,7 @@ Planned features and milestones for `vscode-email`, targeting parity with [`emai
 - [ ] Initialize `package.json`, `tsconfig.json`, and TypeScript build/test setup
 - [ ] Add `.vscode/launch.json` for `F5` Extension Development Host debugging (`--extensionDevelopmentPath`)
 - [ ] Add `scripts/link_vscode.sh` helper to symlink the local extension into `~/.vscode/extensions/`
-- [ ] Register `email` language for `.eml`, `.msg`, `.mbx`, `.mbox`, and `.mboxz`
+- [ ] Register `email` language for `.eml`, `.msg`, `.mbx`, `.mbox`, and `.mboxz` (plus `firstLine` extensionless Maildir detection)
 - [ ] Add `language-configuration.json` (comment toggling `> `, brackets, auto-closing pairs)
 - [ ] Add CI test workflow (`.github/workflows/ci.yml`)
 
@@ -24,8 +24,9 @@ Planned features and milestones for `vscode-email`, targeting parity with [`emai
 ## 3. Navigation & Editing
 
 - [ ] Document symbols / Outline (`Cmd+Shift+O` / `Ctrl+Shift+O`) for messages, key headers, MIME parts, and attachments
+- [ ] Cross-file `Message-ID` lookup (`WorkspaceSymbolProvider` / `Cmd+T`)
 - [ ] Folding range provider for header blocks, MIME multipart sections, and Base64 payloads
-- [ ] Reply quote toggling (`> `) via `Cmd+/` / `Ctrl+/`
+- [ ] Reply quote (`> `) and header comment (`( ... )`) toggling via `Cmd+/` / `Ctrl+/`
 
 ## 4. Hover Previews
 
@@ -40,9 +41,11 @@ Planned features and milestones for `vscode-email`, targeting parity with [`emai
 - [ ] `Email: Decode Quoted-Printable` (in-place charset-aware decoding)
 - [ ] `Email: Export Attachment to File`
 - [ ] `Email: Generate Delivery Report` (Mermaid flowchart, relay table, and delay pie chart)
+- [ ] `Email: Anonymize Emails and Names` *(experimental)*
 
 ## 6. Packaging & Marketplace Release
 
-- [ ] Extension icon, dark/light screenshots, and `.github/social.png`
+- [x] Add `.github/social.png` social preview banner
+- [ ] Extension icon and dark/light screenshots
 - [ ] Package & smoke-test `.vsix` via `@vscode/vsce`
 - [ ] Publish to Visual Studio Code Marketplace
