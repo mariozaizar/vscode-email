@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Added `.github/social.png` (`1280×640` GitHub social preview banner) and embedded it in `README.md` ([#2](https://github.com/mariozaizar/vscode-email/pull/2)).
 
+### Changed
+- Updated `TODO.md` with `firstLine` extensionless Maildir detection, cross-file `Message-ID` lookup, header comment toggling, and experimental command tracking ([#2](https://github.com/mariozaizar/vscode-email/pull/2)).
+
 ## [0.0.1] - 2026-12-09
 
 ### Added
