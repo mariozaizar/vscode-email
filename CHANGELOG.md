@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.0] - 2026-12-09
+
+### Added
+- Initialized VS Code extension scaffold (`package.json`, `tsconfig.json`, `esbuild.mjs`, `src/extension.ts`) configured for identical `.vsix` publishing to both Visual Studio Marketplace (`@vscode/vsce`) and Open VSX (`ovsx`).
+- Registered the `email` language for `.eml`, `.msg`, `.mbx`, `.mbox`, and `.mboxz`, including `firstLine` Maildir/MBOX header detection.
+- Added `language-configuration.json` with reply-quote line comment toggling (`>`), RFC 5322 header block comments (`( ... )`), bracket matching, and auto-closing/surrounding pairs.
+- Added `.vscode/launch.json`, `.vscode/tasks.json`, and `scripts/link_vscode.sh` (supporting VS Code, VSCodium, Cursor, Windsurf, and Antigravity) for local Extension Development Host debugging.
+- Added `images/icon.png` (`256×256` PNG extension icon) and Marketplace `galleryBanner` configuration.
+- Added Node native test suite (`tests/manifest.test.mjs`) and `.github/workflows/ci.yml` covering type-checking, production bundling, unit tests, and `.vsix` package verification.
+
+### Changed
+- Updated `.vscodeignore`, `TODO.md`, `FEATURES.md`, `INSTALL.md`, `RELEASE.md`, and `README.md` for Milestone 1 and Open VSX publishing.
+
 ## [0.0.2] - 2026-12-09
 
 ### Added
@@ -21,5 +34,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation and community policies: `README.md`, `FEATURES.md`, `TODO.md`, `INSTALL.md`, `CONTRIBUTING.md`, `RELEASE.md`, `AGENTS.md`, `ACCESSIBILITY.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `LICENSE.md`.
 - Synced 32 verified email test fixtures from `mariozaizar/emails@v1.2.0` into `tests/fixtures/emails/` via `scripts/sync_fixtures.sh`.
 
+[0.1.0]: https://github.com/mariozaizar/vscode-email/compare/v0.0.2...v0.1.0
 [0.0.2]: https://github.com/mariozaizar/vscode-email/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/mariozaizar/vscode-email/releases/tag/v0.0.1

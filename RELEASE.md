@@ -1,6 +1,6 @@
 # Release Process
 
-This extension follows [Semantic Versioning (SemVer)](https://semver.org/). Releases are tagged on GitHub Releases and published to the Visual Studio Code Marketplace via `@vscode/vsce`.
+This extension follows [Semantic Versioning (SemVer)](https://semver.org/). Releases are tagged on GitHub Releases and published from the exact same `.vsix` package to both the Visual Studio Code Marketplace (`@vscode/vsce`) and the [Open VSX Registry](https://open-vsx.org/) (`ovsx`) so VS Code forks (VSCodium, Cursor, Windsurf, Antigravity) receive identical builds.
 
 ## External Pull Requests
 
@@ -12,9 +12,11 @@ This extension follows [Semantic Versioning (SemVer)](https://semver.org/). Rele
 1. **Bump version in `package.json`**: Follow SemVer (`patch` for bug fixes/docs, `minor` for new backwards-compatible features, `major` for breaking changes).
 2. **Update `CHANGELOG.md`**: Move unreleased entries into a new `## [X.Y.Z] - YYYY-MM-DD` section and update the comparison links at the bottom.
 3. **Verify Checks**:
-   - Run all unit and grammar tests cleanly.
-   - Package a local `.vsix` (`npx @vscode/vsce package`) and inspect its contents (`npx @vscode/vsce ls`) to ensure `.vscodeignore` excludes tests, fixtures, and dev files.
-   - Smoke-test the packaged extension in VS Code across light, dark, and high-contrast themes.
+   - Run `npm run check-types`, `npm run package`, and `npm test` cleanly.
+   - Package a local `.vsix` (`npm run vsix`) and inspect its contents (`npm run vsix:ls`) to ensure `.vscodeignore` excludes tests, fixtures, `node_modules`, and dev files.
+   - Smoke-test the packaged `.vsix` in VS Code (and an Open VSX-based fork if available) across light, dark, and high-contrast themes.
 4. **Publish**:
    - Merge the release PR into `main` to tag `vX.Y.Z` and publish the GitHub Release.
-   - Publish to the Visual Studio Marketplace (`npx @vscode/vsce publish`).
+   - Package the release `.vsix` once (`npm run vsix`) and publish that exact `.vsix` to both registries:
+     - Visual Studio Marketplace: `npx @vscode/vsce publish --packagePath email-X.Y.Z.vsix`
+     - Open VSX Registry: `npx ovsx publish email-X.Y.Z.vsix`

@@ -4,7 +4,7 @@ This document provides operational context, technical constraints, verification 
 
 ## 1. Project Overview
 
-`vscode-email` (**Email Language Support**) is a Visual Studio Code extension providing syntax highlighting, navigation, hover previews, decoding utilities, and inspection tools for email message formats (`.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`).
+`vscode-email` (**Email**, `mariozaizar.email`) is a Visual Studio Code extension providing syntax highlighting, navigation, hover previews, decoding utilities, and inspection tools for email message formats (`.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`).
 
 ### Key Components
 

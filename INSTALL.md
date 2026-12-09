@@ -1,27 +1,33 @@
 # Installation
 
-> [!NOTE]
-> `vscode-email` is currently in initial development and has not yet been published to the Visual Studio Code Marketplace.
+## Visual Studio Code Marketplace & Open VSX
 
-## Visual Studio Code Marketplace *(Coming Soon)*
+`vscode-email` targets both the Visual Studio Code Marketplace and the [Open VSX Registry](https://open-vsx.org/) (for VSCodium, Cursor, Windsurf, Antigravity, and other VS Code forks) using the exact same `.vsix` package:
 
-1. Open Visual Studio Code.
-2. Open the Extensions view (`Cmd+Shift+X` on macOS / `Ctrl+Shift+X` on Windows & Linux).
-3. Search for **Email Language Support** (`mariozaizar.vscode-email`) and click **Install**.
+1. Open your editor and go to the Extensions view (`Cmd+Shift+X` on macOS / `Ctrl+Shift+X` on Windows & Linux).
+2. Search for **Email** (`mariozaizar.email`) and click **Install**.
 
 ## Local Development Installation
 
-1. Clone this repository:
+1. Clone this repository and install dependencies:
    ```bash
    git clone https://github.com/mariozaizar/vscode-email.git
    cd vscode-email
+   npm install
+   npm run compile
    ```
-2. Open the folder in Visual Studio Code and press **`F5`** to launch an Extension Development Host window once the extension scaffold is in place.
+2. Press **`F5`** inside VS Code (or a compatible fork) to launch an Extension Development Host window pre-opened to `tests/fixtures/emails/`.
+3. Alternatively, symlink the local repository directly into your editor's extensions folder:
+   ```bash
+   ./scripts/link_vscode.sh          # VS Code (~/.vscode/extensions)
+   ./scripts/link_vscode.sh --all    # VS Code + installed forks (VSCodium, Cursor, Windsurf, Antigravity)
+   ```
 
 ## Installing from a `.vsix` Package
 
-Once built with `vsce package`:
+Build the `.vsix` locally and install it into VS Code or any compatible fork:
 
 ```bash
-code --install-extension vscode-email-*.vsix
+npm run vsix
+code --install-extension email-*.vsix
 ```

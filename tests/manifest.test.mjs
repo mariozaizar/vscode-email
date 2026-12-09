@@ -1,0 +1,144 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(__dirname, '..');
+const require = createRequire(import.meta.url);
+
+const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
+const langConfig = JSON.parse(
+  fs.readFileSync(path.join(repoRoot, 'language-configuration.json'), 'utf8')
+);
+
+test('package.json contains required Marketplace and Open VSX metadata', () => {
+  assert.equal(pkg.name, 'email');
+  assert.equal(pkg.displayName, 'Email');
+  assert.equal(pkg.publisher, 'mariozaizar');
+  assert.equal(pkg.license, 'MIT');
+  assert.ok(pkg.displayName && pkg.displayName.length > 0);
+  assert.ok(pkg.description && pkg.description.length > 0);
+  assert.match(pkg.version, /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/);
+  assert.ok(pkg.engines?.vscode, 'engines.vscode must be set');
+  assert.equal(pkg.main, './dist/extension.js');
+  assert.ok(pkg.repository?.url, 'repository.url is required for Marketplace/Open VSX');
+  assert.ok(Array.isArray(pkg.categories) && pkg.categories.includes('Programming Languages'));
+  assert.equal(pkg.icon, 'images/icon.png');
+
+  const iconPath = path.join(repoRoot, pkg.icon);
+  assert.ok(fs.existsSync(iconPath), 'icon file must exist');
+  const iconHeader = fs.readFileSync(iconPath).subarray(0, 8);
+  assert.deepEqual(
+    [...iconHeader],
+    [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
+    'extension icon must be a valid PNG file'
+  );
+});
+
+test('contributes.languages registers email extensions and firstLine detection', () => {
+  const emailLang = pkg.contributes?.languages?.find((lang) => lang.id === 'email');
+  assert.ok(emailLang, 'email language contribution must exist');
+
+  for (const ext of ['.eml', '.msg', '.mbx', '.mbox', '.mboxz']) {
+    assert.ok(
+      emailLang.extensions.includes(ext),
+      `expected email language extensions to include ${ext}`
+    );
+  }
+
+  assert.equal(emailLang.configuration, './language-configuration.json');
+  assert.ok(
+    fs.existsSync(path.join(repoRoot, emailLang.configuration)),
+    'language-configuration.json must exist'
+  );
+
+  const firstLineRegex = new RegExp(emailLang.firstLine);
+
+  // Positive cases: RFC 5322 headers & MBOX envelopes (including extensionless Maildir files)
+  const positiveSamples = [
+    'From: Alice <alice@example.com>',
+    'To: Bob <bob@example.com>',
+    'Subject: Hello world',
+    'Date: Tue, 15 Nov 2024 10:00:00 +0000',
+    'Message-ID: <abc123@example.com>',
+    'Message-Id: <abc123@example.com>',
+    'MIME-Version: 1.0',
+    'Mime-Version: 1.0',
+    'Return-Path: <bounce@example.com>',
+    'Delivered-To: user@example.com',
+    'Received: from mail.example.com by mx.example.org',
+    'From sender@example.com Tue Nov 15 10:00:00 2024',
+  ];
+
+  for (const line of positiveSamples) {
+    assert.match(line, firstLineRegex, `firstLine should match: ${line}`);
+  }
+
+  // Negative cases: non-email files must not trigger email detection
+  const negativeSamples = [
+    '{',
+    '# Markdown heading',
+    '#!/usr/bin/env bash',
+    'import fs from "node:fs";',
+    'Fromage: cheddar',
+    'To-Do: buy milk',
+  ];
+
+  for (const line of negativeSamples) {
+    assert.doesNotMatch(line, firstLineRegex, `firstLine should not match: ${line}`);
+  }
+});
+
+test('firstLine matches real email fixtures in tests/fixtures/emails/', () => {
+  const emailLang = pkg.contributes.languages.find((lang) => lang.id === 'email');
+  const firstLineRegex = new RegExp(emailLang.firstLine);
+  const fixturesRoot = path.join(repoRoot, 'tests', 'fixtures', 'emails');
+
+  const files = [];
+  for (const category of fs.readdirSync(fixturesRoot)) {
+    const catPath = path.join(fixturesRoot, category);
+    if (!fs.statSync(catPath).isDirectory()) {
+      continue;
+    }
+    for (const file of fs.readdirSync(catPath)) {
+      files.push(path.join(catPath, file));
+    }
+  }
+
+  assert.ok(files.length >= 20, `expected fixtures corpus to be populated, found ${files.length}`);
+
+  let matchedCount = 0;
+  for (const filePath of files) {
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const firstLine = raw.split(/\r?\n/, 1)[0] ?? '';
+    if (firstLineRegex.test(firstLine)) {
+      matchedCount += 1;
+    }
+  }
+
+  // Most fixtures start with standard RFC 5322 headers or MBOX From_ lines
+  assert.ok(
+    matchedCount >= Math.floor(files.length * 0.8),
+    `expected at least 80% of fixtures to match firstLine, matched ${matchedCount}/${files.length}`
+  );
+});
+
+test('language-configuration.json defines comments and bracket pairs', () => {
+  assert.equal(langConfig.comments?.lineComment, '>');
+  assert.deepEqual(langConfig.comments?.blockComment, ['(', ')']);
+  assert.ok(Array.isArray(langConfig.brackets) && langConfig.brackets.length >= 3);
+  assert.ok(Array.isArray(langConfig.autoClosingPairs) && langConfig.autoClosingPairs.length >= 4);
+  assert.ok(Array.isArray(langConfig.surroundingPairs) && langConfig.surroundingPairs.length >= 4);
+});
+
+test('compiled bundle exports activate and deactivate', () => {
+  const bundlePath = path.join(repoRoot, pkg.main);
+  assert.ok(fs.existsSync(bundlePath), `compiled bundle missing at ${pkg.main}`);
+
+  const ext = require(bundlePath);
+  assert.equal(typeof ext.activate, 'function');
+  assert.equal(typeof ext.deactivate, 'function');
+});
