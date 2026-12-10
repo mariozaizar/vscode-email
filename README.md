@@ -1,15 +1,19 @@
 # vscode-email
 
-Feature-rich email support for [Visual Studio Code](https://code.visualstudio.com/) and [Open VSX](https://open-vsx.org/) (VSCodium, Cursor, Windsurf, Antigravity), built on open RFC standards.
+![vscode-email](./images/social.png)
 
-![vscode-email preview](.github/social.png)
+A feature-rich email toolkit for [Visual Studio Code](https://code.visualstudio.com/) and [Open VSX](https://open-vsx.org/) (VSCodium, Cursor, Windsurf, Antigravity), built on open RFC standards, created with ❤ by [@mariozaizar](https://about.me/mariozaizar) in California, US.
 
-## Highlights
+## Capabilities
 
-- **RFC 5322 & MIME Syntax Highlighting**: Headers, folded continuations, addresses, dates, `Received:` relay traces, authentication headers, RFC 2047 encoded-words, multipart boundaries, and embedded HTML/XML/JSON/ICS/Diff parts.
-- **Navigation & Folding**: Outline symbols (`Cmd+Shift+O` / `Ctrl+Shift+O`), header/MIME/Base64 code folding, and `> ` reply-quote comment toggling.
-- **Interactive Hover Previews**: Local + UTC timestamps, decoded RFC 2047 headers, and Base64 text/image previews.
-- **Productivity Commands**: In-place Base64, Quoted-Printable, and RFC 2047 decoders, attachment export, and delivery reports.
+- Syntax highlighting.
+- Built-in navigation and code folding.
+- Email authoring templates.
+- Live previews.
+- Decoding and encoding commands.
+- Export attachments to files.
+- Delivery reports.
+- Email and name anonymization.
 
 See **[FEATURES.md](FEATURES.md)** for the full feature overview.
 
@@ -32,8 +36,6 @@ npm run compile
 
 For Visual Studio Marketplace, Open VSX Registry, `.vsix`, and local Extension Development Host (`F5`) details, see **[INSTALL.md](INSTALL.md)**.
 
-## FAQ
-
 ## References
 
 - **Documentation**:
@@ -54,4 +56,3 @@ For Visual Studio Marketplace, Open VSX Registry, `.vsix`, and local Extension D
   - [zed-email](https://github.com/mariozaizar/zed-email) *(Zed)*
   - [language-eml](https://github.com/mariozaizar/language-eml) *(Pulsar & Atom)*
   - [emails](https://github.com/mariozaizar/emails) *(Shared test fixture corpus)*
-- **Created by**: [@mariozaizar](https://about.me/mariozaizar)
