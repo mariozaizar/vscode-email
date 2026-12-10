@@ -1,13 +1,12 @@
 # TODO
 
-Planned features and upcoming milestones for `vscode-email`, targeting parity with [`email.sublime-syntax`](https://github.com/mariozaizar/email.sublime-syntax). Completed features are listed in **[FEATURES.md](FEATURES.md)**.
+Planned features and upcoming milestones for `vscode-email`. Completed features are listed in **[FEATURES.md](FEATURES.md)**.
 
 ## Previews
 
 - [ ] Live HTML email preview pane (Webview Panel)
-- [ ] Hover: Local + UTC timestamp conversion with relative time on `Date:` and `Received:` timestamps
-- [ ] Hover: Decoded Unicode preview on RFC 2047 encoded-words
-- [ ] Hover: Decoded text preview (first 50 lines) and inline image preview (PNG, JPEG, GIF) on Base64 blocks
+- [ ] Hover: Local timestamp conversion with relative time on `Date:` and `Received:` timestamps
+- [ ] Hover: Decoded text preview (first 100 lines) and inline image preview (PNG, JPEG, GIF) on Base64 blocks
 
 ## Packaging & Marketplace Release
 
