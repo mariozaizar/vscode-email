@@ -156,11 +156,22 @@ test('language-configuration.json defines comments and bracket pairs', () => {
 
 test('contributes.commands and keybindings are properly configured', () => {
   assert.equal(pkg.contributes?.snippets, undefined, 'email templates are exposed as commands, not snippets');
+  assert.equal(
+    pkg.contributes?.configuration?.properties?.['email.preview.allowRemoteImages']?.default,
+    false,
+    'email.preview.allowRemoteImages must default to false'
+  );
+  assert.equal(
+    pkg.contributes?.configuration?.properties?.['email.hover.enabled']?.default,
+    true,
+    'email.hover.enabled must default to true'
+  );
 
   const expectedCommands = [
     'email.newPlainText',
     'email.newHtml',
     'email.newMultipart',
+    'email.preview',
     'email.decodeBase64',
     'email.encodeBase64',
     'email.decodeQuotedPrintable',
@@ -190,12 +201,17 @@ test('contributes.commands and keybindings are properly configured', () => {
   const submenuIds = pkg.contributes?.submenus?.map((s) => s.id) ?? [];
   for (const id of [
     'email.contextSubmenu',
+    'email.templatesSubmenu',
     'email.base64Submenu',
     'email.quotedPrintableSubmenu',
     'email.encodedWordsSubmenu',
   ]) {
     assert.ok(submenuIds.includes(id), `submenu ${id} must be registered`);
   }
+  assert.deepEqual(
+    pkg.contributes?.menus?.['email.templatesSubmenu']?.map((m) => m.command),
+    ['email.newPlainText', 'email.newHtml', 'email.newMultipart']
+  );
   assert.ok(
     pkg.contributes?.menus?.['explorer/context']?.some((m) => m.submenu === 'email.contextSubmenu'),
     'Email submenu must be attached to explorer/context'
@@ -274,6 +290,10 @@ test('compiled bundle exports activate and deactivate and registers providers', 
         registrations.push(['foldingRange', sel, provider]);
         return { dispose() {} };
       },
+      registerHoverProvider: (sel, provider) => {
+        registrations.push(['hover', sel, provider]);
+        return { dispose() {} };
+      },
     },
     commands: {
       registerCommand: (id, handler) => {
@@ -299,8 +319,9 @@ test('compiled bundle exports activate and deactivate and registers providers', 
 
     const context = { subscriptions: [], extensionPath: repoRoot };
     ext.activate(context);
-    assert.equal(context.subscriptions.length, 15);
-    assert.equal(registrations.filter((r) => r[0] === 'command').length, 12);
+    assert.equal(context.subscriptions.length, 17);
+    assert.equal(registrations.filter((r) => r[0] === 'command').length, 13);
+    assert.equal(registrations.filter((r) => r[0] === 'hover').length, 1);
 
     const createPlainHandler = registrations.find(
       (r) => r[0] === 'command' && r[1] === 'email.newPlainText'

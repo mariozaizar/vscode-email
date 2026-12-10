@@ -15,6 +15,8 @@ import {
 } from './commands/emailCommands.js';
 import { toggleEmailComment } from './commands/toggleComment.js';
 import { EmailFoldingRangeProvider } from './providers/foldingProvider.js';
+import { EmailHoverProvider } from './providers/hoverProvider.js';
+import { EmailPreviewPanel } from './providers/previewPanel.js';
 import {
   EmailDocumentSymbolProvider,
   EmailWorkspaceSymbolProvider,
@@ -36,6 +38,8 @@ export function activate(context: vscode.ExtensionContext): void {
       EMAIL_SELECTOR,
       new EmailFoldingRangeProvider()
     ),
+    vscode.languages.registerHoverProvider(EMAIL_SELECTOR, new EmailHoverProvider()),
+    vscode.commands.registerCommand('email.preview', () => EmailPreviewPanel.show()),
     vscode.commands.registerCommand('email.toggleComment', toggleEmailComment),
     ...EMAIL_TEMPLATE_COMMANDS.map((template) =>
       vscode.commands.registerCommand(template.command, (contextUri?: vscode.Uri) =>
