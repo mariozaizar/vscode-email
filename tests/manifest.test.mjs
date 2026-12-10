@@ -126,6 +126,26 @@ test('firstLine matches real email fixtures in tests/fixtures/emails/', () => {
   );
 });
 
+test('contributes.grammars registers text.eml grammar and embedded languages', () => {
+  const emailGrammar = pkg.contributes?.grammars?.find((g) => g.language === 'email');
+  assert.ok(emailGrammar, 'email grammar contribution must exist');
+  assert.equal(emailGrammar.scopeName, 'text.eml');
+  assert.equal(emailGrammar.path, './syntaxes/email.tmLanguage.json');
+
+  const grammarFile = path.join(repoRoot, emailGrammar.path);
+  assert.ok(fs.existsSync(grammarFile), 'syntaxes/email.tmLanguage.json must exist');
+
+  const parsed = JSON.parse(fs.readFileSync(grammarFile, 'utf8'));
+  assert.equal(parsed.scopeName, 'text.eml');
+  assert.ok(Array.isArray(parsed.patterns) && parsed.patterns.length > 0);
+  assert.ok(parsed.repository && Object.keys(parsed.repository).length > 0);
+
+  assert.equal(emailGrammar.embeddedLanguages?.['text.html.basic'], 'html');
+  assert.equal(emailGrammar.embeddedLanguages?.['text.xml'], 'xml');
+  assert.equal(emailGrammar.embeddedLanguages?.['source.json'], 'json');
+  assert.equal(emailGrammar.embeddedLanguages?.['source.diff'], 'diff');
+});
+
 test('language-configuration.json defines comments and bracket pairs', () => {
   assert.equal(langConfig.comments?.lineComment, '>');
   assert.deepEqual(langConfig.comments?.blockComment, ['(', ')']);

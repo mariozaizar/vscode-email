@@ -2,7 +2,7 @@
   "name": "email",
   "displayName": "Email",
   "description": "Feature-rich email support for Visual Studio Code and Open VSX",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "publisher": "mariozaizar",
   "icon": "images/icon.png",
   "galleryBanner": {
@@ -57,6 +57,19 @@
         "firstLine": "^(?:From \\S+|(?:Return-Path|Delivered-To|Received|(?:MIME|Mime)-Version|Message-(?:ID|Id)|From|To|Subject|Date):[ \\t])",
         "configuration": "./language-configuration.json"
       }
+    ],
+    "grammars": [
+      {
+        "language": "email",
+        "scopeName": "text.eml",
+        "path": "./syntaxes/email.tmLanguage.json",
+        "embeddedLanguages": {
+          "text.html.basic": "html",
+          "text.xml": "xml",
+          "source.json": "json",
+          "source.diff": "diff"
+        }
+      }
     ]
   },
   "scripts": {
@@ -77,7 +90,9 @@
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.25.0",
     "ovsx": "^1.4.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
   },
   "overrides": {
     "minimatch": "^11.0.12"

@@ -1,0 +1,3074 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Email",
+  "scopeName": "text.eml",
+  "fileTypes": [
+    "eml",
+    "msg",
+    "mbx",
+    "mbox",
+    "mboxz"
+  ],
+  "firstLineMatch": "^(?:From \\S+|(?:Return-Path|Delivered-To|Received|(?:MIME|Mime)-Version|Message-(?:ID|Id)|From|To|Subject|Date):[ \\t])",
+  "patterns": [
+    {
+      "match": "^(From)[ \\t]+(\\S+)[ \\t]+((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+[ \\t0-3]?\\d[ \\t]+\\d{2}:\\d{2}:\\d{2}(?:[ \\t]+[A-Z]{2,5})?[ \\t]+\\d{4})[ \\t]*$",
+      "name": "meta.envelope.mbox.eml",
+      "captures": {
+        "1": {
+          "name": "keyword.other.envelope.eml"
+        },
+        "2": {
+          "name": "markup.underline.link.email.eml"
+        },
+        "3": {
+          "name": "constant.numeric.date-time.eml"
+        }
+      }
+    },
+    {
+      "begin": "^((?i:Received))(:)",
+      "beginCaptures": {
+        "1": {
+          "name": "meta.block.header.eml meta.mapping.key.header.eml meta.symbol.headers.eml keyword.other.eml"
+        },
+        "2": {
+          "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+        }
+      },
+      "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+      "patterns": [
+        {
+          "begin": "(?!^)(?!$)",
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml meta.received.eml",
+          "patterns": [
+            {
+              "include": "#received-header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^(?=[ \\t]+\\S)",
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml meta.received.eml",
+          "patterns": [
+            {
+              "include": "#received-header-value-items"
+            }
+          ]
+        },
+        {
+          "include": "#root-headers-and-body"
+        }
+      ]
+    },
+    {
+      "begin": "^((?i:Subject))(:)[ \\t]*",
+      "beginCaptures": {
+        "1": {
+          "name": "meta.block.header.eml meta.mapping.key.header.eml meta.symbol.headers.eml entity.name.tag.header.eml"
+        },
+        "2": {
+          "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+        }
+      },
+      "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+      "patterns": [
+        {
+          "begin": "(?!^)(?!$)",
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml markup.heading.eml",
+          "patterns": [
+            {
+              "include": "#subject-header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^(?=[ \\t]+\\S)",
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml markup.heading.eml",
+          "patterns": [
+            {
+              "include": "#subject-header-value-items"
+            }
+          ]
+        },
+        {
+          "include": "#root-headers-and-body"
+        }
+      ]
+    },
+    {
+      "begin": "^((?i:Message-ID))(:)",
+      "beginCaptures": {
+        "1": {
+          "name": "meta.block.header.eml meta.mapping.key.header.eml meta.symbol.headers.eml entity.name.tag.header.eml"
+        },
+        "2": {
+          "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+        }
+      },
+      "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+      "patterns": [
+        {
+          "begin": "(?!^)(?!$)",
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#message-id-header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^(?=[ \\t]+\\S)",
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#message-id-header-value-items"
+            }
+          ]
+        },
+        {
+          "include": "#root-headers-and-body"
+        }
+      ]
+    },
+    {
+      "begin": "^((?i:In-Reply-To|References))(:)",
+      "beginCaptures": {
+        "1": {
+          "name": "meta.block.header.eml meta.mapping.key.header.eml meta.symbol.headers.eml entity.name.tag.header.eml"
+        },
+        "2": {
+          "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+        }
+      },
+      "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+      "patterns": [
+        {
+          "begin": "(?!^)(?!$)",
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#id-reference-header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^(?=[ \\t]+\\S)",
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#id-reference-header-value-items"
+            }
+          ]
+        },
+        {
+          "include": "#root-headers-and-body"
+        }
+      ]
+    },
+    {
+      "begin": "^((?i:Content-ID))(:)",
+      "beginCaptures": {
+        "1": {
+          "name": "meta.block.header.eml meta.mapping.key.header.eml meta.symbol.headers.eml keyword.other.eml"
+        },
+        "2": {
+          "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+        }
+      },
+      "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+      "patterns": [
+        {
+          "begin": "(?!^)(?!$)",
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#id-reference-header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^(?=[ \\t]+\\S)",
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#id-reference-header-value-items"
+            }
+          ]
+        },
+        {
+          "include": "#root-headers-and-body"
+        }
+      ]
+    },
+    {
+      "begin": "^((?i:Content-Type))(:)[ \\t]*((?i:multipart/[\\w.-]+))\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "meta.block.header.eml meta.mapping.key.header.eml meta.symbol.headers.eml keyword.other.eml"
+        },
+        "2": {
+          "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+        },
+        "3": {
+          "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+        }
+      },
+      "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+      "patterns": [
+        {
+          "include": "#header-value-rest"
+        },
+        {
+          "include": "#root-multipart-headers-and-body"
+        }
+      ]
+    },
+    {
+      "begin": "^((?i:MIME-Version|Content-Disposition|Content-Description))(:)",
+      "beginCaptures": {
+        "1": {
+          "name": "meta.block.header.eml meta.mapping.key.header.eml meta.symbol.headers.eml keyword.other.eml"
+        },
+        "2": {
+          "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+        }
+      },
+      "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+      "patterns": [
+        {
+          "include": "#header-value-rest"
+        },
+        {
+          "include": "#root-headers-and-body"
+        }
+      ]
+    },
+    {
+      "begin": "^((?i:ARC-[A-Za-z0-9-]+|Authentication-Results|(?:X-)?(?:[A-Za-z0-9]+-)*(?:DomainKey|DKIM|Message)-Signature|Received-SPF))(:)",
+      "beginCaptures": {
+        "1": {
+          "name": "meta.block.header.eml meta.mapping.key.header.eml meta.symbol.headers.eml support.type.header.eml"
+        },
+        "2": {
+          "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+        }
+      },
+      "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+      "patterns": [
+        {
+          "include": "#header-value-rest"
+        },
+        {
+          "include": "#root-headers-and-body"
+        }
+      ]
+    },
+    {
+      "begin": "^((?i:x-[a-z0-9-]+))\\b(:)",
+      "beginCaptures": {
+        "1": {
+          "name": "meta.block.header.eml meta.mapping.key.header.eml meta.symbol.headers.eml entity.other.attribute-name.header.eml"
+        },
+        "2": {
+          "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+        }
+      },
+      "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+      "patterns": [
+        {
+          "include": "#header-value-rest"
+        },
+        {
+          "include": "#root-headers-and-body"
+        }
+      ]
+    },
+    {
+      "begin": "^((?i:(?!Content-Type\\b|Content-Transfer-Encoding\\b)[a-z0-9-]+))\\b(:)",
+      "beginCaptures": {
+        "1": {
+          "name": "meta.block.header.eml meta.mapping.key.header.eml meta.symbol.headers.eml entity.name.tag.header.eml"
+        },
+        "2": {
+          "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+        }
+      },
+      "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+      "patterns": [
+        {
+          "include": "#header-value-rest"
+        },
+        {
+          "include": "#root-headers-and-body"
+        }
+      ]
+    },
+    {
+      "include": "#root-headers-and-body"
+    }
+  ],
+  "repository": {
+    "root-headers-and-body": {
+      "patterns": [
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*((?i:multipart/[\\w.-]+))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#header-value-rest"
+            },
+            {
+              "include": "#root-multipart-headers-and-body"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:image/[\\w.+-]+))|((?i:image/[\\w.+-]+)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "include": "#root-image-headers-and-body"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:message/rfc822))|((?i:message/rfc822)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "contentName": "meta.region.body.email",
+              "patterns": [
+                {
+                  "include": "#embedded-rfc822"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:message/[\\w-]+))|((?i:message/[\\w-]+)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "contentName": "meta.region.body.email",
+              "patterns": [
+                {
+                  "include": "#headers"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:text/calendar))|((?i:text/calendar)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:base64))\\b",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+                },
+                "2": {
+                  "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+                },
+                "3": {
+                  "name": "meta.block.header.eml constant.language.eml"
+                }
+              },
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "patterns": [
+                {
+                  "include": "#header-value-rest"
+                },
+                {
+                  "include": "#root-base64-headers-and-body"
+                }
+              ]
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "contentName": "meta.region.body.email",
+              "patterns": [
+                {
+                  "include": "#body-calendar-items"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:text/x-(?:diff|patch)|application/x-patch))|((?i:text/x-(?:diff|patch)|application/x-patch)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:base64))\\b",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+                },
+                "2": {
+                  "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+                },
+                "3": {
+                  "name": "meta.block.header.eml constant.language.eml"
+                }
+              },
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "patterns": [
+                {
+                  "include": "#header-value-rest"
+                },
+                {
+                  "include": "#root-base64-headers-and-body"
+                }
+              ]
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "contentName": "meta.region.body.email source.diff",
+              "patterns": [
+                {
+                  "include": "source.diff"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:text/(?:x-amp-|watch-)?html))|((?i:text/(?:x-amp-|watch-)?html)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:base64))\\b",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+                },
+                "2": {
+                  "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+                },
+                "3": {
+                  "name": "meta.block.header.eml constant.language.eml"
+                }
+              },
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "patterns": [
+                {
+                  "include": "#header-value-rest"
+                },
+                {
+                  "include": "#root-base64-headers-and-body"
+                }
+              ]
+            },
+            {
+              "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:quoted-printable))\\b",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+                },
+                "2": {
+                  "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+                },
+                "3": {
+                  "name": "meta.block.header.eml constant.language.eml"
+                }
+              },
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "patterns": [
+                {
+                  "include": "#header-value-rest"
+                },
+                {
+                  "begin": "^[ \\t]*\\n",
+                  "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+                  "contentName": "meta.region.body.email text.html.basic",
+                  "patterns": [
+                    {
+                      "include": "#quoted-printable"
+                    },
+                    {
+                      "include": "text.html.basic"
+                    }
+                  ]
+                },
+                {
+                  "include": "#headers"
+                }
+              ]
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "contentName": "meta.region.body.email text.html.basic",
+              "patterns": [
+                {
+                  "include": "text.html.basic"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:(?:text|application)/(?:[\\w.+-]+\\+)?xml))|((?i:(?:text|application)/(?:[\\w.+-]+\\+)?xml)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:base64))\\b",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+                },
+                "2": {
+                  "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+                },
+                "3": {
+                  "name": "meta.block.header.eml constant.language.eml"
+                }
+              },
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "patterns": [
+                {
+                  "include": "#header-value-rest"
+                },
+                {
+                  "include": "#root-base64-headers-and-body"
+                }
+              ]
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "contentName": "meta.region.body.email text.xml",
+              "patterns": [
+                {
+                  "include": "text.xml"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:(?:text|application)/(?:[\\w.+-]+\\+)?json))|((?i:(?:text|application)/(?:[\\w.+-]+\\+)?json)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:base64))\\b",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+                },
+                "2": {
+                  "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+                },
+                "3": {
+                  "name": "meta.block.header.eml constant.language.eml"
+                }
+              },
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "patterns": [
+                {
+                  "include": "#header-value-rest"
+                },
+                {
+                  "include": "#root-base64-headers-and-body"
+                }
+              ]
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "contentName": "meta.region.body.email source.json",
+              "patterns": [
+                {
+                  "include": "source.json"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)[a-zA-Z0-9.+-]+/[a-zA-Z0-9.+-]+)|([a-zA-Z0-9.+-]+/[a-zA-Z0-9.+-]+))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:quoted-printable))\\b",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+                },
+                "2": {
+                  "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+                },
+                "3": {
+                  "name": "meta.block.header.eml constant.language.eml"
+                }
+              },
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "patterns": [
+                {
+                  "include": "#header-value-rest"
+                },
+                {
+                  "include": "#root-qp-headers-and-body"
+                }
+              ]
+            },
+            {
+              "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:base64))\\b",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+                },
+                "2": {
+                  "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+                },
+                "3": {
+                  "name": "meta.block.header.eml constant.language.eml"
+                }
+              },
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "patterns": [
+                {
+                  "include": "#header-value-rest"
+                },
+                {
+                  "include": "#root-base64-headers-and-body"
+                }
+              ]
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "contentName": "meta.region.body.email",
+              "patterns": [
+                {
+                  "include": "#body-default-items"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:quoted-printable))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml constant.language.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#header-value-rest"
+            },
+            {
+              "include": "#root-qp-headers-and-body"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:base64))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml constant.language.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#header-value-rest"
+            },
+            {
+              "include": "#root-base64-headers-and-body"
+            }
+          ]
+        },
+        {
+          "begin": "^[ \\t]*\\n",
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "contentName": "meta.region.body.email",
+          "patterns": [
+            {
+              "begin": "^(\\S[^\\n]*)(?:\\n|$)",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.symbol.part.implicit.eml"
+                }
+              },
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "patterns": [
+                {
+                  "include": "#body-default-items"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "include": "#headers"
+        }
+      ]
+    },
+    "root-multipart-headers-and-body": {
+      "patterns": [
+        {
+          "begin": "^[ \\t]*\\n",
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "begin": "^(--)(['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*)(--)([ \\t]*)$",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.boundary.eml punctuation.terminator.eml"
+                },
+                "2": {
+                  "name": "meta.boundary.eml punctuation.terminator.eml variable.language.eml"
+                },
+                "3": {
+                  "name": "meta.boundary.eml punctuation.terminator.eml"
+                },
+                "4": {
+                  "name": "meta.boundary.eml"
+                }
+              },
+              "contentName": "meta.block.body.eml",
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "patterns": [
+                {
+                  "include": "#plaintext-blockquote"
+                },
+                {
+                  "include": "#common"
+                }
+              ]
+            },
+            {
+              "begin": "^(--)(['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*)([ \\t]*)$",
+              "name": "meta.block.body.eml",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.boundary.eml punctuation.separator.sequence.eml"
+                },
+                "2": {
+                  "name": "meta.boundary.eml punctuation.separator.sequence.eml variable.language.eml"
+                },
+                "3": {
+                  "name": "meta.boundary.eml"
+                }
+              },
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "patterns": [
+                {
+                  "include": "#mime-part-headers-and-body"
+                }
+              ]
+            },
+            {
+              "begin": "^(?!--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)(?=[ \\t]*\\S)",
+              "end": "$",
+              "name": "meta.block.body.eml",
+              "patterns": [
+                {
+                  "include": "#plaintext-blockquote"
+                },
+                {
+                  "include": "#common"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "include": "#headers"
+        }
+      ]
+    },
+    "root-image-headers-and-body": {
+      "patterns": [
+        {
+          "begin": "^[ \\t]*\\n",
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "contentName": "meta.region.body.email",
+          "patterns": [
+            {
+              "include": "#base64-image-line"
+            }
+          ]
+        },
+        {
+          "include": "#headers"
+        }
+      ]
+    },
+    "part-image-headers-and-body": {
+      "patterns": [
+        {
+          "begin": "^[ \\t]*\\n",
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "contentName": "meta.region.body.email",
+          "patterns": [
+            {
+              "include": "#base64-image-line"
+            }
+          ]
+        },
+        {
+          "include": "#headers"
+        }
+      ]
+    },
+    "root-base64-headers-and-body": {
+      "patterns": [
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:image/[\\w.+-]+))|((?i:image/[\\w.+-]+)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "include": "#root-image-headers-and-body"
+            }
+          ]
+        },
+        {
+          "include": "#content-type-symbol-header"
+        },
+        {
+          "begin": "^[ \\t]*\\n",
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "contentName": "meta.region.body.email",
+          "patterns": [
+            {
+              "include": "#base64-line"
+            }
+          ]
+        },
+        {
+          "include": "#headers"
+        }
+      ]
+    },
+    "root-qp-headers-and-body": {
+      "patterns": [
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:text/(?:x-amp-|watch-)?html))|((?i:text/(?:x-amp-|watch-)?html)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "contentName": "meta.region.body.email text.html.basic",
+              "patterns": [
+                {
+                  "include": "#quoted-printable"
+                },
+                {
+                  "include": "text.html.basic"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:(?:text|application)/(?:[\\w.+-]+\\+)?xml))|((?i:(?:text|application)/(?:[\\w.+-]+\\+)?xml)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "contentName": "meta.region.body.email text.xml",
+              "patterns": [
+                {
+                  "include": "text.xml"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:(?:text|application)/(?:[\\w.+-]+\\+)?json))|((?i:(?:text|application)/(?:[\\w.+-]+\\+)?json)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "contentName": "meta.region.body.email source.json",
+              "patterns": [
+                {
+                  "include": "source.json"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "include": "#content-type-symbol-header"
+        },
+        {
+          "begin": "^[ \\t]*\\n",
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "contentName": "meta.region.body.email",
+          "patterns": [
+            {
+              "include": "#quoted-printable"
+            },
+            {
+              "include": "#plaintext-blockquote"
+            },
+            {
+              "include": "#common"
+            }
+          ]
+        },
+        {
+          "include": "#headers"
+        }
+      ]
+    },
+    "mime-part-headers-and-body": {
+      "patterns": [
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*((?i:multipart/[\\w.-]+))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(--)(['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*)(--)([ \\t]*)$",
+          "endCaptures": {
+            "1": {
+              "name": "meta.boundary.eml punctuation.terminator.eml"
+            },
+            "2": {
+              "name": "meta.boundary.eml punctuation.terminator.eml variable.language.eml"
+            },
+            "3": {
+              "name": "meta.boundary.eml punctuation.terminator.eml"
+            },
+            "4": {
+              "name": "meta.boundary.eml"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#header-value-rest"
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "contentName": "meta.block.body.eml",
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*--[ \\t]*$)",
+              "patterns": [
+                {
+                  "begin": "^(--)(['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*)([ \\t]*)$",
+                  "beginCaptures": {
+                    "1": {
+                      "name": "meta.boundary.eml punctuation.separator.sequence.eml"
+                    },
+                    "2": {
+                      "name": "meta.boundary.eml punctuation.separator.sequence.eml variable.language.eml"
+                    },
+                    "3": {
+                      "name": "meta.boundary.eml"
+                    }
+                  },
+                  "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+                  "patterns": [
+                    {
+                      "include": "#mime-part-headers-and-body"
+                    }
+                  ]
+                },
+                {
+                  "include": "#plaintext-blockquote"
+                },
+                {
+                  "include": "#common"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:image/[\\w.+-]+))|((?i:image/[\\w.+-]+)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "include": "#part-image-headers-and-body"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:message/rfc822))|((?i:message/rfc822)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "contentName": "meta.region.body.email",
+              "patterns": [
+                {
+                  "include": "#embedded-rfc822"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:message/[\\w-]+))|((?i:message/[\\w-]+)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "contentName": "meta.region.body.email",
+              "patterns": [
+                {
+                  "include": "#headers"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:text/calendar))|((?i:text/calendar)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:base64))\\b",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+                },
+                "2": {
+                  "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+                },
+                "3": {
+                  "name": "meta.block.header.eml constant.language.eml"
+                }
+              },
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "patterns": [
+                {
+                  "include": "#header-value-rest"
+                },
+                {
+                  "include": "#part-base64-headers-and-body"
+                }
+              ]
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "contentName": "meta.region.body.email",
+              "patterns": [
+                {
+                  "include": "#body-calendar-items"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:text/x-(?:diff|patch)|application/x-patch))|((?i:text/x-(?:diff|patch)|application/x-patch)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:base64))\\b",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+                },
+                "2": {
+                  "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+                },
+                "3": {
+                  "name": "meta.block.header.eml constant.language.eml"
+                }
+              },
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "patterns": [
+                {
+                  "include": "#header-value-rest"
+                },
+                {
+                  "include": "#part-base64-headers-and-body"
+                }
+              ]
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "contentName": "meta.region.body.email source.diff",
+              "patterns": [
+                {
+                  "include": "source.diff"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:text/(?:x-amp-|watch-)?html))|((?i:text/(?:x-amp-|watch-)?html)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:base64))\\b",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+                },
+                "2": {
+                  "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+                },
+                "3": {
+                  "name": "meta.block.header.eml constant.language.eml"
+                }
+              },
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "patterns": [
+                {
+                  "include": "#header-value-rest"
+                },
+                {
+                  "include": "#part-base64-headers-and-body"
+                }
+              ]
+            },
+            {
+              "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:quoted-printable))\\b",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+                },
+                "2": {
+                  "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+                },
+                "3": {
+                  "name": "meta.block.header.eml constant.language.eml"
+                }
+              },
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "patterns": [
+                {
+                  "include": "#header-value-rest"
+                },
+                {
+                  "begin": "^[ \\t]*\\n",
+                  "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+                  "contentName": "meta.region.body.email text.html.basic",
+                  "patterns": [
+                    {
+                      "include": "#quoted-printable"
+                    },
+                    {
+                      "include": "text.html.basic"
+                    }
+                  ]
+                },
+                {
+                  "include": "#headers"
+                }
+              ]
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "contentName": "meta.region.body.email text.html.basic",
+              "patterns": [
+                {
+                  "include": "text.html.basic"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:(?:text|application)/(?:[\\w.+-]+\\+)?xml))|((?i:(?:text|application)/(?:[\\w.+-]+\\+)?xml)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:base64))\\b",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+                },
+                "2": {
+                  "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+                },
+                "3": {
+                  "name": "meta.block.header.eml constant.language.eml"
+                }
+              },
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "patterns": [
+                {
+                  "include": "#header-value-rest"
+                },
+                {
+                  "include": "#part-base64-headers-and-body"
+                }
+              ]
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "contentName": "meta.region.body.email text.xml",
+              "patterns": [
+                {
+                  "include": "text.xml"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:(?:text|application)/(?:[\\w.+-]+\\+)?json))|((?i:(?:text|application)/(?:[\\w.+-]+\\+)?json)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:base64))\\b",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+                },
+                "2": {
+                  "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+                },
+                "3": {
+                  "name": "meta.block.header.eml constant.language.eml"
+                }
+              },
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "patterns": [
+                {
+                  "include": "#header-value-rest"
+                },
+                {
+                  "include": "#part-base64-headers-and-body"
+                }
+              ]
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "contentName": "meta.region.body.email source.json",
+              "patterns": [
+                {
+                  "include": "source.json"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)[a-zA-Z0-9.+-]+/[a-zA-Z0-9.+-]+)|([a-zA-Z0-9.+-]+/[a-zA-Z0-9.+-]+))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:quoted-printable))\\b",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+                },
+                "2": {
+                  "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+                },
+                "3": {
+                  "name": "meta.block.header.eml constant.language.eml"
+                }
+              },
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "patterns": [
+                {
+                  "include": "#header-value-rest"
+                },
+                {
+                  "include": "#part-qp-headers-and-body"
+                }
+              ]
+            },
+            {
+              "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:base64))\\b",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+                },
+                "2": {
+                  "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+                },
+                "3": {
+                  "name": "meta.block.header.eml constant.language.eml"
+                }
+              },
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "patterns": [
+                {
+                  "include": "#header-value-rest"
+                },
+                {
+                  "include": "#part-base64-headers-and-body"
+                }
+              ]
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "contentName": "meta.region.body.email",
+              "patterns": [
+                {
+                  "include": "#body-default-items"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:quoted-printable))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml constant.language.eml"
+            }
+          },
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "patterns": [
+            {
+              "include": "#header-value-rest"
+            },
+            {
+              "include": "#part-qp-headers-and-body"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*((?i:base64))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml constant.language.eml"
+            }
+          },
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "patterns": [
+            {
+              "include": "#header-value-rest"
+            },
+            {
+              "include": "#part-base64-headers-and-body"
+            }
+          ]
+        },
+        {
+          "begin": "^[ \\t]*\\n",
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "contentName": "meta.region.body.email",
+          "patterns": [
+            {
+              "begin": "^(\\S[^\\n]*)(?:\\n|$)",
+              "beginCaptures": {
+                "1": {
+                  "name": "meta.symbol.part.implicit.eml"
+                }
+              },
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "patterns": [
+                {
+                  "include": "#body-default-items"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "include": "#headers"
+        }
+      ]
+    },
+    "part-base64-headers-and-body": {
+      "patterns": [
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:image/[\\w.+-]+))|((?i:image/[\\w.+-]+)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "include": "#part-image-headers-and-body"
+            }
+          ]
+        },
+        {
+          "include": "#content-type-symbol-header"
+        },
+        {
+          "begin": "^[ \\t]*\\n",
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "contentName": "meta.region.body.email",
+          "patterns": [
+            {
+              "include": "#base64-line"
+            }
+          ]
+        },
+        {
+          "include": "#headers"
+        }
+      ]
+    },
+    "part-qp-headers-and-body": {
+      "patterns": [
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:text/(?:x-amp-|watch-)?html))|((?i:text/(?:x-amp-|watch-)?html)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "contentName": "meta.region.body.email text.html.basic",
+              "patterns": [
+                {
+                  "include": "#quoted-printable"
+                },
+                {
+                  "include": "text.html.basic"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:(?:text|application)/(?:[\\w.+-]+\\+)?xml))|((?i:(?:text|application)/(?:[\\w.+-]+\\+)?xml)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "contentName": "meta.region.body.email text.xml",
+              "patterns": [
+                {
+                  "include": "text.xml"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:(?:text|application)/(?:[\\w.+-]+\\+)?json))|((?i:(?:text|application)/(?:[\\w.+-]+\\+)?json)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "contentName": "meta.region.body.email source.json",
+              "patterns": [
+                {
+                  "include": "source.json"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "include": "#content-type-symbol-header"
+        },
+        {
+          "begin": "^[ \\t]*\\n",
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "contentName": "meta.region.body.email",
+          "patterns": [
+            {
+              "include": "#quoted-printable"
+            },
+            {
+              "include": "#plaintext-blockquote"
+            },
+            {
+              "include": "#common"
+            }
+          ]
+        },
+        {
+          "include": "#headers"
+        }
+      ]
+    },
+    "embedded-rfc822": {
+      "patterns": [
+        {
+          "include": "#mime-part-headers-and-body"
+        }
+      ]
+    },
+    "headers": {
+      "patterns": [
+        {
+          "begin": "^((?i:From|To|Cc|Bcc|Date))(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml entity.name.tag.header.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Subject))(:)[ \\t]*",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml entity.name.tag.header.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml markup.heading.eml",
+          "patterns": [
+            {
+              "include": "#subject-header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Message-ID))(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml entity.name.tag.header.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#message-id-header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:In-Reply-To|References))(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml entity.name.tag.header.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#id-reference-header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Received))(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml meta.received.eml",
+          "patterns": [
+            {
+              "include": "#received-header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-ID))(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#id-reference-header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:MIME-Version|Content-Disposition|Content-Description))(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:ARC-[A-Za-z0-9-]+|Authentication-Results|(?:X-)?(?:[A-Za-z0-9]+-)*(?:DomainKey|DKIM|Message)-Signature|Received-SPF))(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml support.type.header.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Transfer-Encoding))(:)[ \\t]*([a-zA-Z0-9-]+)\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml constant.language.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:x-[a-z0-9-]+))\\b(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml entity.other.attribute-name.header.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:[a-z0-9-]+))\\b(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml entity.name.tag.header.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#header-value-items"
+            }
+          ]
+        }
+      ]
+    },
+    "content-type-symbol-header": {
+      "patterns": [
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)[a-zA-Z0-9.+-]+/[a-zA-Z0-9.+-]+)|([a-zA-Z0-9.+-]+/[a-zA-Z0-9.+-]+))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            }
+          ]
+        }
+      ]
+    },
+    "content-type-header-rest": {
+      "patterns": [
+        {
+          "begin": "(?!^)(?=[^\\n]*\\b(?i:name)\\*?=)",
+          "end": "\\n",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml meta.symbol.attachment.eml",
+          "patterns": [
+            {
+              "include": "#header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "(?!^)(?!$)",
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^(?=[ \\t]+\\S)",
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#header-value-items"
+            }
+          ]
+        }
+      ]
+    },
+    "header-value-rest": {
+      "patterns": [
+        {
+          "begin": "(?!^)(?!$)",
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^(?=[ \\t]+\\S)",
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.block.header.eml meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#header-value-items"
+            }
+          ]
+        }
+      ]
+    },
+    "header-comment": {
+      "patterns": [
+        {
+          "begin": "\\(",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.begin.eml"
+            }
+          },
+          "end": "(\\))|^(?=\\S|$)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.end.eml"
+            }
+          },
+          "name": "comment.block.eml",
+          "patterns": [
+            {
+              "match": "\\\\[()]",
+              "name": "constant.character.escape.eml"
+            },
+            {
+              "include": "#header-comment"
+            }
+          ]
+        }
+      ]
+    },
+    "subject-header-value-items": {
+      "patterns": [
+        {
+          "include": "#header-comment"
+        },
+        {
+          "include": "#encoded-words"
+        },
+        {
+          "include": "#common"
+        }
+      ]
+    },
+    "message-id-header-value-items": {
+      "patterns": [
+        {
+          "include": "#header-comment"
+        },
+        {
+          "match": "(<)((?i:[-a-z0-9._+!#$%&'*/=?^`{|}~]+@[-a-z0-9.]+))(>)",
+          "name": "meta.symbol.message-id.eml",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.eml"
+            },
+            "2": {
+              "name": "entity.name.label.eml"
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.eml"
+            }
+          }
+        },
+        {
+          "include": "#header-value-items"
+        }
+      ]
+    },
+    "id-reference-header-value-items": {
+      "patterns": [
+        {
+          "include": "#header-comment"
+        },
+        {
+          "match": "(<)((?i:[-a-z0-9._+!#$%&'*/=?^`{|}~]+@[-a-z0-9.]+))(>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.eml"
+            },
+            "2": {
+              "name": "entity.name.label.eml"
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.eml"
+            }
+          }
+        },
+        {
+          "include": "#header-value-items"
+        }
+      ]
+    },
+    "header-value-items": {
+      "patterns": [
+        {
+          "include": "#header-comment"
+        },
+        {
+          "match": "(?:^|(?<=[ \\t:,]))(<)(>)(?=[ \\t;,\\r\\n]|$)",
+          "name": "constant.language.null-sender.eml",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.eml"
+            },
+            "2": {
+              "name": "punctuation.definition.string.end.eml"
+            }
+          }
+        },
+        {
+          "match": "(?:^|(?<=[:,]))[ \\t]+([^\\s\"<>,;:=()?@](?:[^\"<>,;:=()@\\r\\n]{0,120}[^\\s\"<>,;:=()?@])?)[ \\t]+(<)((?i:[-a-z0-9._+]+@[-a-z0-9.]+))(>)",
+          "captures": {
+            "1": {
+              "name": "string.unquoted.display-name.eml"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.eml"
+            },
+            "3": {
+              "name": "markup.underline.link.email.eml"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.eml"
+            }
+          }
+        },
+        {
+          "include": "#common"
+        },
+        {
+          "begin": "\\b([a-zA-Z0-9-]+)\\b(=)(?!\\s|=)",
+          "beginCaptures": {
+            "1": {
+              "name": "variable.other.readwrite.eml"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.eml"
+            }
+          },
+          "end": "(?=[\\s;,]|$)",
+          "patterns": [
+            {
+              "include": "#string-double-quote"
+            },
+            {
+              "include": "#header-sub-values"
+            }
+          ]
+        },
+        {
+          "match": ";",
+          "name": "punctuation.separator.sequence.eml"
+        },
+        {
+          "include": "#string-double-quote"
+        },
+        {
+          "include": "#mime-type"
+        }
+      ]
+    },
+    "received-header-value-items": {
+      "patterns": [
+        {
+          "include": "#received-header-comment"
+        },
+        {
+          "match": "(?:^|(?<=[ \\t:]))((?i:id))(?:[ \\t]+(?!<|(?i:from|by|via|with|id|for|tls)(?=[ \\t]|$))([a-zA-Z0-9._+/=-]+))?(?=[ \\t;()]|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.clause.received.eml"
+            },
+            "2": {
+              "name": "constant.other.id.eml"
+            }
+          }
+        },
+        {
+          "match": "(?:^|(?<=[ \\t:]))((?i:from|by))(?:[ \\t]+(?!(?:\\[|<|\\b(?:(?:(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9])\\.){3}(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9]))\\b|(?i:from|by|via|with|id|for|tls)(?=[ \\t]|$)))([a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*\\.?))?(?=[ \\t;(]|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.clause.received.eml"
+            },
+            "2": {
+              "name": "entity.name.domain.eml"
+            }
+          }
+        },
+        {
+          "match": "(?:^|(?<=[ \\t:]))((?i:with))(?:[ \\t]+((?i:(?:UTF8)?(?:E?SMTP|LMTP)S?A?|HTTPS?|IMAP|LOCAL|UUCP))\\b)?(?=[ \\t;()]|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.clause.received.eml"
+            },
+            "2": {
+              "name": "constant.language.protocol.eml"
+            }
+          }
+        },
+        {
+          "match": "(?:^|(?<=[ \\t:]))((?i:via|for|tls))(?=[ \\t]|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.clause.received.eml"
+            }
+          }
+        },
+        {
+          "include": "#received-tls-tokens"
+        },
+        {
+          "include": "#common"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.separator.sequence.eml"
+        },
+        {
+          "include": "#string-double-quote"
+        }
+      ]
+    },
+    "received-header-comment": {
+      "patterns": [
+        {
+          "begin": "\\(",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.begin.eml"
+            }
+          },
+          "end": "(\\))|^(?=\\S|$)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.end.eml"
+            }
+          },
+          "name": "comment.block.eml",
+          "patterns": [
+            {
+              "match": "\\\\[()]",
+              "name": "constant.character.escape.eml"
+            },
+            {
+              "include": "#received-header-comment"
+            },
+            {
+              "include": "#ip-addresses"
+            },
+            {
+              "include": "#received-tls-tokens"
+            },
+            {
+              "begin": "\\b([a-zA-Z0-9-]+)\\b(=)(?!\\s|=)",
+              "beginCaptures": {
+                "1": {
+                  "name": "variable.other.readwrite.eml"
+                },
+                "2": {
+                  "name": "keyword.operator.assignment.eml"
+                }
+              },
+              "end": "(?=[\\s;,)])|^(?=\\S|$)",
+              "patterns": [
+                {
+                  "include": "#received-tls-tokens"
+                },
+                {
+                  "include": "#string-double-quote"
+                },
+                {
+                  "include": "#ip-addresses"
+                },
+                {
+                  "match": "(\\d+)(/)(\\d+)(?=[\\s;,)])",
+                  "captures": {
+                    "1": {
+                      "name": "constant.numeric.integer.eml"
+                    },
+                    "2": {
+                      "name": "punctuation.separator.sequence.eml"
+                    },
+                    "3": {
+                      "name": "constant.numeric.integer.eml"
+                    }
+                  }
+                },
+                {
+                  "match": "\\d+(?=[\\s;,)])",
+                  "name": "constant.numeric.integer.eml"
+                },
+                {
+                  "match": "[^\\s;,)]+",
+                  "name": "string.unquoted.eml"
+                }
+              ]
+            },
+            {
+              "include": "#email-addresses"
+            }
+          ]
+        }
+      ]
+    },
+    "received-tls-tokens": {
+      "patterns": [
+        {
+          "match": "\\b(?i:TLS(?:v\\d+(?:\\.\\d+)*|\\d+(?:_\\d+)*)|TLS_[A-Z0-9_]+|SSLv\\d+(?:\\.\\d+)*)\\b",
+          "name": "constant.language.tls.eml"
+        }
+      ]
+    },
+    "header-sub-values": {
+      "patterns": [
+        {
+          "match": "(?:\\b|\\B-)\\d+(\\.)\\d+(?=[\\s;\"]|$)",
+          "name": "constant.numeric.float.eml",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.decimal.eml"
+            }
+          }
+        },
+        {
+          "match": "(?:\\b|\\B-)\\d+(?=[\\s;\"]|$)",
+          "name": "constant.numeric.integer.eml"
+        },
+        {
+          "include": "#common"
+        },
+        {
+          "include": "#mime-type"
+        },
+        {
+          "match": "[^\\s;,]+",
+          "name": "string.unquoted.eml"
+        }
+      ]
+    },
+    "string-double-quote": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.eml"
+            }
+          },
+          "end": "\"",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.eml"
+            }
+          },
+          "name": "string.quoted.double.eml",
+          "patterns": [
+            {
+              "match": "\\\\\"",
+              "name": "constant.character.escape.eml"
+            },
+            {
+              "include": "#common"
+            },
+            {
+              "include": "#mime-type"
+            }
+          ]
+        }
+      ]
+    },
+    "mime-type": {
+      "patterns": [
+        {
+          "match": "\\b(?i:text|application|multipart|message|image|audio|video)/[a-zA-Z0-9.+-]+\\b",
+          "name": "entity.name.enum.eml"
+        }
+      ]
+    },
+    "body-calendar-items": {
+      "patterns": [
+        {
+          "match": "^BEGIN:(VCALENDAR|VEVENT|VTODO|VJOURNAL|VFREEBUSY|VALARM|VTIMEZONE)\\b",
+          "name": "keyword.control.component.begin.ics",
+          "captures": {
+            "1": {
+              "name": "entity.name.section.ics"
+            }
+          }
+        },
+        {
+          "match": "^END:(VCALENDAR|VEVENT|VTODO|VJOURNAL|VFREEBUSY|VALARM|VTIMEZONE)\\b",
+          "name": "keyword.control.component.end.ics",
+          "captures": {
+            "1": {
+              "name": "entity.name.section.ics"
+            }
+          }
+        },
+        {
+          "begin": "^([a-zA-Z0-9-]+)(?:(;)([^:]*))?(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.other.property.ics"
+            },
+            "2": {
+              "name": "punctuation.separator.parameters.ics"
+            },
+            "3": {
+              "name": "meta.attribute.parameter.ics"
+            },
+            "4": {
+              "name": "punctuation.separator.key-value.ics"
+            }
+          },
+          "end": "$",
+          "contentName": "string.unquoted.ics",
+          "patterns": [
+            {
+              "include": "#common"
+            }
+          ]
+        },
+        {
+          "include": "#common"
+        }
+      ]
+    },
+    "body-default-items": {
+      "patterns": [
+        {
+          "include": "#plaintext-blockquote"
+        },
+        {
+          "include": "#common"
+        },
+        {
+          "include": "#base64-line"
+        }
+      ]
+    },
+    "base64-image-line": {
+      "patterns": [
+        {
+          "match": "^(?:[0-9A-Za-z+/]{4})+(?:[0-9A-Za-z+/]{2}==|[0-9A-Za-z+/]{3}=)?[ \\t]*$",
+          "name": "meta.block.base64.image.eml string.unquoted.eml"
+        }
+      ]
+    },
+    "base64-line": {
+      "patterns": [
+        {
+          "match": "^(?:[0-9A-Za-z+/]{4})+(?:[0-9A-Za-z+/]{2}==|[0-9A-Za-z+/]{3}=)?[ \\t]*$",
+          "name": "meta.block.base64.eml string.unquoted.eml"
+        }
+      ]
+    },
+    "plaintext-blockquote": {
+      "patterns": [
+        {
+          "begin": "^(?:>[ \\t]*){1,8}",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.eml"
+            }
+          },
+          "end": "$",
+          "name": "markup.quote.eml comment.line.quote.eml",
+          "patterns": [
+            {
+              "include": "#common"
+            }
+          ]
+        }
+      ]
+    },
+    "quoted-printable": {
+      "patterns": [
+        {
+          "match": "=[0-9a-fA-F]{2}",
+          "name": "constant.character.escape.eml"
+        },
+        {
+          "match": "=[ \\t]*$",
+          "name": "punctuation.separator.continuation.eml"
+        }
+      ]
+    },
+    "encoded-words": {
+      "patterns": [
+        {
+          "begin": "(=\\?)((?i:[a-z0-9_.-]+(?:\\*[a-z0-9_.-]+)?))(\\?)([qQ])(\\?)",
+          "name": "meta.encoded-word.eml",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.eml"
+            },
+            "2": {
+              "name": "entity.name.enum.eml"
+            },
+            "3": {
+              "name": "punctuation.separator.sequence.eml"
+            },
+            "4": {
+              "name": "constant.language.eml"
+            },
+            "5": {
+              "name": "punctuation.separator.sequence.eml"
+            }
+          },
+          "end": "(\\?=)|$",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.end.eml"
+            }
+          },
+          "patterns": [
+            {
+              "match": "[ \\t]",
+              "name": "invalid.illegal.eml"
+            },
+            {
+              "include": "#quoted-printable"
+            }
+          ]
+        },
+        {
+          "begin": "(=\\?)((?i:[a-z0-9_.-]+(?:\\*[a-z0-9_.-]+)?))(\\?)([bB])(\\?)",
+          "name": "meta.encoded-word.eml",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.eml"
+            },
+            "2": {
+              "name": "entity.name.enum.eml"
+            },
+            "3": {
+              "name": "punctuation.separator.sequence.eml"
+            },
+            "4": {
+              "name": "constant.language.eml"
+            },
+            "5": {
+              "name": "punctuation.separator.sequence.eml"
+            }
+          },
+          "end": "(\\?=)|$",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.end.eml"
+            }
+          },
+          "patterns": [
+            {
+              "match": "(?:[0-9A-Za-z+/]{4})+(?:[0-9A-Za-z+/]{2}==|[0-9A-Za-z+/]{3}=)?",
+              "name": "meta.block.base64.eml string.unquoted.eml"
+            },
+            {
+              "match": "[^\\s?]+",
+              "name": "invalid.illegal.eml"
+            },
+            {
+              "match": "[ \\t]",
+              "name": "invalid.illegal.eml"
+            }
+          ]
+        }
+      ]
+    },
+    "common": {
+      "patterns": [
+        {
+          "include": "#ip-addresses"
+        },
+        {
+          "include": "#email-addresses"
+        },
+        {
+          "include": "#uris"
+        },
+        {
+          "include": "#timestamps"
+        },
+        {
+          "include": "#encoded-words"
+        }
+      ]
+    },
+    "timestamps": {
+      "patterns": [
+        {
+          "match": "\\b(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)(,)[ \\t]+)?(?:0?[1-9]|[12]\\d|3[01])[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+(?:19\\d{2}|20\\d{2})(?:[ \\t]+(?:[01]\\d|2[0-3])(:)(?:[0-5]\\d)(?:(:)(?:[0-5]\\d)(?:(\\.)\\d{1,4})?)?(?:[ \\t]+([+-])(?:0\\d{3}|1[0-2]\\d{2}))?)?\\b",
+          "name": "constant.numeric.date-time.eml",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.sequence.eml"
+            },
+            "2": {
+              "name": "punctuation.separator.sequence.eml"
+            },
+            "3": {
+              "name": "punctuation.separator.sequence.eml"
+            },
+            "4": {
+              "name": "punctuation.separator.decimal.eml"
+            },
+            "5": {
+              "name": "keyword.operator.arithmetic.eml"
+            }
+          }
+        }
+      ]
+    },
+    "ip-addresses": {
+      "patterns": [
+        {
+          "match": "(\\[)\\b(?:(?:(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9])\\.){3}(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9]))\\b(\\])",
+          "name": "constant.numeric.ip-address.v4.eml",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.constant.begin.eml"
+            },
+            "2": {
+              "name": "punctuation.definition.constant.end.eml"
+            }
+          }
+        },
+        {
+          "match": "\\b(?:(?:(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9])\\.){3}(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9]))\\b",
+          "name": "constant.numeric.ip-address.v4.eml"
+        },
+        {
+          "match": "(\\[)((?i:IPv6))(:)(?i:(?:::(?:ffff(?::0{1,4}){0,1}:){0,1}\\b(?:(?:(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9])\\.){3}(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9]))\\b)|(?:(?:[0-9a-f]{1,4}:){1,4}:\\b(?:(?:(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9])\\.){3}(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9]))\\b)|(?:fe80:(?::[0-9a-f]{1,4}){0,4}%[0-9a-z]{1,})|(?:(?:[0-9a-f]{1,4}:){7,7}[0-9a-f]{1,4})|(?:[0-9a-f]{1,4}:(?::[0-9a-f]{1,4}){1,6})|(?:(?:[0-9a-f]{1,4}:){1,2}(?::[0-9a-f]{1,4}){1,5})|(?:(?:[0-9a-f]{1,4}:){1,3}(?::[0-9a-f]{1,4}){1,4})|(?:(?:[0-9a-f]{1,4}:){1,4}(?::[0-9a-f]{1,4}){1,3})|(?:(?:[0-9a-f]{1,4}:){1,5}(?::[0-9a-f]{1,4}){1,2})|(?:(?:[0-9a-f]{1,4}:){1,6}:[0-9a-f]{1,4})|(?:(?:[0-9a-f]{1,4}:){1,7}:)|(?::(?:(?::[0-9a-f]{1,4}){1,7}|:)))(?![0-9A-Za-z:])(\\])",
+          "name": "constant.numeric.ip-address.v6.eml",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.constant.begin.eml"
+            },
+            "2": {
+              "name": "constant.language.eml"
+            },
+            "3": {
+              "name": "punctuation.separator.sequence.eml"
+            },
+            "4": {
+              "name": "punctuation.definition.constant.end.eml"
+            }
+          }
+        },
+        {
+          "match": "(\\[)(?i:(?:::(?:ffff(?::0{1,4}){0,1}:){0,1}\\b(?:(?:(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9])\\.){3}(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9]))\\b)|(?:(?:[0-9a-f]{1,4}:){1,4}:\\b(?:(?:(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9])\\.){3}(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9]))\\b)|(?:fe80:(?::[0-9a-f]{1,4}){0,4}%[0-9a-z]{1,})|(?:(?:[0-9a-f]{1,4}:){7,7}[0-9a-f]{1,4})|(?:[0-9a-f]{1,4}:(?::[0-9a-f]{1,4}){1,6})|(?:(?:[0-9a-f]{1,4}:){1,2}(?::[0-9a-f]{1,4}){1,5})|(?:(?:[0-9a-f]{1,4}:){1,3}(?::[0-9a-f]{1,4}){1,4})|(?:(?:[0-9a-f]{1,4}:){1,4}(?::[0-9a-f]{1,4}){1,3})|(?:(?:[0-9a-f]{1,4}:){1,5}(?::[0-9a-f]{1,4}){1,2})|(?:(?:[0-9a-f]{1,4}:){1,6}:[0-9a-f]{1,4})|(?:(?:[0-9a-f]{1,4}:){1,7}:)|(?::(?:(?::[0-9a-f]{1,4}){1,7}|:)))(?![0-9A-Za-z:])(\\])",
+          "name": "constant.numeric.ip-address.v6.eml",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.constant.begin.eml"
+            },
+            "2": {
+              "name": "punctuation.definition.constant.end.eml"
+            }
+          }
+        },
+        {
+          "match": "(?i:(?:::(?:ffff(?::0{1,4}){0,1}:){0,1}\\b(?:(?:(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9])\\.){3}(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9]))\\b)|(?:(?:[0-9a-f]{1,4}:){1,4}:\\b(?:(?:(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9])\\.){3}(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9][0-9])|(?:[1-9][0-9])|[0-9]))\\b)|(?:fe80:(?::[0-9a-f]{1,4}){0,4}%[0-9a-z]{1,})|(?:(?:[0-9a-f]{1,4}:){7,7}[0-9a-f]{1,4})|(?:[0-9a-f]{1,4}:(?::[0-9a-f]{1,4}){1,6})|(?:(?:[0-9a-f]{1,4}:){1,2}(?::[0-9a-f]{1,4}){1,5})|(?:(?:[0-9a-f]{1,4}:){1,3}(?::[0-9a-f]{1,4}){1,4})|(?:(?:[0-9a-f]{1,4}:){1,4}(?::[0-9a-f]{1,4}){1,3})|(?:(?:[0-9a-f]{1,4}:){1,5}(?::[0-9a-f]{1,4}){1,2})|(?:(?:[0-9a-f]{1,4}:){1,6}:[0-9a-f]{1,4})|(?:(?:[0-9a-f]{1,4}:){1,7}:)|(?::(?:(?::[0-9a-f]{1,4}){1,7}|:)))(?![0-9A-Za-z:])",
+          "name": "constant.numeric.ip-address.v6.eml"
+        }
+      ]
+    },
+    "email-addresses": {
+      "patterns": [
+        {
+          "match": "(<?)mailto(:)([\\w.@-]+)(>?)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.eml"
+            },
+            "2": {
+              "name": "punctuation.separator.sequence.eml"
+            },
+            "3": {
+              "name": "markup.underline.link.email.eml"
+            },
+            "4": {
+              "name": "punctuation.definition.string.end.eml"
+            }
+          }
+        },
+        {
+          "match": "(<?)((?i:[-a-z0-9._+]+@[-a-z0-9.]+))(>?)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.eml"
+            },
+            "2": {
+              "name": "markup.underline.link.email.eml"
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.eml"
+            }
+          }
+        }
+      ]
+    },
+    "uris": {
+      "patterns": [
+        {
+          "match": "(<?)(https?:[^\\s>]+)(>?)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.eml"
+            },
+            "2": {
+              "name": "markup.underline.link.url.eml"
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.eml"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

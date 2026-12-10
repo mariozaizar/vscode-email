@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-09
+
+### Added
+- Added complete TextMate grammar (`syntaxes/email.tmLanguage.json`, scope `text.eml`) registered in `package.json` with embedded language mappings (`html`, `xml`, `json`, `diff`).
+- Highlighted RFC 5322 core headers (`From`, `To`, `Cc`, `Bcc`, `Subject`, `Date`, `Message-ID`, `In-Reply-To`, `References`), folded multiline continuations, display names, nested header comments, and null sender bounce paths (`<>`).
+- Highlighted authentication & security headers (`DKIM-Signature`, `ARC-*`, `Authentication-Results`, `Received-SPF`) and custom `X-*` headers.
+- Highlighted RFC 5321 `Received:` delivery traces (hostnames, IPv4/IPv6, `[IPv6:...]`, TLS comments and cipher suites, protocols, queue IDs, and timestamps).
+- Highlighted RFC 2047 encoded-words (`=?charset[*lang]?B|Q?encoded-text?=`) across international charsets, including invalid unclosed/whitespace flagging.
+- Added MIME multipart and nested multipart boundary tracking with embedded language routing for `text/html`, `text/x-amp-html`, `text/xml`, `text/calendar` (iCalendar), `application/json`, `text/x-diff`, `message/rfc822`, and `message/delivery-status`.
+- Added transfer encoding scoping (`base64`, image Base64, `quoted-printable`), quoted reply lines (`> `), and MBOX `From ` envelope separators.
+- Added `vscode-textmate` + `vscode-oniguruma` grammar test suite (`tests/grammar.test.mjs`) validating scopes, all 32 fixtures in `tests/fixtures/emails/`, and linear-time ReDoS performance guardrails.
+
 ## [0.1.2] - 2026-12-09
 
 ### Security
@@ -45,6 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation and community policies: `README.md`, `FEATURES.md`, `TODO.md`, `INSTALL.md`, `CONTRIBUTING.md`, `RELEASE.md`, `AGENTS.md`, `ACCESSIBILITY.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `LICENSE.md`.
 - Synced 32 verified email test fixtures from `mariozaizar/emails@v1.2.0` into `tests/fixtures/emails/` via `scripts/sync_fixtures.sh`.
 
+[0.2.0]: https://github.com/mariozaizar/vscode-email/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/mariozaizar/vscode-email/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/mariozaizar/vscode-email/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/mariozaizar/vscode-email/compare/v0.0.2...v0.1.0
