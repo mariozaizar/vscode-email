@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+- Upgraded `@vscode/vsce` to `^4.1.1` and `ovsx` to `^1.4.0` (updating CI Node matrix to `22` / `24`), eliminating the transitive `glob@13.0.7` dependency flagged by Dependabot alerts #2 (`GHSA-qxr8-q827-836c`) and #4 (`GHSA-c6wh-w8c3-cv3g`).
+
 ## [0.1.0] - 2026-12-09
 
 ### Added
