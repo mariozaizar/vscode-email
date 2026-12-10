@@ -7,6 +7,23 @@
 1. Open your editor and go to the Extensions view (`Cmd+Shift+X` on macOS / `Ctrl+Shift+X` on Windows & Linux).
 2. Search for **Email** (`mariozaizar.email`) and click **Install**.
 
+## Installing from a `.vsix` Package (GitHub Releases)
+
+Pre-built `email-X.Y.Z.vsix` packages and `SHA256SUMS.txt` checksums are attached to every release on **[GitHub Releases](https://github.com/mariozaizar/vscode-email/releases/latest)**:
+
+1. Download `email-X.Y.Z.vsix` (and optionally verify it with `shasum -a 256 -c SHA256SUMS.txt` or `sha256sum -c SHA256SUMS.txt`).
+2. Install it via CLI or the Extensions view (`...` → **Install from VSIX...**):
+   ```bash
+   code --install-extension email-*.vsix
+   ```
+
+Or build the `.vsix` locally from source:
+
+```bash
+npm run vsix
+code --install-extension email-*.vsix
+```
+
 ## Local Development Installation
 
 1. Clone this repository and install dependencies:
@@ -22,12 +39,3 @@
    ./scripts/link_vscode.sh            # Visual Studio Code (~/.vscode/extensions)
    ./scripts/link_vscode.sh cursor     # Or pass a fork: codium, cursor, windsurf, antigravity
    ```
-
-## Installing from a `.vsix` Package
-
-Build the `.vsix` locally and install it into Visual Studio Code or any compatible fork:
-
-```bash
-npm run vsix
-code --install-extension email-*.vsix
-```
