@@ -1,4 +1,8 @@
 import * as vscode from 'vscode';
+import {
+  createNewEmailFromTemplate,
+  EMAIL_TEMPLATE_COMMANDS,
+} from './commands/createEmail.js';
 import { toggleEmailComment } from './commands/toggleComment.js';
 import { EmailFoldingRangeProvider } from './providers/foldingProvider.js';
 import {
@@ -22,7 +26,12 @@ export function activate(context: vscode.ExtensionContext): void {
       EMAIL_SELECTOR,
       new EmailFoldingRangeProvider()
     ),
-    vscode.commands.registerCommand('email.toggleComment', toggleEmailComment)
+    vscode.commands.registerCommand('email.toggleComment', toggleEmailComment),
+    ...EMAIL_TEMPLATE_COMMANDS.map((template) =>
+      vscode.commands.registerCommand(template.command, (contextUri?: vscode.Uri) =>
+        createNewEmailFromTemplate(template, contextUri)
+      )
+    )
   );
 }
 

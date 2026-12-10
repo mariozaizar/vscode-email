@@ -154,35 +154,90 @@ test('language-configuration.json defines comments and bracket pairs', () => {
   assert.ok(Array.isArray(langConfig.surroundingPairs) && langConfig.surroundingPairs.length >= 4);
 });
 
-test('contributes.snippets, commands, and keybindings are properly configured', () => {
-  const snippet = pkg.contributes?.snippets?.find((s) => s.language === 'email');
-  assert.ok(snippet, 'email snippets contribution must exist');
-  assert.equal(snippet.path, './snippets/email.json');
+test('contributes.commands and keybindings are properly configured', () => {
+  assert.equal(pkg.contributes?.snippets, undefined, 'email templates are exposed as commands, not snippets');
 
-  const snippetFile = path.join(repoRoot, snippet.path);
-  assert.ok(fs.existsSync(snippetFile), 'snippets/email.json must exist');
-  const snippets = JSON.parse(fs.readFileSync(snippetFile, 'utf8'));
-  const prefixes = Object.values(snippets).map((s) => s.prefix);
-  for (const expected of ['eml-plain', 'eml-html', 'eml-multipart', 'eml-attachment', 'eml-reply']) {
-    assert.ok(prefixes.includes(expected), `expected snippet prefix "${expected}"`);
+  const expectedCommands = [
+    'email.newPlainText',
+    'email.newHtml',
+    'email.newMultipart',
+  ];
+  for (const cmdId of expectedCommands) {
+    assert.ok(
+      pkg.contributes?.commands?.some((c) => c.command === cmdId),
+      `${cmdId} command must be registered`
+    );
   }
-
-  const toggleCmd = pkg.contributes?.commands?.find((c) => c.command === 'email.toggleComment');
-  assert.ok(toggleCmd, 'email.toggleComment command must be registered');
+  assert.ok(
+    !pkg.contributes?.commands?.some((c) => c.command === 'email.toggleComment'),
+    'email.toggleComment should stay hidden from the Command Palette'
+  );
 
   const keybinding = pkg.contributes?.keybindings?.find((k) => k.command === 'email.toggleComment');
   assert.ok(keybinding, 'email.toggleComment keybinding must be registered');
   assert.equal(keybinding.key, 'ctrl+/');
   assert.equal(keybinding.mac, 'cmd+/');
   assert.match(keybinding.when, /editorLangId == email/);
+
+  const submenu = pkg.contributes?.submenus?.find((s) => s.id === 'email.contextSubmenu');
+  assert.ok(submenu && submenu.label === 'Email', 'Email context submenu must be registered');
+  assert.ok(
+    pkg.contributes?.menus?.['explorer/context']?.some((m) => m.submenu === 'email.contextSubmenu'),
+    'Email submenu must be attached to explorer/context'
+  );
+  assert.ok(
+    pkg.contributes?.menus?.['editor/context']?.some((m) => m.submenu === 'email.contextSubmenu'),
+    'Email submenu must be attached to editor/context'
+  );
+  assert.deepEqual(
+    pkg.contributes?.menus?.['email.contextSubmenu']?.map((m) => m.command),
+    ['email.newPlainText', 'email.newHtml', 'email.newMultipart']
+  );
 });
 
-test('compiled bundle exports activate and deactivate and registers providers', () => {
+test('compiled bundle exports activate and deactivate and registers providers', async () => {
   const bundlePath = path.join(repoRoot, pkg.main);
   assert.ok(fs.existsSync(bundlePath), `compiled bundle missing at ${pkg.main}`);
 
   const registrations = [];
+  const openedUris = [];
+  const insertedSnippets = [];
+  class SnippetString {
+    constructor(value) {
+      this.value = value;
+    }
+  }
+  const makeUri = (scheme, uriPath) => ({
+    scheme,
+    path: uriPath,
+    fsPath: uriPath,
+    toString: () => `${scheme}:${uriPath}`,
+    with: (change) => makeUri(change.scheme ?? scheme, change.path ?? uriPath),
+  });
   const vscodeStub = {
+    SnippetString,
+    FileType: { Directory: 2 },
+    Uri: {
+      from: ({ scheme, path: p }) => makeUri(scheme, p),
+      file: (p) => makeUri('file', p),
+      joinPath: (base, ...segs) => makeUri(base.scheme, path.posix.join(base.path, ...segs)),
+    },
+    workspace: {
+      textDocuments: [],
+      workspaceFolders: [],
+      openTextDocument: async (uri) => {
+        openedUris.push(uri.toString());
+        return { uri, languageId: 'email' };
+      },
+    },
+    window: {
+      showTextDocument: async () => ({
+        insertSnippet: async (snippet) => {
+          insertedSnippets.push(snippet.value);
+          return true;
+        },
+      }),
+    },
     languages: {
       registerDocumentSymbolProvider: (sel, provider) => {
         registrations.push(['documentSymbol', sel, provider]);
@@ -219,13 +274,31 @@ test('compiled bundle exports activate and deactivate and registers providers', 
     assert.equal(typeof ext.activate, 'function');
     assert.equal(typeof ext.deactivate, 'function');
 
-    const context = { subscriptions: [] };
+    const context = { subscriptions: [], extensionPath: repoRoot };
     ext.activate(context);
-    assert.equal(context.subscriptions.length, 4);
+    assert.equal(context.subscriptions.length, 7);
     assert.deepEqual(
       registrations.map((r) => r[0]),
-      ['documentSymbol', 'workspaceSymbol', 'foldingRange', 'command']
+      [
+        'documentSymbol',
+        'workspaceSymbol',
+        'foldingRange',
+        'command',
+        'command',
+        'command',
+        'command',
+      ]
     );
+
+    const createPlainHandler = registrations.find(
+      (r) => r[0] === 'command' && r[1] === 'email.newPlainText'
+    )?.[2];
+    assert.equal(typeof createPlainHandler, 'function');
+    await createPlainHandler();
+    assert.equal(openedUris[0], 'untitled:plain.eml');
+    assert.equal(insertedSnippets.length, 1);
+    assert.match(insertedSnippets[0], /Content-Type: text\/plain/);
+
     ext.deactivate();
   } finally {
     Module._load = originalLoad;

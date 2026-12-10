@@ -77,16 +77,20 @@
         }
       }
     ],
-    "snippets": [
-      {
-        "language": "email",
-        "path": "./snippets/email.json"
-      }
-    ],
     "commands": [
       {
-        "command": "email.toggleComment",
-        "title": "Toggle Comment (Header / Reply Quote)",
+        "command": "email.newPlainText",
+        "title": "New Plain-Text Email",
+        "category": "Email"
+      },
+      {
+        "command": "email.newHtml",
+        "title": "New HTML Email",
+        "category": "Email"
+      },
+      {
+        "command": "email.newMultipart",
+        "title": "New Multipart Email",
         "category": "Email"
       }
     ],
@@ -97,7 +101,42 @@
         "mac": "cmd+/",
         "when": "editorTextFocus && editorLangId == email"
       }
-    ]
+    ],
+    "submenus": [
+      {
+        "id": "email.contextSubmenu",
+        "label": "Email"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "submenu": "email.contextSubmenu",
+          "group": "navigation@10"
+        }
+      ],
+      "editor/context": [
+        {
+          "submenu": "email.contextSubmenu",
+          "when": "editorLangId == email",
+          "group": "navigation@10"
+        }
+      ],
+      "email.contextSubmenu": [
+        {
+          "command": "email.newPlainText",
+          "group": "1_new@1"
+        },
+        {
+          "command": "email.newHtml",
+          "group": "1_new@2"
+        },
+        {
+          "command": "email.newMultipart",
+          "group": "1_new@3"
+        }
+      ]
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run package",

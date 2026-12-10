@@ -18,7 +18,7 @@
   - Cross-file `Message-ID` lookup (`Cmd+T` / `Ctrl+T`) via `WorkspaceSymbolProvider` across workspace email files.
   - Code folding (`FoldingRangeProvider`) for header blocks, MIME multipart sections, Base64 payloads, and MBOX messages.
   - Context-aware comment toggling (`Cmd+/` / `Ctrl+/`): toggles RFC 5322 `( ... )` comments inside header blocks and `> ` reply quotes inside message bodies.
-  - Email authoring snippets (`eml-plain`, `eml-html`, `eml-multipart`, `eml-attachment`, `eml-reply`).
+  - Email authoring commands (`Email: New Plain-Text Email`, `Email: New HTML Email`, `Email: New Multipart Email`) available from the Command Palette and the right-click `Email` context submenu (Explorer and email editors), opening a new untitled `.eml` document with interactive tabstops.
 - **Language Configuration**: Reply-quote line comment toggling (`> `), RFC 5322 header block comments (`( ... )`), bracket matching, and auto-closing/surrounding pairs (`< >`, `( )`, `[ ]`, `" "`).
 - **Developer Tooling, CI & Release Artifacts**: `F5` Extension Development Host launch configuration, multi-editor `scripts/link_vscode.sh` helper, automated unit tests (`node --test`), GitHub Actions CI, and automated GitHub Releases publishing `email-X.Y.Z.vsix` + `SHA256SUMS.txt` (with optional Marketplace and Open VSX publishing from the exact same `.vsix`).
 - **Shared Test Fixture Corpus**: 32 sanitized email test fixtures synced from [`mariozaizar/emails`](https://github.com/mariozaizar/emails) (`tests/fixtures/emails/`) with SHA-256 verification.

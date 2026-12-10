@@ -18,7 +18,7 @@ Planned features and milestones for `vscode-email`, targeting parity with [`emai
 - [x] Cross-file `Message-ID` lookup (`WorkspaceSymbolProvider` / `Cmd+T`)
 - [x] Folding range provider for header blocks, MIME multipart sections, and Base64 payloads
 - [x] Context-aware header comment (`( ... )`) toggling via `Cmd+/` / `Ctrl+/`
-- [x] Email authoring snippets (plain-text, HTML, multipart, and attachments `.eml` templates)
+- [x] Email authoring commands (plain-text, HTML, and multipart with attachment `.eml` templates)
 
 ## Previews
 
