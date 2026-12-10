@@ -14,5 +14,5 @@
   - MIME multipart & nested multipart boundary tracking with embedded language highlighting (`text/html`, `text/x-amp-html`, `text/xml`, `text/calendar`, `application/json`, `text/x-diff`, `message/rfc822`, `message/delivery-status`).
   - Transfer encoding scoping (`base64`, image Base64, `quoted-printable`), quoted reply lines (`> `), and MBOX `From ` envelope separators.
 - **Language Configuration**: Reply-quote line comment toggling (`> `), RFC 5322 header block comments (`( ... )`), bracket matching, and auto-closing/surrounding pairs (`< >`, `( )`, `[ ]`, `" "`).
-- **Developer Tooling & CI**: `F5` Extension Development Host launch configuration, multi-editor `scripts/link_vscode.sh` helper, automated unit tests (`node --test`), and GitHub Actions CI with `.vsix` packaging verification.
+- **Developer Tooling, CI & Release Artifacts**: `F5` Extension Development Host launch configuration, multi-editor `scripts/link_vscode.sh` helper, automated unit tests (`node --test`), GitHub Actions CI, and automated GitHub Releases publishing `email-X.Y.Z.vsix` + `SHA256SUMS.txt` (with optional Marketplace and Open VSX publishing from the exact same `.vsix`).
 - **Shared Test Fixture Corpus**: 32 sanitized email test fixtures synced from [`mariozaizar/emails`](https://github.com/mariozaizar/emails) (`tests/fixtures/emails/`) with SHA-256 verification.
