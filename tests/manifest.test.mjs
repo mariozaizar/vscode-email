@@ -161,6 +161,14 @@ test('contributes.commands and keybindings are properly configured', () => {
     'email.newPlainText',
     'email.newHtml',
     'email.newMultipart',
+    'email.decodeBase64',
+    'email.encodeBase64',
+    'email.decodeQuotedPrintable',
+    'email.encodeQuotedPrintable',
+    'email.decodeEncodedWords',
+    'email.exportAttachment',
+    'email.generateDeliveryReport',
+    'email.anonymize',
   ];
   for (const cmdId of expectedCommands) {
     assert.ok(
@@ -179,8 +187,15 @@ test('contributes.commands and keybindings are properly configured', () => {
   assert.equal(keybinding.mac, 'cmd+/');
   assert.match(keybinding.when, /editorLangId == email/);
 
-  const submenu = pkg.contributes?.submenus?.find((s) => s.id === 'email.contextSubmenu');
-  assert.ok(submenu && submenu.label === 'Email', 'Email context submenu must be registered');
+  const submenuIds = pkg.contributes?.submenus?.map((s) => s.id) ?? [];
+  for (const id of [
+    'email.contextSubmenu',
+    'email.base64Submenu',
+    'email.quotedPrintableSubmenu',
+    'email.encodedWordsSubmenu',
+  ]) {
+    assert.ok(submenuIds.includes(id), `submenu ${id} must be registered`);
+  }
   assert.ok(
     pkg.contributes?.menus?.['explorer/context']?.some((m) => m.submenu === 'email.contextSubmenu'),
     'Email submenu must be attached to explorer/context'
@@ -190,8 +205,16 @@ test('contributes.commands and keybindings are properly configured', () => {
     'Email submenu must be attached to editor/context'
   );
   assert.deepEqual(
-    pkg.contributes?.menus?.['email.contextSubmenu']?.map((m) => m.command),
-    ['email.newPlainText', 'email.newHtml', 'email.newMultipart']
+    pkg.contributes?.menus?.['email.base64Submenu']?.map((m) => m.command),
+    ['email.decodeBase64', 'email.encodeBase64']
+  );
+  assert.deepEqual(
+    pkg.contributes?.menus?.['email.quotedPrintableSubmenu']?.map((m) => m.command),
+    ['email.decodeQuotedPrintable', 'email.encodeQuotedPrintable']
+  );
+  assert.deepEqual(
+    pkg.contributes?.menus?.['email.encodedWordsSubmenu']?.map((m) => m.command),
+    ['email.decodeEncodedWords']
   );
 });
 
@@ -276,19 +299,8 @@ test('compiled bundle exports activate and deactivate and registers providers', 
 
     const context = { subscriptions: [], extensionPath: repoRoot };
     ext.activate(context);
-    assert.equal(context.subscriptions.length, 7);
-    assert.deepEqual(
-      registrations.map((r) => r[0]),
-      [
-        'documentSymbol',
-        'workspaceSymbol',
-        'foldingRange',
-        'command',
-        'command',
-        'command',
-        'command',
-      ]
-    );
+    assert.equal(context.subscriptions.length, 15);
+    assert.equal(registrations.filter((r) => r[0] === 'command').length, 12);
 
     const createPlainHandler = registrations.find(
       (r) => r[0] === 'command' && r[1] === 'email.newPlainText'

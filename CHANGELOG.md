@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-10
+
+### Added
+- Added Base64, Quoted-Printable, and RFC 2047 Encoded-Words in-place transform commands (`Email > Base64 > Decode`, `Email > Base64 > Encode`, `Email > Quoted-Printable > Decode`, `Email > Quoted-Printable > Encode`, `Email > Encoded-Words > Decode`) with binary payload safeguards and charset-aware decoding (`src/emailTransforms.ts`, `src/commands/emailCommands.ts`).
+- Added `Email > Export Attachment To File` supporting Base64, Quoted-Printable, and raw text MIME attachments with sanitized filenames.
+- Added `Email > Generate Delivery Report` *(experimental)* opening `email-delivery-report.md` beside the editor with an `eml` header block, `Sender`/`Relay`/`Recipient` table, Mermaid `pie` chart, and horizontal `flowchart LR` diagram (`src/deliveryReport.ts`).
+- Added `Email > Anonymize Emails and Names` *(experimental)* with 2-pass identity-based anonymization across headers and body mentions, preserving system roles, ID headers, MIME boundaries, and Base64 blocks (`src/anonymizer.ts`).
+- Organized editor context actions into nested `Email ▸` submenus (`Base64`, `Quoted-Printable`, `Encoded-Words`) and gated editor-only commands in `commandPalette` to `editorLangId == email`.
+- Added unit tests (`tests/commands.test.mjs`) covering all 8 commands, binary safeguards, multi-charset decoding, attachment extraction, Mermaid escaping, and deterministic anonymization.
+
 ## [0.3.0] - 2026-12-09
 
 ### Added
@@ -77,6 +87,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation and community policies: `README.md`, `FEATURES.md`, `TODO.md`, `INSTALL.md`, `CONTRIBUTING.md`, `RELEASE.md`, `AGENTS.md`, `ACCESSIBILITY.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `LICENSE.md`.
 - Synced 32 verified email test fixtures from `mariozaizar/emails@v1.2.0` into `tests/fixtures/emails/` via `scripts/sync_fixtures.sh`.
 
+[0.4.0]: https://github.com/mariozaizar/vscode-email/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/mariozaizar/vscode-email/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/mariozaizar/vscode-email/compare/v0.1.3...v0.2.0
 [0.1.3]: https://github.com/mariozaizar/vscode-email/compare/v0.1.2...v0.1.3

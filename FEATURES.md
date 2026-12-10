@@ -19,6 +19,13 @@
   - Code folding (`FoldingRangeProvider`) for header blocks, MIME multipart sections, Base64 payloads, and MBOX messages.
   - Context-aware comment toggling (`Cmd+/` / `Ctrl+/`): toggles RFC 5322 `( ... )` comments inside header blocks and `> ` reply quotes inside message bodies.
   - Email authoring commands (`Email: New Plain-Text Email`, `Email: New HTML Email`, `Email: New Multipart Email`) available from the Command Palette and the right-click `Email` context submenu (Explorer and email editors), opening a new untitled `.eml` file with prefilled filenames (`plain.eml`, `html.eml`, `multipart.eml`), live RFC 5322 `Date` / `Message-ID` headers, and interactive tabstops.
+- **Commands & Nested `Email ▸` Context Menu**:
+  - `Email > Base64 > Decode` (in-place with binary safeguard) and `Email > Base64 > Encode` (76-char RFC 2045 wrapping).
+  - `Email > Quoted-Printable > Decode` (in-place charset-aware decoding via `TextDecoder`) and `Email > Quoted-Printable > Encode`.
+  - `Email > Encoded-Words > Decode` (in-place RFC 2047 Unicode decoding across charsets).
+  - `Email > Export Attachment To File` (saves Base64, Quoted-Printable, or raw text MIME attachments with sanitized filenames).
+  - `Email > Generate Delivery Report` *(experimental)*: opens `email-delivery-report.md` beside the editor with an `eml` header summary block, `Sender`/`Relay`/`Recipient` table, Mermaid `pie` chart, and horizontal `flowchart LR` diagram.
+  - `Email > Anonymize Emails and Names` *(experimental)*: 2-pass identity-based anonymizer consistently replacing email addresses, display names (including RFC 2047 encoded-words), and standalone body mentions with RFC-reserved identities while preserving system roles, ID headers, MIME boundaries, and Base64 blocks.
 - **Language Configuration**: Reply-quote line comment toggling (`> `), RFC 5322 header block comments (`( ... )`), bracket matching, and auto-closing/surrounding pairs (`< >`, `( )`, `[ ]`, `" "`).
 - **Developer Tooling, CI & Release Artifacts**: `F5` Extension Development Host launch configuration, multi-editor `scripts/link_vscode.sh` helper, automated unit tests (`node --test`), GitHub Actions CI, and automated GitHub Releases publishing `email-X.Y.Z.vsix` + `SHA256SUMS.txt` (with optional Marketplace and Open VSX publishing from the exact same `.vsix`).
 - **Shared Test Fixture Corpus**: 32 sanitized email test fixtures synced from [`mariozaizar/emails`](https://github.com/mariozaizar/emails) (`tests/fixtures/emails/`) with SHA-256 verification.

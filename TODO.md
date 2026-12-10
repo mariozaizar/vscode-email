@@ -1,8 +1,8 @@
 # TODO
 
-Planned features and milestones for `vscode-email`, targeting parity with [`email.sublime-syntax`](https://github.com/mariozaizar/email.sublime-syntax). Completed items are tracked in **[FEATURES.md](FEATURES.md)**.
+Completed items are tracked in **[FEATURES.md](FEATURES.md)**.
 
-## Syntax Highlighting (TextMate Grammar)
+## Syntax Highlighting
 
 - [x] RFC 5322 core headers (`From`, `To`, `Cc`, `Bcc`, `Subject`, `Date`, `Message-ID`) and folded multiline continuations
 - [x] Authentication & security headers (`DKIM-Signature`, `ARC-*`, `Authentication-Results`, `Received-SPF`) and custom `X-*` headers
@@ -24,19 +24,18 @@ Planned features and milestones for `vscode-email`, targeting parity with [`emai
 
 - [ ] Live HTML email preview pane (Webview Panel)
 - [ ] Hover: Local + UTC timestamp conversion with relative time on `Date:` and `Received:` timestamps
-- [ ] Hover: Decoded Unicode preview on RFC 2047 encoded-words
 - [ ] Hover: Decoded text preview (first 50 lines) and inline image preview (PNG, JPEG, GIF) on Base64 blocks
 
 ## Commands
 
-- [ ] `Email: Decode Base64` (in-place with binary safeguard)
-- [ ] `Email: Encode Base64` (in-place)
-- [ ] `Email: Decode Encoded-Words` (in-place Unicode decoding)
-- [ ] `Email: Decode Quoted-Printable` (in-place charset-aware decoding)
-- [ ] `Email: Encode Quoted-Printable` (in-place)
-- [ ] `Email: Export Attachment to File`
-- [ ] `Email: Generate Delivery Report` (Mermaid flowchart, relay table, and delay pie chart)
-- [ ] `Email: Anonymize Emails and Names` *(experimental)*
+- [x] `Email > Base64 > Decode`
+- [x] `Email > Base64 > Encode`
+- [x] `Email > Quoted-Printable > Decode`
+- [x] `Email > Quoted-Printable > Encode`
+- [x] `Email > Encoded-Words > Decode`
+- [x] `Email > Export Attachment To File`
+- [x] `Email > Generate Delivery Report`
+- [x] `Email > Anonymize Emails and Names`
 
 ## Packaging & Marketplace Release
 

@@ -3,6 +3,16 @@ import {
   createNewEmailFromTemplate,
   EMAIL_TEMPLATE_COMMANDS,
 } from './commands/createEmail.js';
+import {
+  anonymizeEmailCommand,
+  decodeBase64Command,
+  decodeEncodedWordsCommand,
+  decodeQuotedPrintableCommand,
+  encodeBase64Command,
+  encodeQuotedPrintableCommand,
+  exportAttachmentCommand,
+  generateDeliveryReportCommand,
+} from './commands/emailCommands.js';
 import { toggleEmailComment } from './commands/toggleComment.js';
 import { EmailFoldingRangeProvider } from './providers/foldingProvider.js';
 import {
@@ -31,7 +41,15 @@ export function activate(context: vscode.ExtensionContext): void {
       vscode.commands.registerCommand(template.command, (contextUri?: vscode.Uri) =>
         createNewEmailFromTemplate(template, contextUri)
       )
-    )
+    ),
+    vscode.commands.registerCommand('email.decodeBase64', decodeBase64Command),
+    vscode.commands.registerCommand('email.encodeBase64', encodeBase64Command),
+    vscode.commands.registerCommand('email.decodeQuotedPrintable', decodeQuotedPrintableCommand),
+    vscode.commands.registerCommand('email.encodeQuotedPrintable', encodeQuotedPrintableCommand),
+    vscode.commands.registerCommand('email.decodeEncodedWords', decodeEncodedWordsCommand),
+    vscode.commands.registerCommand('email.exportAttachment', exportAttachmentCommand),
+    vscode.commands.registerCommand('email.generateDeliveryReport', generateDeliveryReportCommand),
+    vscode.commands.registerCommand('email.anonymize', anonymizeEmailCommand)
   );
 }
 

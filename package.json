@@ -2,7 +2,7 @@
   "name": "email",
   "displayName": "Email",
   "description": "Feature-rich email support for Visual Studio Code and Open VSX",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publisher": "mariozaizar",
   "icon": "images/icon.png",
   "galleryBanner": {
@@ -92,6 +92,51 @@
         "command": "email.newMultipart",
         "title": "New Multipart Email",
         "category": "Email"
+      },
+      {
+        "command": "email.decodeBase64",
+        "title": "Decode Base64",
+        "shortTitle": "Decode",
+        "category": "Email"
+      },
+      {
+        "command": "email.encodeBase64",
+        "title": "Encode Base64",
+        "shortTitle": "Encode",
+        "category": "Email"
+      },
+      {
+        "command": "email.decodeQuotedPrintable",
+        "title": "Decode Quoted-Printable",
+        "shortTitle": "Decode",
+        "category": "Email"
+      },
+      {
+        "command": "email.encodeQuotedPrintable",
+        "title": "Encode Quoted-Printable",
+        "shortTitle": "Encode",
+        "category": "Email"
+      },
+      {
+        "command": "email.decodeEncodedWords",
+        "title": "Decode Encoded-Words",
+        "shortTitle": "Decode",
+        "category": "Email"
+      },
+      {
+        "command": "email.exportAttachment",
+        "title": "Export Attachment To File",
+        "category": "Email"
+      },
+      {
+        "command": "email.generateDeliveryReport",
+        "title": "Generate Delivery Report",
+        "category": "Email"
+      },
+      {
+        "command": "email.anonymize",
+        "title": "Anonymize Emails and Names",
+        "category": "Email"
       }
     ],
     "keybindings": [
@@ -106,9 +151,55 @@
       {
         "id": "email.contextSubmenu",
         "label": "Email"
+      },
+      {
+        "id": "email.base64Submenu",
+        "label": "Base64"
+      },
+      {
+        "id": "email.quotedPrintableSubmenu",
+        "label": "Quoted-Printable"
+      },
+      {
+        "id": "email.encodedWordsSubmenu",
+        "label": "Encoded-Words"
       }
     ],
     "menus": {
+      "commandPalette": [
+        {
+          "command": "email.decodeBase64",
+          "when": "editorLangId == email"
+        },
+        {
+          "command": "email.encodeBase64",
+          "when": "editorLangId == email"
+        },
+        {
+          "command": "email.decodeQuotedPrintable",
+          "when": "editorLangId == email"
+        },
+        {
+          "command": "email.encodeQuotedPrintable",
+          "when": "editorLangId == email"
+        },
+        {
+          "command": "email.decodeEncodedWords",
+          "when": "editorLangId == email"
+        },
+        {
+          "command": "email.exportAttachment",
+          "when": "editorLangId == email"
+        },
+        {
+          "command": "email.generateDeliveryReport",
+          "when": "editorLangId == email"
+        },
+        {
+          "command": "email.anonymize",
+          "when": "editorLangId == email"
+        }
+      ],
       "explorer/context": [
         {
           "submenu": "email.contextSubmenu",
@@ -134,6 +225,62 @@
         {
           "command": "email.newMultipart",
           "group": "1_new@3"
+        },
+        {
+          "submenu": "email.base64Submenu",
+          "when": "editorLangId == email",
+          "group": "2_transform@1"
+        },
+        {
+          "submenu": "email.quotedPrintableSubmenu",
+          "when": "editorLangId == email",
+          "group": "2_transform@2"
+        },
+        {
+          "submenu": "email.encodedWordsSubmenu",
+          "when": "editorLangId == email",
+          "group": "2_transform@3"
+        },
+        {
+          "command": "email.exportAttachment",
+          "when": "editorLangId == email",
+          "group": "3_actions@1"
+        },
+        {
+          "command": "email.generateDeliveryReport",
+          "when": "editorLangId == email",
+          "group": "4_experimental@1"
+        },
+        {
+          "command": "email.anonymize",
+          "when": "editorLangId == email",
+          "group": "4_experimental@2"
+        }
+      ],
+      "email.base64Submenu": [
+        {
+          "command": "email.decodeBase64",
+          "group": "1_b64@1"
+        },
+        {
+          "command": "email.encodeBase64",
+          "group": "1_b64@2"
+        }
+      ],
+      "email.quotedPrintableSubmenu": [
+        {
+          "command": "email.decodeQuotedPrintable",
+          "group": "1_qp@1"
+        },
+        {
+          "command": "email.encodeQuotedPrintable",
+          "group": "1_qp@2"
+        }
+      ],
+      "email.encodedWordsSubmenu": [
+        {
+          "command": "email.decodeEncodedWords",
+          "group": "1_ew@1"
         }
       ]
     }
