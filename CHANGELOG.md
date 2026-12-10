@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-12-09
+
+### Security
+- Overrode transitive `minimatch` to `^11.0.12` in `package.json` (`overrides`), resolving Dependabot alerts #1 (`GHSA-g3hv-75wg-m249`) and #3 (`GHSA-c859-jr93-m5j4`) ([#5](https://github.com/mariozaizar/vscode-email/pull/5)).
+
 ## [0.1.1] - 2026-12-09
 
 ### Security
@@ -40,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation and community policies: `README.md`, `FEATURES.md`, `TODO.md`, `INSTALL.md`, `CONTRIBUTING.md`, `RELEASE.md`, `AGENTS.md`, `ACCESSIBILITY.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `LICENSE.md`.
 - Synced 32 verified email test fixtures from `mariozaizar/emails@v1.2.0` into `tests/fixtures/emails/` via `scripts/sync_fixtures.sh`.
 
+[0.1.2]: https://github.com/mariozaizar/vscode-email/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/mariozaizar/vscode-email/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/mariozaizar/vscode-email/compare/v0.0.2...v0.1.0
 [0.0.2]: https://github.com/mariozaizar/vscode-email/compare/v0.0.1...v0.0.2
