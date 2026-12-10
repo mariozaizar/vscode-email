@@ -2,7 +2,7 @@
   "name": "email",
   "displayName": "Email",
   "description": "Feature-rich email support for Visual Studio Code and Open VSX",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publisher": "mariozaizar",
   "icon": "images/icon.png",
   "galleryBanner": {
@@ -35,7 +35,13 @@
     "vscode",
     "open-vsx"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "workspaceContains:**/*.eml",
+    "workspaceContains:**/*.mbox",
+    "workspaceContains:**/*.mbx",
+    "workspaceContains:**/*.msg",
+    "workspaceContains:**/*.mboxz"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "languages": [
@@ -70,7 +76,67 @@
           "source.diff": "diff"
         }
       }
-    ]
+    ],
+    "commands": [
+      {
+        "command": "email.newPlainText",
+        "title": "New Plain-Text Email",
+        "category": "Email"
+      },
+      {
+        "command": "email.newHtml",
+        "title": "New HTML Email",
+        "category": "Email"
+      },
+      {
+        "command": "email.newMultipart",
+        "title": "New Multipart Email",
+        "category": "Email"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "email.toggleComment",
+        "key": "ctrl+/",
+        "mac": "cmd+/",
+        "when": "editorTextFocus && editorLangId == email"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "email.contextSubmenu",
+        "label": "Email"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "submenu": "email.contextSubmenu",
+          "group": "navigation@10"
+        }
+      ],
+      "editor/context": [
+        {
+          "submenu": "email.contextSubmenu",
+          "when": "editorLangId == email",
+          "group": "navigation@10"
+        }
+      ],
+      "email.contextSubmenu": [
+        {
+          "command": "email.newPlainText",
+          "group": "1_new@1"
+        },
+        {
+          "command": "email.newHtml",
+          "group": "1_new@2"
+        },
+        {
+          "command": "email.newMultipart",
+          "group": "1_new@3"
+        }
+      ]
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run package",

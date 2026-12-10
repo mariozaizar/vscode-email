@@ -13,6 +13,12 @@
   - RFC 2047 encoded-words (`=?charset[*lang]?B|Q?encoded-text?=`) across international charsets.
   - MIME multipart & nested multipart boundary tracking with embedded language highlighting (`text/html`, `text/x-amp-html`, `text/xml`, `text/calendar`, `application/json`, `text/x-diff`, `message/rfc822`, `message/delivery-status`).
   - Transfer encoding scoping (`base64`, image Base64, `quoted-printable`), quoted reply lines (`> `), and MBOX `From ` envelope separators.
+- **Navigation & Editing**:
+  - Document symbols / Outline (`Cmd+Shift+O` / `Ctrl+Shift+O`) with a `Header Section` anchor, separate `Message-ID: <id>` entry, single-part bodies, nested MIME parts, embedded `message/rfc822` children, and attachments.
+  - Cross-file `Message-ID` lookup (`Cmd+T` / `Ctrl+T`) via `WorkspaceSymbolProvider` across workspace email files.
+  - Code folding (`FoldingRangeProvider`) for header blocks, MIME multipart sections, Base64 payloads, and MBOX messages.
+  - Context-aware comment toggling (`Cmd+/` / `Ctrl+/`): toggles RFC 5322 `( ... )` comments inside header blocks and `> ` reply quotes inside message bodies.
+  - Email authoring commands (`Email: New Plain-Text Email`, `Email: New HTML Email`, `Email: New Multipart Email`) available from the Command Palette and the right-click `Email` context submenu (Explorer and email editors), opening a new untitled `.eml` file with prefilled filenames (`plain.eml`, `html.eml`, `multipart.eml`), live RFC 5322 `Date` / `Message-ID` headers, and interactive tabstops.
 - **Language Configuration**: Reply-quote line comment toggling (`> `), RFC 5322 header block comments (`( ... )`), bracket matching, and auto-closing/surrounding pairs (`< >`, `( )`, `[ ]`, `" "`).
 - **Developer Tooling, CI & Release Artifacts**: `F5` Extension Development Host launch configuration, multi-editor `scripts/link_vscode.sh` helper, automated unit tests (`node --test`), GitHub Actions CI, and automated GitHub Releases publishing `email-X.Y.Z.vsix` + `SHA256SUMS.txt` (with optional Marketplace and Open VSX publishing from the exact same `.vsix`).
 - **Shared Test Fixture Corpus**: 32 sanitized email test fixtures synced from [`mariozaizar/emails`](https://github.com/mariozaizar/emails) (`tests/fixtures/emails/`) with SHA-256 verification.
