@@ -10,8 +10,13 @@ Thank you for considering contributing to `vscode-email`!
    cd vscode-email
    git checkout -b feat/your-change
    ```
-2. Open the folder in Visual Studio Code.
-3. Once extension sources are scaffolded, install dependencies and launch an **Extension Development Host** (`F5`) to test changes interactively against `tests/fixtures/emails/`.
+2. Install dependencies, build, and run tests:
+   ```bash
+   npm install
+   npm run compile
+   npm test
+   ```
+3. Open the folder in Visual Studio Code and press `F5` to launch an **Extension Development Host** to test changes interactively against `tests/fixtures/emails/` (or run `./scripts/link_vscode.sh`).
 
 ## Syncing Test Fixtures
 

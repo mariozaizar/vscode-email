@@ -11,7 +11,9 @@ This document provides operational context, technical constraints, verification 
 - **`tests/fixtures/emails/`**: Centralized raw email fixture corpus synced from the `emails/` directory of [`mariozaizar/emails`](https://github.com/mariozaizar/emails) release archives (updated via `.github/workflows/sync-fixtures.yml` or `./scripts/sync_fixtures.sh`).
 - **`scripts/sync_fixtures.sh`**: Downloads and SHA-256-verifies release archives from `mariozaizar/emails`.
 - **`.github/`**: Issue templates, PR template, Dependabot, CodeQL (`javascript-typescript` & `actions`), and automated fixture-sync workflow.
-- **Extension sources *(upcoming)***: TextMate grammar (`syntaxes/`), language configuration (`language-configuration.json`), TypeScript extension (`src/`), and unit/grammar tests (`tests/`).
+- **TextMate Grammar & Language Config**: `syntaxes/email.tmLanguage.json` (`scopeName: text.eml`) and `language-configuration.json`.
+- **Extension Sources (`src/`)**: `src/extension.ts`, linear-time email parser (`src/emailParser.ts`), Outline/WorkspaceSymbol/Folding providers (`src/providers/`), and commands (`src/commands/`, `src/commentToggle.ts`).
+- **Tests (`tests/`)**: Node native test suite (`npm test`) covering manifest/packaging (`tests/manifest.test.mjs`), Oniguruma grammar scopes & ReDoS guardrails (`tests/grammar.test.mjs`), and parser/navigation/folding/comment toggling (`tests/navigation.test.mjs`).
 
 ## 2. Technical Guidelines & Constraints for Agents
 
