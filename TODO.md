@@ -40,7 +40,7 @@ Planned features and milestones for `vscode-email`, targeting parity with [`emai
 
 ## Packaging & Marketplace Release
 
-- [ ] Dark and light theme screenshots
+- [x] Dark and light theme screenshots
 - [ ] Package & smoke-test `.vsix` via `@vscode/vsce`
 - [ ] Publish to Visual Studio Code Marketplace
 - [ ] Publish identical `.vsix` to Open VSX Registry via `ovsx publish` (VSCodium, Cursor, Windsurf, Antigravity)

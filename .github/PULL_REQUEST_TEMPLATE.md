@@ -19,5 +19,3 @@ We must be able to understand the design of your change from this description. I
 ### References
 
 <!-- Enter any applicable Issues & external references here -->
-
--

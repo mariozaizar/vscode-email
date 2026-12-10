@@ -8,14 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.2.0] - 2026-12-09
 
 ### Added
-- Added complete TextMate grammar (`syntaxes/email.tmLanguage.json`, scope `text.eml`) registered in `package.json` with embedded language mappings (`html`, `xml`, `json`, `diff`).
-- Highlighted RFC 5322 core headers (`From`, `To`, `Cc`, `Bcc`, `Subject`, `Date`, `Message-ID`, `In-Reply-To`, `References`), folded multiline continuations, display names, nested header comments, and null sender bounce paths (`<>`).
-- Highlighted authentication & security headers (`DKIM-Signature`, `ARC-*`, `Authentication-Results`, `Received-SPF`) and custom `X-*` headers.
-- Highlighted RFC 5321 `Received:` delivery traces (hostnames, IPv4/IPv6, `[IPv6:...]`, TLS comments and cipher suites, protocols, queue IDs, and timestamps).
-- Highlighted RFC 2047 encoded-words (`=?charset[*lang]?B|Q?encoded-text?=`) across international charsets, including invalid unclosed/whitespace flagging.
-- Added MIME multipart and nested multipart boundary tracking with embedded language routing for `text/html`, `text/x-amp-html`, `text/xml`, `text/calendar` (iCalendar), `application/json`, `text/x-diff`, `message/rfc822`, and `message/delivery-status`.
-- Added transfer encoding scoping (`base64`, image Base64, `quoted-printable`), quoted reply lines (`> `), and MBOX `From ` envelope separators.
-- Added `vscode-textmate` + `vscode-oniguruma` grammar test suite (`tests/grammar.test.mjs`) validating scopes, all 32 fixtures in `tests/fixtures/emails/`, and linear-time ReDoS performance guardrails.
+- Added complete TextMate grammar (`syntaxes/email.tmLanguage.json`, scope `text.eml`) registered in `package.json` with embedded language mappings (`html`, `xml`, `json`, `diff`) ([#7](https://github.com/mariozaizar/vscode-email/pull/7)).
+- Highlighted RFC 5322 core headers (`From`, `To`, `Cc`, `Bcc`, `Subject`, `Date`, `Message-ID`, `In-Reply-To`, `References`), folded multiline continuations, display names, nested header comments, and null sender bounce paths (`<>`) ([#7](https://github.com/mariozaizar/vscode-email/pull/7)).
+- Highlighted authentication & security headers (`DKIM-Signature`, `ARC-*`, `Authentication-Results`, `Received-SPF`) and custom `X-*` headers ([#7](https://github.com/mariozaizar/vscode-email/pull/7)).
+- Highlighted RFC 5321 `Received:` delivery traces (hostnames, IPv4/IPv6, `[IPv6:...]`, TLS comments and cipher suites, protocols, queue IDs, and timestamps) ([#7](https://github.com/mariozaizar/vscode-email/pull/7)).
+- Highlighted RFC 2047 encoded-words (`=?charset[*lang]?B|Q?encoded-text?=`) across international charsets, including invalid unclosed/whitespace flagging ([#7](https://github.com/mariozaizar/vscode-email/pull/7)).
+- Added MIME multipart and nested multipart boundary tracking with embedded language routing for `text/html`, `text/x-amp-html`, `text/xml`, `text/calendar` (iCalendar), `application/json`, `text/x-diff`, `message/rfc822`, and `message/delivery-status` ([#7](https://github.com/mariozaizar/vscode-email/pull/7)).
+- Added transfer encoding scoping (`base64`, image Base64, `quoted-printable`), quoted reply lines (`> `), and MBOX `From ` envelope separators ([#7](https://github.com/mariozaizar/vscode-email/pull/7)).
+- Added `vscode-textmate` + `vscode-oniguruma` grammar test suite (`tests/grammar.test.mjs`) validating scopes, all 32 fixtures in `tests/fixtures/emails/`, and linear-time ReDoS performance guardrails ([#7](https://github.com/mariozaizar/vscode-email/pull/7)).
+- Added dark and light Visual Studio Code theme screenshots (`images/vscode-dark.png`, `images/vscode-light.png`) to `README.md` ([#7](https://github.com/mariozaizar/vscode-email/pull/7)).
 
 ## [0.1.2] - 2026-12-09
 
