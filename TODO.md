@@ -4,13 +4,13 @@ Planned features and milestones for `vscode-email`, targeting parity with [`emai
 
 ## Syntax Highlighting (TextMate Grammar)
 
-- [ ] RFC 5322 core headers (`From`, `To`, `Cc`, `Bcc`, `Subject`, `Date`, `Message-ID`) and folded multiline continuations
-- [ ] Authentication & security headers (`DKIM-Signature`, `ARC-*`, `Authentication-Results`, `Received-SPF`) and custom `X-*` headers
-- [ ] RFC 5321 `Received:` delivery trace highlighting (hostnames, IPv4/IPv6, `[IPv6:...]`, TLS comments, protocols, queue IDs, timestamps)
-- [ ] RFC 2047 encoded-words (`=?charset[*lang]?B|Q?encoded-text?=`) across international charsets
-- [ ] MIME multipart boundary tracking and embedded language highlighting (`text/html`, `text/x-amp-html`, `text/xml`, `text/calendar`, `application/json`, `text/x-diff`, `message/rfc822`, `message/delivery-status`)
-- [ ] Transfer encoding scoping (`base64`, `quoted-printable`), quoted reply lines (`> `), and MBOX `From ` envelope separators
-- [ ] Grammar scope tests against `tests/fixtures/emails/`
+- [x] RFC 5322 core headers (`From`, `To`, `Cc`, `Bcc`, `Subject`, `Date`, `Message-ID`) and folded multiline continuations
+- [x] Authentication & security headers (`DKIM-Signature`, `ARC-*`, `Authentication-Results`, `Received-SPF`) and custom `X-*` headers
+- [x] RFC 5321 `Received:` delivery trace highlighting (hostnames, IPv4/IPv6, `[IPv6:...]`, TLS comments, protocols, queue IDs, timestamps)
+- [x] RFC 2047 encoded-words (`=?charset[*lang]?B|Q?encoded-text?=`) across international charsets
+- [x] MIME multipart boundary tracking and embedded language highlighting (`text/html`, `text/x-amp-html`, `text/xml`, `text/calendar`, `application/json`, `text/x-diff`, `message/rfc822`, `message/delivery-status`)
+- [x] Transfer encoding scoping (`base64`, `quoted-printable`), quoted reply lines (`> `), and MBOX `From ` envelope separators
+- [x] Grammar scope tests against `tests/fixtures/emails/`
 
 ## Navigation & Editing
 
@@ -40,7 +40,7 @@ Planned features and milestones for `vscode-email`, targeting parity with [`emai
 
 ## Packaging & Marketplace Release
 
-- [ ] Dark and light theme screenshots
+- [x] Dark and light theme screenshots
 - [ ] Package & smoke-test `.vsix` via `@vscode/vsce`
 - [ ] Publish to Visual Studio Code Marketplace
 - [ ] Publish identical `.vsix` to Open VSX Registry via `ovsx publish` (VSCodium, Cursor, Windsurf, Antigravity)

@@ -1,4 +1,4 @@
-# <img src="images/icon.png" alt="Email extension icon" width="36" height="36" align="top"> vscode-email
+# vscode-email
 
 Feature-rich email support for [Visual Studio Code](https://code.visualstudio.com/) and [Open VSX](https://open-vsx.org/) (VSCodium, Cursor, Windsurf, Antigravity), built on open RFC standards.
 
@@ -12,6 +12,12 @@ Feature-rich email support for [Visual Studio Code](https://code.visualstudio.co
 - **Productivity Commands**: In-place Base64, Quoted-Printable, and RFC 2047 decoders, attachment export, and delivery reports.
 
 See **[FEATURES.md](FEATURES.md)** for the full feature overview.
+
+## Screenshots
+
+![Visual Studio Code in dark mode](./images/vscode-dark.png)
+
+![Visual Studio Code in light mode](./images/vscode-light.png)
 
 ## Installation
 

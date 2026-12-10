@@ -1,4 +1,4 @@
-# AGENTS.md
+# AGENTS
 
 This document provides operational context, technical constraints, verification protocols, and contribution rules for AI coding agents (such as GitHub Copilot, Claude Code, Cursor, Windsurf, Aider, Codex, and Antigravity) working in this repository.
 
