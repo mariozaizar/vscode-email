@@ -8,12 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.4.0] - 2026-12-10
 
 ### Added
-- Added Base64, Quoted-Printable, and RFC 2047 Encoded-Words in-place transform commands (`Email > Base64 > Decode`, `Email > Base64 > Encode`, `Email > Quoted-Printable > Decode`, `Email > Quoted-Printable > Encode`, `Email > Encoded-Words > Decode`) with binary payload safeguards and charset-aware decoding (`src/emailTransforms.ts`, `src/commands/emailCommands.ts`).
-- Added `Email > Export Attachment To File` supporting Base64, Quoted-Printable, and raw text MIME attachments with sanitized filenames.
-- Added `Email > Generate Delivery Report` *(experimental)* opening `email-delivery-report.md` beside the editor with an `eml` header block, `Sender`/`Relay`/`Recipient` table, Mermaid `pie` chart, and horizontal `flowchart LR` diagram (`src/deliveryReport.ts`).
-- Added `Email > Anonymize Emails and Names` *(experimental)* with 2-pass identity-based anonymization across headers and body mentions, preserving system roles, ID headers, MIME boundaries, and Base64 blocks (`src/anonymizer.ts`).
-- Organized editor context actions into nested `Email ▸` submenus (`Base64`, `Quoted-Printable`, `Encoded-Words`) and gated editor-only commands in `commandPalette` to `editorLangId == email`.
-- Added unit tests (`tests/commands.test.mjs`) covering all 8 commands, binary safeguards, multi-charset decoding, attachment extraction, Mermaid escaping, and deterministic anonymization.
+- Added Base64, Quoted-Printable, and RFC 2047 Encoded-Words in-place transform commands (`Email > Base64 > Decode`, `Email > Base64 > Encode`, `Email > Quoted-Printable > Decode`, `Email > Quoted-Printable > Encode`, `Email > Encoded-Words > Decode`) with binary payload safeguards and charset-aware decoding (`src/emailTransforms.ts`, `src/commands/emailCommands.ts`) ([#10](https://github.com/mariozaizar/vscode-email/pull/10)).
+- Added `Email > Export Attachment To File` supporting Base64, Quoted-Printable, and raw text MIME attachments with sanitized filenames ([#10](https://github.com/mariozaizar/vscode-email/pull/10)).
+- Added `Email > Generate Delivery Report` *(experimental)* opening `email-delivery-report.md` beside the editor with an `eml` header block, `Sender`/`Relay`/`Recipient` table, Mermaid `pie` chart, and horizontal `flowchart LR` diagram (`src/deliveryReport.ts`) ([#10](https://github.com/mariozaizar/vscode-email/pull/10)).
+- Added `Email > Anonymize Emails and Names` *(experimental)* with 2-pass identity-based anonymization across headers and body mentions, preserving system roles, ID headers, MIME boundaries, and Base64 blocks (`src/anonymizer.ts`) ([#10](https://github.com/mariozaizar/vscode-email/pull/10)).
+- Organized editor context actions into nested `Email ▸` submenus (`Base64`, `Quoted-Printable`, `Encoded-Words`) and gated editor-only commands in `commandPalette` to `editorLangId == email` ([#10](https://github.com/mariozaizar/vscode-email/pull/10)).
+- Added unit tests (`tests/commands.test.mjs`) covering all 8 commands, binary safeguards, multi-charset decoding, attachment extraction, Mermaid/Markdown escaping, and 2-pass anonymization ([#10](https://github.com/mariozaizar/vscode-email/pull/10)).
 
 ## [0.3.0] - 2026-12-09
 

@@ -161,7 +161,7 @@ test('generateDeliveryReportMarkdown builds eml header block, relay table, pie c
 
   // Security & delay pie chart: verify untrusted HTML / code-fence injection in Subject is escaped
   const hostile = [
-    'From: <evil@example.com>',
+    'From: "Evil\\|Sender" <evil@example.com>',
     'To: <victim@example.org>',
     'Date: Tue, 15 Nov 2024 09:59:55 +0000',
     'Subject: ```<script>alert(1)</script>',
@@ -172,6 +172,7 @@ test('generateDeliveryReportMarkdown builds eml header block, relay table, pie c
   ].join('\n');
   const safeReport = generateDeliveryReportMarkdown(hostile);
   assert.ok(!safeReport.includes('````'), 'code fence breakout must be escaped');
+  assert.ok(safeReport.includes('Evil\\\\\\|Sender'), 'backslash + pipe must be escaped in Markdown table cells');
   assert.match(safeReport, /```mermaid\npie\n/, 'expected Mermaid delay pie chart');
   assert.match(safeReport, /\| Sender \|/, 'expected Sender origin row');
   assert.match(safeReport, /\| Recipient \|/, 'expected Recipient row with total transit time');
