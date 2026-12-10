@@ -100,7 +100,7 @@ export async function decodeBase64Command(): Promise<void> {
     });
   } else if (binarySkipped) {
     void vscode.window.showWarningMessage(
-      'Base64 payload appears to be binary data. Use "Email: Export Attachment To File" instead.'
+      'Base64 payload appears to be binary data. Use "Email: Save Attachment" instead.'
     );
   } else {
     void vscode.window.showInformationMessage('No valid Base64 text found at cursor or selection.');
@@ -259,7 +259,7 @@ export async function exportAttachmentCommand(): Promise<void> {
 
   const targetUri = await vscode.window.showSaveDialog({
     defaultUri,
-    saveLabel: 'Export Attachment',
+    saveLabel: 'Save Attachment',
   });
   if (!targetUri) {
     return;
@@ -267,7 +267,7 @@ export async function exportAttachmentCommand(): Promise<void> {
 
   await vscode.workspace.fs.writeFile(targetUri, extracted.bytes);
   void vscode.window.showInformationMessage(
-    `Exported ${extracted.filename} (${extracted.bytes.byteLength} bytes).`
+    `Saved ${extracted.filename} (${extracted.bytes.byteLength} bytes).`
   );
 }
 

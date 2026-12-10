@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-10
+
+### Added
+- Added live HTML email preview pane (`Email > Preview Contents` / editor title preview button) rendering sanitized HTML or plain-text bodies with inline `cid:` images, attachment badges, strict CSP blocking scripts and external images by default, and an opt-in `email.preview.allowRemoteImages` setting (`src/previewHtml.ts`, `src/providers/previewPanel.ts`) ([#11](https://github.com/mariozaizar/vscode-email/pull/11)).
+- Added hover provider (`src/providers/hoverProvider.ts`, `src/hoverHelpers.ts`) showing local time + relative time on `Date:`, `Received:`, and MBOX timestamps, plus decoded text previews (first 100 lines) and inline PNG/JPEG/GIF image previews on Base64 blocks, controlled by the `email.hover.enabled` setting (default `true`) ([#11](https://github.com/mariozaizar/vscode-email/pull/11)).
+- Added unit tests (`tests/previews.test.mjs`) covering HTML sanitization, `cid:` image resolution, CSP enforcement, timestamp hovers, and Base64 text/image hovers ([#11](https://github.com/mariozaizar/vscode-email/pull/11)).
+
+### Changed
+- Reorganized the right-click **`Email ▸`** menu into `Preview Contents`, primary actions (`Save Attachment`, `See Delivery Report`, `Anonymize Email Addresses`), transform submenus (`Base64`, `Quoted-Printable`, `Encoded-Words`), and `Templates` (`New Plain-Text Email`, `New HTML Email`, `New Multipart Email`) ([#11](https://github.com/mariozaizar/vscode-email/pull/11)).
+- Renamed `images/vscode-dark.png` and `images/vscode-light.png` to `images/dark.png` and `images/light.png`, updated `README.md` to reference raw GitHub URLs (`raw.githubusercontent.com`) so images render reliably in VS Code / Marketplace / Open VSX, and excluded `images/social.png`, `images/dark.png`, and `images/light.png` from `.vsix` packages via `.vscodeignore` ([#11](https://github.com/mariozaizar/vscode-email/pull/11)).
+
 ## [0.4.0] - 2026-12-10
 
 ### Added
@@ -87,6 +98,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation and community policies: `README.md`, `FEATURES.md`, `TODO.md`, `INSTALL.md`, `CONTRIBUTING.md`, `RELEASE.md`, `AGENTS.md`, `ACCESSIBILITY.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `LICENSE.md`.
 - Synced 32 verified email test fixtures from `mariozaizar/emails@v1.2.0` into `tests/fixtures/emails/` via `scripts/sync_fixtures.sh`.
 
+[0.5.0]: https://github.com/mariozaizar/vscode-email/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/mariozaizar/vscode-email/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/mariozaizar/vscode-email/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/mariozaizar/vscode-email/compare/v0.1.3...v0.2.0

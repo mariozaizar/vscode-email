@@ -2,7 +2,7 @@
   "name": "email",
   "displayName": "Email",
   "description": "Feature-rich email support for Visual Studio Code and Open VSX",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "publisher": "mariozaizar",
   "icon": "images/icon.png",
   "galleryBanner": {
@@ -77,6 +77,21 @@
         }
       }
     ],
+    "configuration": {
+      "title": "Email",
+      "properties": {
+        "email.preview.allowRemoteImages": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow loading external (HTTP/HTTPS) images in the Email preview pane. Disabled by default to block tracking pixels and preserve privacy."
+        },
+        "email.hover.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show hover previews for timestamps (local and relative time) and Base64 blocks (decoded text and inline images)."
+        }
+      }
+    },
     "commands": [
       {
         "command": "email.newPlainText",
@@ -92,6 +107,12 @@
         "command": "email.newMultipart",
         "title": "New Multipart Email",
         "category": "Email"
+      },
+      {
+        "command": "email.preview",
+        "title": "Preview Contents",
+        "category": "Email",
+        "icon": "$(open-preview)"
       },
       {
         "command": "email.decodeBase64",
@@ -125,17 +146,17 @@
       },
       {
         "command": "email.exportAttachment",
-        "title": "Export Attachment To File",
+        "title": "Save Attachment",
         "category": "Email"
       },
       {
         "command": "email.generateDeliveryReport",
-        "title": "Generate Delivery Report",
+        "title": "See Delivery Report",
         "category": "Email"
       },
       {
         "command": "email.anonymize",
-        "title": "Anonymize Emails and Names",
+        "title": "Anonymize Email Addresses",
         "category": "Email"
       }
     ],
@@ -153,6 +174,10 @@
         "label": "Email"
       },
       {
+        "id": "email.templatesSubmenu",
+        "label": "Templates"
+      },
+      {
         "id": "email.base64Submenu",
         "label": "Base64"
       },
@@ -167,6 +192,10 @@
     ],
     "menus": {
       "commandPalette": [
+        {
+          "command": "email.preview",
+          "when": "editorLangId == email"
+        },
         {
           "command": "email.decodeBase64",
           "when": "editorLangId == email"
@@ -200,6 +229,13 @@
           "when": "editorLangId == email"
         }
       ],
+      "editor/title": [
+        {
+          "command": "email.preview",
+          "when": "editorLangId == email",
+          "group": "navigation"
+        }
+      ],
       "explorer/context": [
         {
           "submenu": "email.contextSubmenu",
@@ -215,6 +251,47 @@
       ],
       "email.contextSubmenu": [
         {
+          "command": "email.preview",
+          "when": "editorLangId == email",
+          "group": "1_preview@1"
+        },
+        {
+          "command": "email.exportAttachment",
+          "when": "editorLangId == email",
+          "group": "2_actions@1"
+        },
+        {
+          "command": "email.generateDeliveryReport",
+          "when": "editorLangId == email",
+          "group": "2_actions@2"
+        },
+        {
+          "command": "email.anonymize",
+          "when": "editorLangId == email",
+          "group": "2_actions@3"
+        },
+        {
+          "submenu": "email.base64Submenu",
+          "when": "editorLangId == email",
+          "group": "3_transform@1"
+        },
+        {
+          "submenu": "email.quotedPrintableSubmenu",
+          "when": "editorLangId == email",
+          "group": "3_transform@2"
+        },
+        {
+          "submenu": "email.encodedWordsSubmenu",
+          "when": "editorLangId == email",
+          "group": "3_transform@3"
+        },
+        {
+          "submenu": "email.templatesSubmenu",
+          "group": "4_templates@1"
+        }
+      ],
+      "email.templatesSubmenu": [
+        {
           "command": "email.newPlainText",
           "group": "1_new@1"
         },
@@ -225,36 +302,6 @@
         {
           "command": "email.newMultipart",
           "group": "1_new@3"
-        },
-        {
-          "submenu": "email.base64Submenu",
-          "when": "editorLangId == email",
-          "group": "2_transform@1"
-        },
-        {
-          "submenu": "email.quotedPrintableSubmenu",
-          "when": "editorLangId == email",
-          "group": "2_transform@2"
-        },
-        {
-          "submenu": "email.encodedWordsSubmenu",
-          "when": "editorLangId == email",
-          "group": "2_transform@3"
-        },
-        {
-          "command": "email.exportAttachment",
-          "when": "editorLangId == email",
-          "group": "3_actions@1"
-        },
-        {
-          "command": "email.generateDeliveryReport",
-          "when": "editorLangId == email",
-          "group": "4_experimental@1"
-        },
-        {
-          "command": "email.anonymize",
-          "when": "editorLangId == email",
-          "group": "4_experimental@2"
         }
       ],
       "email.base64Submenu": [

@@ -1,27 +1,27 @@
 # vscode-email
 
-![vscode-email](./images/social.png)
+![vscode-email](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/images/social.png)
 
 A feature-rich email toolkit for [Visual Studio Code](https://code.visualstudio.com/) and [Open VSX](https://open-vsx.org/) (VSCodium, Cursor, Windsurf, Antigravity), built on open RFC standards, created with ❤ by [@mariozaizar](https://about.me/mariozaizar) in California, US.
 
-## Capabilities
+## Features
 
 - Syntax highlighting.
 - Built-in navigation and code folding.
-- Email authoring templates.
-- Live previews.
+- Live email preview pane and hover previews.
 - Decoding and encoding commands.
-- Export attachments to files.
+- Save attachments to files.
 - Delivery reports.
-- Email and name anonymization.
+- Email address anonymization.
+- Ready-to-use email templates.
 
 See **[FEATURES.md](FEATURES.md)** for the full feature overview.
 
 ## Screenshots
 
-![Visual Studio Code in dark mode](./images/vscode-dark.png)
+![Visual Studio Code in dark mode](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/images/dark.png)
 
-![Visual Studio Code in light mode](./images/vscode-light.png)
+![Visual Studio Code in light mode](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/images/light.png)
 
 ## Installation
 
