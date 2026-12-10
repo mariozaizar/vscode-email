@@ -14,7 +14,7 @@
   - MIME multipart & nested multipart boundary tracking with embedded language highlighting (`text/html`, `text/x-amp-html`, `text/xml`, `text/calendar`, `application/json`, `text/x-diff`, `message/rfc822`, `message/delivery-status`).
   - Transfer encoding scoping (`base64`, image Base64, `quoted-printable`), quoted reply lines (`> `), and MBOX `From ` envelope separators.
 - **Navigation & Editing**:
-  - Document symbols / Outline (`Cmd+Shift+O` / `Ctrl+Shift+O`) for messages, key headers (`From`, `To`, `Cc`, `Bcc`, `Subject`, `Date`, `Message-ID`, `Content-Type`), nested MIME parts, and attachments.
+  - Document symbols / Outline (`Cmd+Shift+O` / `Ctrl+Shift+O`) with a `Header Section` anchor, separate `Message-ID: <id>` entry, single-part bodies, nested MIME parts, embedded `message/rfc822` children, and attachments.
   - Cross-file `Message-ID` lookup (`Cmd+T` / `Ctrl+T`) via `WorkspaceSymbolProvider` across workspace email files.
   - Code folding (`FoldingRangeProvider`) for header blocks, MIME multipart sections, Base64 payloads, and MBOX messages.
   - Context-aware comment toggling (`Cmd+/` / `Ctrl+/`): toggles RFC 5322 `( ... )` comments inside header blocks and `> ` reply quotes inside message bodies.

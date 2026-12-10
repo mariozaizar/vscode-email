@@ -8,13 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.3.0] - 2026-12-09
 
 ### Added
-- Added linear-time email structure parser (`src/emailParser.ts`) supporting RFC 5322 headers, folded continuations, nested MIME multipart trees, Base64 payload blocks, and multi-message MBOX files.
-- Added Document Symbols / Outline (`Cmd+Shift+O` / `Ctrl+Shift+O`) for messages, key headers, nested MIME parts, and attachments (`src/providers/symbolProvider.ts`).
-- Added cross-file `Message-ID` lookup (`Cmd+T` / `Ctrl+T`) via `WorkspaceSymbolProvider` with bounded header-only scanning (`src/providers/symbolProvider.ts`).
-- Added Folding Range Provider (`src/providers/foldingProvider.ts`) for header blocks, MIME multipart sections, Base64 payloads, and MBOX messages.
-- Added context-aware comment toggling (`email.toggleComment` on `Cmd+/` / `Ctrl+/`): toggles RFC 5322 `( ... )` comments in header blocks and `> ` reply quotes in message bodies (`src/commentToggle.ts`, `src/commands/toggleComment.ts`).
-- Added email authoring snippets (`snippets/email.json`): `eml-plain`, `eml-html`, `eml-multipart`, `eml-attachment`, and `eml-reply`.
-- Added unit tests (`tests/navigation.test.mjs`) and manifest checks covering parsing, folding, `Message-ID` extraction, comment toggling, snippets, and provider registration.
+- Added linear-time email structure parser (`src/emailParser.ts`) supporting RFC 5322 headers, folded continuations, nested MIME multipart trees, embedded `message/rfc822` messages, Base64 payload blocks, and multi-message MBOX files ([#8](https://github.com/mariozaizar/vscode-email/pull/8)).
+- Added Document Symbols / Outline (`Cmd+Shift+O` / `Ctrl+Shift+O`) with a `Header Section` anchor, separate `Message-ID: <id>` entry, single-part bodies, nested MIME parts, embedded `message/rfc822` children, and attachments (`src/providers/symbolProvider.ts`) ([#8](https://github.com/mariozaizar/vscode-email/pull/8)).
+- Added cross-file `Message-ID` lookup (`Cmd+T` / `Ctrl+T`) via `WorkspaceSymbolProvider` with bounded header-only scanning (`src/providers/symbolProvider.ts`) ([#8](https://github.com/mariozaizar/vscode-email/pull/8)).
+- Added Folding Range Provider (`src/providers/foldingProvider.ts`) for header blocks, MIME multipart sections, Base64 payloads, and MBOX messages ([#8](https://github.com/mariozaizar/vscode-email/pull/8)).
+- Added context-aware comment toggling (`email.toggleComment` on `Cmd+/` / `Ctrl+/`): toggles RFC 5322 `( ... )` comments in header blocks and `> ` reply quotes in message bodies (`src/commentToggle.ts`, `src/commands/toggleComment.ts`) ([#8](https://github.com/mariozaizar/vscode-email/pull/8)).
+- Added email authoring snippets (`snippets/email.json`): `eml-plain`, `eml-html`, `eml-multipart`, `eml-attachment`, and `eml-reply` ([#8](https://github.com/mariozaizar/vscode-email/pull/8)).
+- Added unit tests (`tests/navigation.test.mjs`) and manifest checks covering parsing, outline symbols, folding, `Message-ID` extraction, comment toggling, snippets, and provider registration ([#8](https://github.com/mariozaizar/vscode-email/pull/8)).
 
 ## [0.2.0] - 2026-12-09
 

@@ -67,6 +67,136 @@ test('parseEmailDocument parses nested multipart messages and attachments', () =
   );
 });
 
+test('parseEmailDocument parses single-part implicit bodies and embedded message/rfc822', () => {
+  const plainRaw = fs.readFileSync(
+    path.join(fixturesRoot, 'basic', 'non_multipart_plain.eml'),
+    'utf8'
+  );
+  const plainDoc = parseEmailDocument(plainRaw);
+  assert.equal(plainDoc.messages.length, 1);
+  assert.equal(plainDoc.messages[0].contentType, 'text/plain');
+  assert.ok(plainDoc.messages[0].bodyStartLine !== null);
+
+  const htmlRaw = fs.readFileSync(
+    path.join(fixturesRoot, 'basic', 'non_multipart_html.eml'),
+    'utf8'
+  );
+  const htmlDoc = parseEmailDocument(htmlRaw);
+  assert.equal(htmlDoc.messages[0].contentType, 'text/html');
+  assert.ok(htmlDoc.messages[0].bodyStartLine !== null);
+
+  const embeddedSample = [
+    'From: outer@example.com',
+    'Message-ID: <outer-1@example.com>',
+    'Content-Type: multipart/mixed; boundary="outer"',
+    '',
+    '--outer',
+    'Content-Type: message/rfc822',
+    '',
+    'From: inner@example.com',
+    'Subject: Attached original',
+    'Message-ID: <inner-2@example.com>',
+    '',
+    'Inner message body',
+    '--outer--',
+  ].join('\n');
+
+  const embeddedDoc = parseEmailDocument(embeddedSample);
+  const rfc822Part = embeddedDoc.messages[0].parts[0];
+  assert.equal(rfc822Part.contentType, 'message/rfc822');
+  assert.ok(rfc822Part.embeddedMessage, 'expected recursive embeddedMessage');
+  assert.equal(rfc822Part.embeddedMessage.messageId, 'inner-2@example.com');
+  assert.equal(rfc822Part.embeddedMessage.contentType, 'text/plain');
+  assert.equal(isLineInHeaderBlock(embeddedDoc, 7), true);
+  assert.equal(isLineInHeaderBlock(embeddedDoc, 11), false);
+});
+
+test('EmailDocumentSymbolProvider emits Header Section, separate Message-ID, single-part body, and embedded message/rfc822 children', () => {
+  class Range {
+    constructor(sl, sc, el, ec) {
+      this.start = { line: sl, character: sc };
+      this.end = { line: el, character: ec };
+    }
+  }
+  class DocumentSymbol {
+    constructor(name, detail, kind, range, selectionRange) {
+      this.name = name;
+      this.detail = detail;
+      this.kind = kind;
+      this.range = range;
+      this.selectionRange = selectionRange;
+      this.children = [];
+    }
+  }
+  const vscodeStub = {
+    Range,
+    DocumentSymbol,
+    SymbolKind: { Namespace: 2, Key: 19, Module: 1, File: 16, Class: 4 },
+  };
+
+  const result = esbuild.buildSync({
+    entryPoints: [path.join(repoRoot, 'src/providers/symbolProvider.ts')],
+    bundle: true,
+    write: false,
+    format: 'cjs',
+    platform: 'node',
+    external: ['vscode'],
+  });
+  const mod = { exports: {} };
+  const fn = vm.runInThisContext(`(function(exports, require, module) { ${result.outputFiles[0].text}\n })`);
+  fn(mod.exports, (id) => (id === 'vscode' ? vscodeStub : {}), mod);
+
+  const provider = new mod.exports.EmailDocumentSymbolProvider();
+  const makeDoc = (text) => {
+    const lines = text.split('\n');
+    return {
+      lineCount: lines.length,
+      getText: () => text,
+      lineAt: (i) => ({ text: lines[i] }),
+    };
+  };
+
+  // Single-part plain email
+  const plainText = [
+    'From: alice@example.com',
+    'Subject: Hello',
+    'Message-ID: <single-1@example.com>',
+    '',
+    'Plain body line',
+  ].join('\n');
+  const plainSymbols = provider.provideDocumentSymbols(makeDoc(plainText), {});
+  assert.deepEqual(
+    plainSymbols.map((s) => s.name),
+    ['Header Section', 'Message-ID: <single-1@example.com>', 'Part: text/plain']
+  );
+  assert.equal(plainSymbols[0].children.length, 0);
+
+  // Embedded message/rfc822
+  const rfc822Text = [
+    'From: outer@example.com',
+    'Message-ID: <outer-1@example.com>',
+    'Content-Type: multipart/mixed; boundary="b"',
+    '',
+    '--b',
+    'Content-Type: message/rfc822',
+    '',
+    'From: inner@example.com',
+    'Message-ID: <inner-2@example.com>',
+    '',
+    'Inner body',
+    '--b--',
+  ].join('\n');
+  const rfcSymbols = provider.provideDocumentSymbols(makeDoc(rfc822Text), {});
+  assert.deepEqual(
+    rfcSymbols.map((s) => s.name),
+    ['Header Section', 'Message-ID: <outer-1@example.com>', 'Part: message/rfc822']
+  );
+  assert.deepEqual(
+    rfcSymbols[2].children.map((s) => s.name),
+    ['Header Section', 'Message-ID: <inner-2@example.com>', 'Part: text/plain']
+  );
+});
+
 test('parseEmailDocument identifies Base64 payloads and attachments', () => {
   const raw = fs.readFileSync(
     path.join(fixturesRoot, 'attachments', 'base64_attachment.eml'),

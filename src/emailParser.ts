@@ -31,6 +31,7 @@ export interface MimePart {
   filename: string | null;
   isAttachment: boolean;
   children: MimePart[];
+  embeddedMessage: EmailMessage | null;
   base64Blocks: Base64Block[];
 }
 
@@ -45,8 +46,12 @@ export interface EmailMessage {
   bodyStartLine: number | null;
   headers: EmailHeader[];
   messageId: string | null;
+  messageIdLine: number | null;
   subject: string | null;
   from: string | null;
+  contentType: string;
+  filename: string | null;
+  isAttachment: boolean;
   parts: MimePart[];
   base64Blocks: Base64Block[];
 }
@@ -188,12 +193,78 @@ function findBase64Blocks(lines: string[], startLine: number, endLine: number): 
   return blocks;
 }
 
+function parseSingleMessage(
+  lines: string[],
+  startLine: number,
+  endLine: number,
+  index: number,
+  envelopeLine: number | null,
+  sender: string | null,
+  headerRanges: Array<{ startLine: number; endLine: number }>,
+  depth = 0
+): EmailMessage | null {
+  const headerStart = envelopeLine !== null ? envelopeLine + 1 : startLine;
+  if (headerStart > endLine) {
+    return null;
+  }
+
+  const { headers, headerEndLine, bodyStartLine } = parseHeaders(lines, headerStart, endLine);
+  if (headers.length > 0) {
+    headerRanges.push({ startLine: headerStart, endLine: headerEndLine });
+  }
+
+  const msgIdHeader = headers.find((h) => h.normalizedName === 'message-id');
+  const msgIdMatch = msgIdHeader ? MESSAGE_ID_RE.exec(msgIdHeader.value) : null;
+  const messageId = msgIdMatch ? msgIdMatch[1] : null;
+  const messageIdLine = msgIdHeader && messageId ? msgIdHeader.startLine : null;
+  const subject = headers.find((h) => h.normalizedName === 'subject')?.value ?? null;
+  const from = headers.find((h) => h.normalizedName === 'from')?.value ?? sender;
+  const ctHeader = headers.find((h) => h.normalizedName === 'content-type');
+  const contentType = ctHeader ? extractMimeType(ctHeader.value) : 'text/plain';
+  const filename = extractFilename(headers);
+  const isAttachment = isAttachmentPart(headers, filename);
+  const boundary = ctHeader ? extractBoundary(ctHeader.value) : null;
+
+  let parts: MimePart[] = [];
+  let base64Blocks: Base64Block[] = [];
+
+  if (bodyStartLine !== null && bodyStartLine <= endLine) {
+    if (boundary) {
+      parts = parseMultipartBody(lines, boundary, bodyStartLine, endLine, headerRanges, depth);
+    } else {
+      base64Blocks = findBase64Blocks(lines, bodyStartLine, endLine);
+    }
+  }
+
+  return {
+    index,
+    envelopeLine,
+    envelopeSender: sender,
+    startLine,
+    endLine,
+    headerStartLine: headerStart,
+    headerEndLine,
+    bodyStartLine,
+    headers,
+    messageId,
+    messageIdLine,
+    subject,
+    from,
+    contentType,
+    filename,
+    isAttachment,
+    parts,
+    base64Blocks,
+  };
+}
+
 function parseMultipartBody(
   lines: string[],
   boundary: string,
   startLine: number,
   endLine: number,
-  headerRanges: Array<{ startLine: number; endLine: number }>
+  headerRanges: Array<{ startLine: number; endLine: number }>,
+  depth = 0
 ): MimePart[] {
   const openMarker = `--${boundary}`;
   const closeMarker = `--${boundary}--`;
@@ -235,11 +306,30 @@ function parseMultipartBody(
     const nestedBoundary = ctHeader ? extractBoundary(ctHeader.value) : null;
 
     let children: MimePart[] = [];
+    let embeddedMessage: EmailMessage | null = null;
     let base64Blocks: Base64Block[] = [];
 
     if (bodyStartLine !== null && bodyStartLine <= partEnd) {
       if (nestedBoundary) {
-        children = parseMultipartBody(lines, nestedBoundary, bodyStartLine, partEnd, headerRanges);
+        children = parseMultipartBody(
+          lines,
+          nestedBoundary,
+          bodyStartLine,
+          partEnd,
+          headerRanges,
+          depth + 1
+        );
+      } else if (contentType === 'message/rfc822' && depth < 8) {
+        embeddedMessage = parseSingleMessage(
+          lines,
+          bodyStartLine,
+          partEnd,
+          0,
+          null,
+          null,
+          headerRanges,
+          depth + 1
+        );
       } else {
         base64Blocks = findBase64Blocks(lines, bodyStartLine, partEnd);
       }
@@ -257,6 +347,7 @@ function parseMultipartBody(
       filename,
       isAttachment,
       children,
+      embeddedMessage,
       base64Blocks,
     });
   }
@@ -310,51 +401,19 @@ export function parseEmailDocument(text: string): ParsedEmailDocument {
 
   for (let idx = 0; idx < slices.length; idx += 1) {
     const slice = slices[idx];
-    const headerStart = slice.envelopeLine !== null ? slice.envelopeLine + 1 : slice.startLine;
-    if (headerStart > slice.endLine) {
-      continue;
+    const msg = parseSingleMessage(
+      lines,
+      slice.startLine,
+      slice.endLine,
+      idx,
+      slice.envelopeLine,
+      slice.sender,
+      headerRanges,
+      0
+    );
+    if (msg) {
+      messages.push(msg);
     }
-
-    const { headers, headerEndLine, bodyStartLine } = parseHeaders(lines, headerStart, slice.endLine);
-    if (headers.length > 0) {
-      headerRanges.push({ startLine: headerStart, endLine: headerEndLine });
-    }
-
-    const msgIdHeader = headers.find((h) => h.normalizedName === 'message-id');
-    const msgIdMatch = msgIdHeader ? MESSAGE_ID_RE.exec(msgIdHeader.value) : null;
-    const messageId = msgIdMatch ? msgIdMatch[1] : null;
-    const subject = headers.find((h) => h.normalizedName === 'subject')?.value ?? null;
-    const from = headers.find((h) => h.normalizedName === 'from')?.value ?? slice.sender;
-    const ctHeader = headers.find((h) => h.normalizedName === 'content-type');
-    const boundary = ctHeader ? extractBoundary(ctHeader.value) : null;
-
-    let parts: MimePart[] = [];
-    let base64Blocks: Base64Block[] = [];
-
-    if (bodyStartLine !== null && bodyStartLine <= slice.endLine) {
-      if (boundary) {
-        parts = parseMultipartBody(lines, boundary, bodyStartLine, slice.endLine, headerRanges);
-      } else {
-        base64Blocks = findBase64Blocks(lines, bodyStartLine, slice.endLine);
-      }
-    }
-
-    messages.push({
-      index: idx,
-      envelopeLine: slice.envelopeLine,
-      envelopeSender: slice.sender,
-      startLine: slice.startLine,
-      endLine: slice.endLine,
-      headerStartLine: headerStart,
-      headerEndLine,
-      bodyStartLine,
-      headers,
-      messageId,
-      subject,
-      from,
-      parts,
-      base64Blocks,
-    });
   }
 
   return { isMbox, messages, headerRanges };
@@ -445,6 +504,17 @@ function collectBase64Folds(blocks: Base64Block[], out: PlainFoldingRange[]): vo
   }
 }
 
+function collectMessageFolds(msg: EmailMessage, isMbox: boolean, out: PlainFoldingRange[]): void {
+  if (isMbox && msg.endLine > msg.startLine) {
+    out.push({ start: msg.startLine, end: msg.endLine });
+  }
+  if (msg.headers.length > 0 && msg.headerEndLine > msg.headerStartLine) {
+    out.push({ start: msg.headerStartLine, end: msg.headerEndLine });
+  }
+  collectBase64Folds(msg.base64Blocks, out);
+  collectPartFolds(msg.parts, out);
+}
+
 function collectPartFolds(parts: MimePart[], out: PlainFoldingRange[]): void {
   for (const part of parts) {
     if (part.endLine > part.startLine) {
@@ -455,6 +525,9 @@ function collectPartFolds(parts: MimePart[], out: PlainFoldingRange[]): void {
     }
     collectBase64Folds(part.base64Blocks, out);
     collectPartFolds(part.children, out);
+    if (part.embeddedMessage) {
+      collectMessageFolds(part.embeddedMessage, false, out);
+    }
   }
 }
 
@@ -466,14 +539,7 @@ export function computeEmailFoldingRanges(parsed: ParsedEmailDocument): PlainFol
   const ranges: PlainFoldingRange[] = [];
 
   for (const msg of parsed.messages) {
-    if (parsed.isMbox && msg.endLine > msg.startLine) {
-      ranges.push({ start: msg.startLine, end: msg.endLine });
-    }
-    if (msg.headers.length > 0 && msg.headerEndLine > msg.headerStartLine) {
-      ranges.push({ start: msg.headerStartLine, end: msg.headerEndLine });
-    }
-    collectBase64Folds(msg.base64Blocks, ranges);
-    collectPartFolds(msg.parts, ranges);
+    collectMessageFolds(msg, parsed.isMbox, ranges);
   }
 
   return ranges;
