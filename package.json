@@ -2,7 +2,7 @@
   "name": "email",
   "displayName": "Email",
   "description": "Feature-rich email support for Visual Studio Code and Open VSX",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "mariozaizar",
   "icon": "images/icon.png",
   "galleryBanner": {
@@ -74,9 +74,9 @@
   "devDependencies": {
     "@types/node": "^20.17.0",
     "@types/vscode": "^1.85.0",
-    "@vscode/vsce": "^3.2.0",
+    "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.25.0",
-    "ovsx": "^0.10.0",
+    "ovsx": "^1.4.0",
     "typescript": "^5.7.0"
   }
 }

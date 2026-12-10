@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-09
+
+### Security
+- Upgraded `@vscode/vsce` to `^4.1.1` and `ovsx` to `^1.4.0` (updating CI Node matrix to `22` / `24`), eliminating the transitive `glob@13.0.7` dependency flagged by Dependabot alerts #2 (`GHSA-qxr8-q827-836c`) and #4 (`GHSA-c6wh-w8c3-cv3g`) ([#4](https://github.com/mariozaizar/vscode-email/pull/4)).
+
 ## [0.1.0] - 2026-12-09
 
 ### Added
@@ -35,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation and community policies: `README.md`, `FEATURES.md`, `TODO.md`, `INSTALL.md`, `CONTRIBUTING.md`, `RELEASE.md`, `AGENTS.md`, `ACCESSIBILITY.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `LICENSE.md`.
 - Synced 32 verified email test fixtures from `mariozaizar/emails@v1.2.0` into `tests/fixtures/emails/` via `scripts/sync_fixtures.sh`.
 
+[0.1.1]: https://github.com/mariozaizar/vscode-email/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/mariozaizar/vscode-email/compare/v0.0.2...v0.1.0
 [0.0.2]: https://github.com/mariozaizar/vscode-email/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/mariozaizar/vscode-email/releases/tag/v0.0.1
