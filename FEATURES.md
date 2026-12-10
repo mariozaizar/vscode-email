@@ -13,6 +13,12 @@
   - RFC 2047 encoded-words (`=?charset[*lang]?B|Q?encoded-text?=`) across international charsets.
   - MIME multipart & nested multipart boundary tracking with embedded language highlighting (`text/html`, `text/x-amp-html`, `text/xml`, `text/calendar`, `application/json`, `text/x-diff`, `message/rfc822`, `message/delivery-status`).
   - Transfer encoding scoping (`base64`, image Base64, `quoted-printable`), quoted reply lines (`> `), and MBOX `From ` envelope separators.
+- **Navigation & Editing**:
+  - Document symbols / Outline (`Cmd+Shift+O` / `Ctrl+Shift+O`) for messages, key headers (`From`, `To`, `Cc`, `Bcc`, `Subject`, `Date`, `Message-ID`, `Content-Type`), nested MIME parts, and attachments.
+  - Cross-file `Message-ID` lookup (`Cmd+T` / `Ctrl+T`) via `WorkspaceSymbolProvider` across workspace email files.
+  - Code folding (`FoldingRangeProvider`) for header blocks, MIME multipart sections, Base64 payloads, and MBOX messages.
+  - Context-aware comment toggling (`Cmd+/` / `Ctrl+/`): toggles RFC 5322 `( ... )` comments inside header blocks and `> ` reply quotes inside message bodies.
+  - Email authoring snippets (`eml-plain`, `eml-html`, `eml-multipart`, `eml-attachment`, `eml-reply`).
 - **Language Configuration**: Reply-quote line comment toggling (`> `), RFC 5322 header block comments (`( ... )`), bracket matching, and auto-closing/surrounding pairs (`< >`, `( )`, `[ ]`, `" "`).
 - **Developer Tooling, CI & Release Artifacts**: `F5` Extension Development Host launch configuration, multi-editor `scripts/link_vscode.sh` helper, automated unit tests (`node --test`), GitHub Actions CI, and automated GitHub Releases publishing `email-X.Y.Z.vsix` + `SHA256SUMS.txt` (with optional Marketplace and Open VSX publishing from the exact same `.vsix`).
 - **Shared Test Fixture Corpus**: 32 sanitized email test fixtures synced from [`mariozaizar/emails`](https://github.com/mariozaizar/emails) (`tests/fixtures/emails/`) with SHA-256 verification.

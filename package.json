@@ -2,7 +2,7 @@
   "name": "email",
   "displayName": "Email",
   "description": "Feature-rich email support for Visual Studio Code and Open VSX",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publisher": "mariozaizar",
   "icon": "images/icon.png",
   "galleryBanner": {
@@ -35,7 +35,13 @@
     "vscode",
     "open-vsx"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "workspaceContains:**/*.eml",
+    "workspaceContains:**/*.mbox",
+    "workspaceContains:**/*.mbx",
+    "workspaceContains:**/*.msg",
+    "workspaceContains:**/*.mboxz"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "languages": [
@@ -69,6 +75,27 @@
           "source.json": "json",
           "source.diff": "diff"
         }
+      }
+    ],
+    "snippets": [
+      {
+        "language": "email",
+        "path": "./snippets/email.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "email.toggleComment",
+        "title": "Toggle Comment (Header / Reply Quote)",
+        "category": "Email"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "email.toggleComment",
+        "key": "ctrl+/",
+        "mac": "cmd+/",
+        "when": "editorTextFocus && editorLangId == email"
       }
     ]
   },

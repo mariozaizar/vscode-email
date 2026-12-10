@@ -14,11 +14,11 @@ Planned features and milestones for `vscode-email`, targeting parity with [`emai
 
 ## Navigation & Editing
 
-- [ ] Document symbols / Outline (`Cmd+Shift+O` / `Ctrl+Shift+O`) for messages, key headers, MIME parts, and attachments
-- [ ] Cross-file `Message-ID` lookup (`WorkspaceSymbolProvider` / `Cmd+T`)
-- [ ] Folding range provider for header blocks, MIME multipart sections, and Base64 payloads
-- [ ] Context-aware header comment (`( ... )`) toggling via `Cmd+/` / `Ctrl+/`
-- [ ] Email authoring snippets (plain-text, HTML, multipart, and attachments `.eml` templates)
+- [x] Document symbols / Outline (`Cmd+Shift+O` / `Ctrl+Shift+O`) for messages, key headers, MIME parts, and attachments
+- [x] Cross-file `Message-ID` lookup (`WorkspaceSymbolProvider` / `Cmd+T`)
+- [x] Folding range provider for header blocks, MIME multipart sections, and Base64 payloads
+- [x] Context-aware header comment (`( ... )`) toggling via `Cmd+/` / `Ctrl+/`
+- [x] Email authoring snippets (plain-text, HTML, multipart, and attachments `.eml` templates)
 
 ## Previews
 

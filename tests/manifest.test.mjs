@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { createRequire } from 'node:module';
+import Module, { createRequire } from 'node:module';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -154,11 +154,80 @@ test('language-configuration.json defines comments and bracket pairs', () => {
   assert.ok(Array.isArray(langConfig.surroundingPairs) && langConfig.surroundingPairs.length >= 4);
 });
 
-test('compiled bundle exports activate and deactivate', () => {
+test('contributes.snippets, commands, and keybindings are properly configured', () => {
+  const snippet = pkg.contributes?.snippets?.find((s) => s.language === 'email');
+  assert.ok(snippet, 'email snippets contribution must exist');
+  assert.equal(snippet.path, './snippets/email.json');
+
+  const snippetFile = path.join(repoRoot, snippet.path);
+  assert.ok(fs.existsSync(snippetFile), 'snippets/email.json must exist');
+  const snippets = JSON.parse(fs.readFileSync(snippetFile, 'utf8'));
+  const prefixes = Object.values(snippets).map((s) => s.prefix);
+  for (const expected of ['eml-plain', 'eml-html', 'eml-multipart', 'eml-attachment', 'eml-reply']) {
+    assert.ok(prefixes.includes(expected), `expected snippet prefix "${expected}"`);
+  }
+
+  const toggleCmd = pkg.contributes?.commands?.find((c) => c.command === 'email.toggleComment');
+  assert.ok(toggleCmd, 'email.toggleComment command must be registered');
+
+  const keybinding = pkg.contributes?.keybindings?.find((k) => k.command === 'email.toggleComment');
+  assert.ok(keybinding, 'email.toggleComment keybinding must be registered');
+  assert.equal(keybinding.key, 'ctrl+/');
+  assert.equal(keybinding.mac, 'cmd+/');
+  assert.match(keybinding.when, /editorLangId == email/);
+});
+
+test('compiled bundle exports activate and deactivate and registers providers', () => {
   const bundlePath = path.join(repoRoot, pkg.main);
   assert.ok(fs.existsSync(bundlePath), `compiled bundle missing at ${pkg.main}`);
 
-  const ext = require(bundlePath);
-  assert.equal(typeof ext.activate, 'function');
-  assert.equal(typeof ext.deactivate, 'function');
+  const registrations = [];
+  const vscodeStub = {
+    languages: {
+      registerDocumentSymbolProvider: (sel, provider) => {
+        registrations.push(['documentSymbol', sel, provider]);
+        return { dispose() {} };
+      },
+      registerWorkspaceSymbolProvider: (provider) => {
+        registrations.push(['workspaceSymbol', provider]);
+        return { dispose() {} };
+      },
+      registerFoldingRangeProvider: (sel, provider) => {
+        registrations.push(['foldingRange', sel, provider]);
+        return { dispose() {} };
+      },
+    },
+    commands: {
+      registerCommand: (id, handler) => {
+        registrations.push(['command', id, handler]);
+        return { dispose() {} };
+      },
+    },
+  };
+
+  const originalLoad = Module._load;
+  Module._load = function patchedLoad(request, parent, isMain) {
+    if (request === 'vscode') {
+      return vscodeStub;
+    }
+    return originalLoad.call(this, request, parent, isMain);
+  };
+
+  try {
+    delete require.cache[bundlePath];
+    const ext = require(bundlePath);
+    assert.equal(typeof ext.activate, 'function');
+    assert.equal(typeof ext.deactivate, 'function');
+
+    const context = { subscriptions: [] };
+    ext.activate(context);
+    assert.equal(context.subscriptions.length, 4);
+    assert.deepEqual(
+      registrations.map((r) => r[0]),
+      ['documentSymbol', 'workspaceSymbol', 'foldingRange', 'command']
+    );
+    ext.deactivate();
+  } finally {
+    Module._load = originalLoad;
+  }
 });

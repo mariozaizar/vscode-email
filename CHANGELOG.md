@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-09
+
+### Added
+- Added linear-time email structure parser (`src/emailParser.ts`) supporting RFC 5322 headers, folded continuations, nested MIME multipart trees, Base64 payload blocks, and multi-message MBOX files.
+- Added Document Symbols / Outline (`Cmd+Shift+O` / `Ctrl+Shift+O`) for messages, key headers, nested MIME parts, and attachments (`src/providers/symbolProvider.ts`).
+- Added cross-file `Message-ID` lookup (`Cmd+T` / `Ctrl+T`) via `WorkspaceSymbolProvider` with bounded header-only scanning (`src/providers/symbolProvider.ts`).
+- Added Folding Range Provider (`src/providers/foldingProvider.ts`) for header blocks, MIME multipart sections, Base64 payloads, and MBOX messages.
+- Added context-aware comment toggling (`email.toggleComment` on `Cmd+/` / `Ctrl+/`): toggles RFC 5322 `( ... )` comments in header blocks and `> ` reply quotes in message bodies (`src/commentToggle.ts`, `src/commands/toggleComment.ts`).
+- Added email authoring snippets (`snippets/email.json`): `eml-plain`, `eml-html`, `eml-multipart`, `eml-attachment`, and `eml-reply`.
+- Added unit tests (`tests/navigation.test.mjs`) and manifest checks covering parsing, folding, `Message-ID` extraction, comment toggling, snippets, and provider registration.
+
 ## [0.2.0] - 2026-12-09
 
 ### Added
@@ -66,6 +77,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation and community policies: `README.md`, `FEATURES.md`, `TODO.md`, `INSTALL.md`, `CONTRIBUTING.md`, `RELEASE.md`, `AGENTS.md`, `ACCESSIBILITY.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `LICENSE.md`.
 - Synced 32 verified email test fixtures from `mariozaizar/emails@v1.2.0` into `tests/fixtures/emails/` via `scripts/sync_fixtures.sh`.
 
+[0.3.0]: https://github.com/mariozaizar/vscode-email/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/mariozaizar/vscode-email/compare/v0.1.3...v0.2.0
 [0.1.3]: https://github.com/mariozaizar/vscode-email/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/mariozaizar/vscode-email/compare/v0.1.1...v0.1.2
