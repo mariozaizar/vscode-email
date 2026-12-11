@@ -1,8 +1,8 @@
 Delivered-To: bob.smith@example.com
 Received: by 2001:db8:4000:10::a1b2 with SMTP id k14csp2891043qta;
-        Wed, 9 Dec 2026 09:14:24 -0800 (PST)
+        Wed, 9 Dec 2026 09:14:26 -0800 (PST)
 X-Received: by 2001:db8:85a3::12:34 with SMTP id d27-20020a056000011b00b003456789abcdmr8129451wrm.18.1796836463912;
-        Wed, 09 Dec 2026 09:14:23 -0800 (PST)
+        Wed, 09 Dec 2026 09:14:24 -0800 (PST)
 Return-Path: <alice.chen@example.com>
 Received: from mail-outbound.example.com (mail-outbound.example.com. [198.51.100.42])
         by mx.example.org with ESMTPS id f12-20020a056000080c00b003456789abcfsi491022wri.94.2026.12.09.09.14.23
