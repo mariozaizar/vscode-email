@@ -16,7 +16,7 @@ const langConfig = JSON.parse(
 
 test('package.json contains required Marketplace and Open VSX metadata', () => {
   assert.equal(pkg.name, 'email');
-  assert.equal(pkg.displayName, 'Email');
+  assert.equal(pkg.displayName, 'Email Toolkit');
   assert.equal(pkg.publisher, 'mariozaizar');
   assert.equal(pkg.license, 'MIT');
   assert.ok(pkg.displayName && pkg.displayName.length > 0);
