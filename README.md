@@ -2,7 +2,10 @@
 
 ![vscode-email](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/images/social.png)
 
-A feature-rich email toolkit for [Visual Studio Code](https://code.visualstudio.com/) and [Open VSX](https://open-vsx.org/) (VSCodium, Cursor, Windsurf, Antigravity), built on open RFC standards, created with ❤ by [@mariozaizar](https://about.me/mariozaizar) in California, US.
+[![Visual Studio Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/mariozaizar.email?label=VS%20Code%20Marketplace&logo=visualstudiocode)](https://marketplace.visualstudio.com/items?itemName=mariozaizar.email)
+[![Open VSX Registry](https://img.shields.io/open-vsx/v/mariozaizar/email?label=Open%20VSX)](https://open-vsx.org/extension/mariozaizar/email)
+
+A feature-rich email toolkit for [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=mariozaizar.email) and [Open VSX](https://open-vsx.org/extension/mariozaizar/email) (VSCodium, Cursor, Windsurf, Antigravity), built on open RFC standards, created with ❤ by [@mariozaizar](https://about.me/mariozaizar) in California, US.
 
 ## Features
 
@@ -25,16 +28,18 @@ See **[FEATURES.md](FEATURES.md)** for the full feature overview.
 
 ## Installation
 
-Clone the repository locally to build or run in an Extension Development Host:
+Install **Email Toolkit** (`mariozaizar.email`) directly from:
+
+- **[Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=mariozaizar.email)** (Visual Studio Code)
+- **[Open VSX Registry](https://open-vsx.org/extension/mariozaizar/email)** (VSCodium, Cursor, Windsurf, Antigravity)
+
+Or via CLI:
 
 ```bash
-git clone https://github.com/mariozaizar/vscode-email.git
-cd vscode-email
-npm install
-npm run compile
+code --install-extension mariozaizar.email
 ```
 
-For Visual Studio Marketplace, Open VSX Registry, `.vsix`, and local Extension Development Host (`F5`) details, see **[INSTALL.md](INSTALL.md)**.
+For `.vsix` downloads from GitHub Releases and local development (`F5`) details, see **[INSTALL.md](INSTALL.md)**.
 
 ## References
 
