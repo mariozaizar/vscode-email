@@ -43,6 +43,7 @@ For `.vsix` downloads from GitHub Releases and local development (`F5`) details,
 
 ## References
 
+- **Website**: [mariozaizar.github.io/vscode-email](https://mariozaizar.github.io/vscode-email/)
 - **Documentation**:
   - [FEATURES.md](FEATURES.md)
   - [TODO.md](TODO.md)

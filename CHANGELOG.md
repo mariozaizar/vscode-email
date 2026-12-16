@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Added a single-page GitHub Pages promotional website in `docs/` (`index.html`, `styles.css`, `theme.js`, `.nojekyll`, and `docs/images/`) featuring a top navigation bar (`Get Started`, `News`, `Sponsor`, dark/light theme toggle, GitHub link), hero install CTAs and copyable CLI snippet with theme-switching editor screenshots and a full-resolution lightbox modal, an 8-card feature highlight grid linking to `FEATURES.md`, Visual Studio Code brand accent tokens, and footer links (`Mario Zaizar`, `MIT License`, `GitHub`, `Get Involved`).
+
+### Changed
+- Excluded `docs/**` from `.vsix` packages in `.vscodeignore`.
+- Updated `package.json` (`homepage`), `README.md`, and `AGENTS.md` to reference `https://mariozaizar.github.io/vscode-email/`.
+
 ## [1.0.2] - 2026-12-10
 
 ### Changed
@@ -114,6 +123,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation and community policies: `README.md`, `FEATURES.md`, `TODO.md`, `INSTALL.md`, `CONTRIBUTING.md`, `RELEASE.md`, `AGENTS.md`, `ACCESSIBILITY.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `LICENSE.md`.
 - Synced 32 verified email test fixtures from `mariozaizar/emails@v1.2.0` into `tests/fixtures/emails/` via `scripts/sync_fixtures.sh`.
 
+[Unreleased]: https://github.com/mariozaizar/vscode-email/compare/v1.0.2...HEAD
 [1.0.2]: https://github.com/mariozaizar/vscode-email/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/mariozaizar/vscode-email/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/mariozaizar/vscode-email/compare/v0.5.0...v1.0.0

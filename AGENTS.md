@@ -14,6 +14,7 @@ This document provides operational context, technical constraints, verification 
 - **TextMate Grammar & Language Config**: `syntaxes/email.tmLanguage.json` (`scopeName: text.eml`) and `language-configuration.json`.
 - **Extension Sources (`src/`)**: `src/extension.ts`, linear-time email parser (`src/emailParser.ts`), Outline/WorkspaceSymbol/Folding providers (`src/providers/`), and commands (`src/commands/`, `src/commentToggle.ts`).
 - **Tests (`tests/`)**: Node native test suite (`npm test`) covering manifest/packaging (`tests/manifest.test.mjs`), Oniguruma grammar scopes & ReDoS guardrails (`tests/grammar.test.mjs`), and parser/navigation/folding/comment toggling (`tests/navigation.test.mjs`).
+- **GitHub Pages Site (`docs/`)**: Zero-dependency promotional landing page (`https://mariozaizar.github.io/vscode-email/`, excluded from `.vsix` packages via `.vscodeignore`).
 
 ## 2. Technical Guidelines & Constraints for Agents
 
