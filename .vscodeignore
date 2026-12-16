@@ -5,6 +5,7 @@ node_modules/**
 scripts/**
 tests/**
 src/**
+docs/**
 .editorconfig
 .gitattributes
 .gitignore
