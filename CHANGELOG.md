@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Excluded `docs/**` from `.vsix` packages in `.vscodeignore`.
 - Updated `package.json` (`homepage`), `README.md`, and `AGENTS.md` to reference `https://mariozaizar.github.io/vscode-email/`.
+- Removed Marketplace/Open VSX badges and author attribution suffix from `README.md`, updated `images/social.png` and `docs/images/social.png` to say "for VS Code and Open VSX", replaced `images/{light,dark}.png` and `docs/images/{light,dark}.png` with the raw editor screenshots, and added the `docs/images/app.png` badge overlay to the GitHub Pages hero screenshot.
 
 ## [1.0.2] - 2026-12-10
 
