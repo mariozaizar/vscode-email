@@ -1,6 +1,6 @@
 # vscode-email
 
-![vscode-email](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/images/social.png)
+![vscode-email](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/docs/images/social.png)
 
 A feature-rich email toolkit for [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=mariozaizar.email) and [Open VSX](https://open-vsx.org/extension/mariozaizar/email) (VSCodium, Cursor, Windsurf, Antigravity), built on open RFC standards.
 
@@ -19,9 +19,9 @@ See **[FEATURES.md](FEATURES.md)** for the full feature overview.
 
 ## Screenshots
 
-![Visual Studio Code in dark mode](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/images/dark.png)
+![Visual Studio Code in dark mode](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/docs/images/dark.png)
 
-![Visual Studio Code in light mode](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/images/light.png)
+![Visual Studio Code in light mode](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/docs/images/light.png)
 
 ## Installation
 

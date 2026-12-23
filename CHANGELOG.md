@@ -11,9 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a single-page GitHub Pages promotional website in `docs/` (`index.html`, `styles.css`, `theme.js`, `.nojekyll`, and `docs/images/`) featuring a top navigation bar (`Get Started`, `News`, `Sponsor`, dark/light theme toggle, GitHub link), hero install CTAs and copyable CLI snippet with theme-switching editor screenshots and a full-resolution lightbox modal, an 8-card feature highlight grid linking to `FEATURES.md`, Visual Studio Code brand accent tokens, and footer links (`Mario Zaizar`, `MIT License`, `GitHub`, `Get Involved`).
 
 ### Changed
-- Excluded `docs/**` from `.vsix` packages in `.vscodeignore`.
-- Updated `package.json` (`homepage`), `README.md`, and `AGENTS.md` to reference `https://mariozaizar.github.io/vscode-email/`.
-- Removed Marketplace/Open VSX badges and author attribution suffix from `README.md`, updated `images/social.png` and `docs/images/social.png` to say "for VS Code and Open VSX", replaced `images/{light,dark}.png` and `docs/images/{light,dark}.png` with the raw editor screenshots, and added the `docs/images/app.png` badge overlay to the GitHub Pages hero screenshot.
+- Consolidated all image assets under `docs/images/` (removing the duplicate top-level `images/` directory), updated `package.json` (`icon` and `homepage`), `.vscodeignore`, `README.md`, and `AGENTS.md`.
+- Removed Marketplace/Open VSX badges and author attribution suffix from `README.md`, updated `docs/images/social.png` to say "for VS Code and Open VSX", replaced `docs/images/{light,dark}.png` with the raw editor screenshots, and added the `docs/images/app.png` badge overlay to the GitHub Pages hero screenshot.
 
 ## [1.0.2] - 2026-12-10
 
