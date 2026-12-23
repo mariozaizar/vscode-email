@@ -1,6 +1,6 @@
 # Release Process
 
-This extension follows [Semantic Versioning (SemVer)](https://semver.org/). Releases are built once in GitHub Actions (`.github/workflows/release.yml`), attached as `email-X.Y.Z.vsix` + `SHA256SUMS.txt` on GitHub Releases, and published from that exact same `.vsix` package to both the Visual Studio Code Marketplace (`@vscode/vsce`) and the [Open VSX Registry](https://open-vsx.org/) (`ovsx`) so Visual Studio Code forks (VSCodium, Cursor, Windsurf, Antigravity) receive identical builds.
+This extension follows [Semantic Versioning (SemVer)](https://semver.org/). Releases are built once in GitHub Actions (`.github/workflows/release.yml`), attached as `email-X.Y.Z.vsix` + `SHA256SUMS.txt` on GitHub Releases, and published from that exact same `.vsix` package to both the Visual Studio Code Marketplace (`@vscode/vsce`) and the [Open VSX Registry](https://open-vsx.org/) (`ovsx`) so Visual Studio Code forks (VSCodium, Grok Build, Windsurf, Antigravity) receive identical builds.
 
 ## External Pull Requests
 
