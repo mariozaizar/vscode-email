@@ -5,7 +5,7 @@
 **Email Toolkit** (`mariozaizar.email`) is published from the exact same `.vsix` package to both registries:
 
 - **[Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=mariozaizar.email)** (Visual Studio Code)
-- **[Open VSX Registry](https://open-vsx.org/extension/mariozaizar/email)** (VSCodium, Cursor, Windsurf, Antigravity, and other Visual Studio Code forks)
+- **[Open VSX Registry](https://open-vsx.org/extension/mariozaizar/email)** (VSCodium, Grok Build, Windsurf, Antigravity, and other Visual Studio Code forks)
 
 1. Open your editor and go to the Extensions view (`Cmd+Shift+X` on macOS / `Ctrl+Shift+X` on Windows & Linux).
 2. Search for **Email Toolkit** (`mariozaizar.email`) and click **Install**.

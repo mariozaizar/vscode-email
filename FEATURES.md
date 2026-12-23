@@ -1,6 +1,6 @@
 # Features
 
-`vscode-email` brings full email support to Visual Studio Code and Open VSX editors (VSCodium, Cursor, Windsurf, Antigravity), built on open RFC standards.
+`vscode-email` brings full email support to Visual Studio Code and Open VSX editors (VSCodium, Grok Build, Windsurf, Antigravity), built on open RFC standards.
 
 ## Syntax Highlighting
 
@@ -39,5 +39,5 @@ Access all email actions from the Command Palette or the right-click **`Email â–
 
 ## Packaging & Releases
 
-- Works identically across Visual Studio Code, VSCodium, Cursor, Windsurf, and Antigravity from a single `.vsix` package with dark and light theme support.
+- Works identically across Visual Studio Code, VSCodium, Grok Build, Windsurf, and Antigravity from a single `.vsix` package with dark and light theme support.
 - Pre-built `.vsix` packages and SHA-256 checksums published automatically on every GitHub Release.

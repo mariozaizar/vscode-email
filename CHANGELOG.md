@@ -7,12 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-23
+
 ### Added
-- Added a single-page GitHub Pages promotional website in `docs/` (`index.html`, `styles.css`, `theme.js`, `.nojekyll`, and `docs/images/`) featuring a top navigation bar (`Get Started`, `News`, `Sponsor`, dark/light theme toggle, GitHub link), hero install CTAs and copyable CLI snippet with theme-switching editor screenshots and a full-resolution lightbox modal, an 8-card feature highlight grid linking to `FEATURES.md`, Visual Studio Code brand accent tokens, and footer links (`Mario Zaizar`, `MIT License`, `GitHub`, `Get Involved`).
+- Added a single-page GitHub Pages promotional website in `docs/` (`index.html`, `styles.css`, `theme.js`, `.nojekyll`, and `docs/images/`) featuring a top navigation bar, hero install CTAs and copyable CLI snippet with theme-switching editor screenshots, `app.png` badge overlay, and a full-resolution lightbox modal, an 8-card feature highlight grid linking to `FEATURES.md`, Visual Studio Code brand accent tokens, and footer links ([#18](https://github.com/mariozaizar/vscode-email/pull/18), [#20](https://github.com/mariozaizar/vscode-email/pull/20), [#21](https://github.com/mariozaizar/vscode-email/pull/21), [#22](https://github.com/mariozaizar/vscode-email/pull/22)).
 
 ### Changed
-- Excluded `docs/**` from `.vsix` packages in `.vscodeignore`.
-- Updated `package.json` (`homepage`), `README.md`, and `AGENTS.md` to reference `https://mariozaizar.github.io/vscode-email/`.
+- Consolidated all image assets under `docs/images/` (removing the duplicate top-level `images/` directory), updated `package.json` (`icon` and `homepage`), `.vscodeignore`, `tests/manifest.test.mjs`, `README.md`, and `AGENTS.md` ([#22](https://github.com/mariozaizar/vscode-email/pull/22)).
+- Removed Marketplace/Open VSX badges and author attribution suffix from `README.md`, updated `docs/images/social.png` to say "for VS Code and Open VSX" with brand colors, replaced `docs/images/{light,dark}.png` with the raw editor screenshots, updated the site top-nav brand name to `vscode-email`, and replaced `Cursor` with `Grok Build` across docs and site assets ([#19](https://github.com/mariozaizar/vscode-email/pull/19), [#22](https://github.com/mariozaizar/vscode-email/pull/22)).
 
 ## [1.0.2] - 2026-12-10
 
@@ -123,7 +125,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation and community policies: `README.md`, `FEATURES.md`, `TODO.md`, `INSTALL.md`, `CONTRIBUTING.md`, `RELEASE.md`, `AGENTS.md`, `ACCESSIBILITY.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `LICENSE.md`.
 - Synced 32 verified email test fixtures from `mariozaizar/emails@v1.2.0` into `tests/fixtures/emails/` via `scripts/sync_fixtures.sh`.
 
-[Unreleased]: https://github.com/mariozaizar/vscode-email/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/mariozaizar/vscode-email/compare/v1.0.3...HEAD
+[1.0.3]: https://github.com/mariozaizar/vscode-email/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/mariozaizar/vscode-email/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/mariozaizar/vscode-email/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/mariozaizar/vscode-email/compare/v0.5.0...v1.0.0

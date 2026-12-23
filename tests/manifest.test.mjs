@@ -26,7 +26,7 @@ test('package.json contains required Marketplace and Open VSX metadata', () => {
   assert.equal(pkg.main, './dist/extension.js');
   assert.ok(pkg.repository?.url, 'repository.url is required for Marketplace/Open VSX');
   assert.ok(Array.isArray(pkg.categories) && pkg.categories.includes('Programming Languages'));
-  assert.equal(pkg.icon, 'images/icon.png');
+  assert.equal(pkg.icon, 'docs/images/icon.png');
 
   const iconPath = path.join(repoRoot, pkg.icon);
   assert.ok(fs.existsSync(iconPath), 'icon file must exist');

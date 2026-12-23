@@ -1,11 +1,8 @@
 # vscode-email
 
-![vscode-email](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/images/social.png)
+![vscode-email](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/docs/images/social.png)
 
-[![Visual Studio Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/mariozaizar.email?label=VS%20Code%20Marketplace&logo=visualstudiocode)](https://marketplace.visualstudio.com/items?itemName=mariozaizar.email)
-[![Open VSX Registry](https://img.shields.io/open-vsx/v/mariozaizar/email?label=Open%20VSX)](https://open-vsx.org/extension/mariozaizar/email)
-
-A feature-rich email toolkit for [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=mariozaizar.email) and [Open VSX](https://open-vsx.org/extension/mariozaizar/email) (VSCodium, Cursor, Windsurf, Antigravity), built on open RFC standards, created with ❤ by [@mariozaizar](https://about.me/mariozaizar) in California, US.
+A feature-rich email toolkit for [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=mariozaizar.email) and [Open VSX](https://open-vsx.org/extension/mariozaizar/email) (VSCodium, Grok Build, Windsurf, Antigravity), built on open RFC standards.
 
 ## Features
 
@@ -22,16 +19,16 @@ See **[FEATURES.md](FEATURES.md)** for the full feature overview.
 
 ## Screenshots
 
-![Visual Studio Code in dark mode](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/images/dark.png)
+![Visual Studio Code in dark mode](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/docs/images/dark.png)
 
-![Visual Studio Code in light mode](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/images/light.png)
+![Visual Studio Code in light mode](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/docs/images/light.png)
 
 ## Installation
 
 Install **Email Toolkit** (`mariozaizar.email`) directly from:
 
 - **[Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=mariozaizar.email)** (Visual Studio Code)
-- **[Open VSX Registry](https://open-vsx.org/extension/mariozaizar/email)** (VSCodium, Cursor, Windsurf, Antigravity)
+- **[Open VSX Registry](https://open-vsx.org/extension/mariozaizar/email)** (VSCodium, Grok Build, Windsurf, Antigravity)
 
 Or via CLI:
 
