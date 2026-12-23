@@ -2,7 +2,7 @@
   "name": "email",
   "displayName": "Email Toolkit",
   "description": "Feature-rich email support for Visual Studio Code and Open VSX",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publisher": "mariozaizar",
   "icon": "docs/images/icon.png",
   "galleryBanner": {
