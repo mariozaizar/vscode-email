@@ -14,7 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **Workspace Symbols Privacy**: Restricted cross-file Workspace Symbols (`Cmd+T` / `Ctrl+T`) to match and display `Message-ID` only, removing `Subject` matching and exposure.
-- **Shared Core TODO Cleanup**: Moved shared core parser, folding, attachment extraction, and delivery-report TODO items to `mariozaizar/email-language-server`.
+
+### Removed
+- **Removed `TODO.md`**: Retired `TODO.md` in favor of GitHub Issues (shared core engine items moved to `mariozaizar/email-language-server`).
 
 ### Fixed
 - **Explorer Context Menu Scope**: Dedicated `email.explorerSubmenu` for `explorer/context` so right-clicking in Explorer only shows `Email ▸ Templates ▸` instead of exposing editor-only actions when an email tab is active in the background.
