@@ -54,6 +54,7 @@ For `.vsix` downloads from GitHub Releases and local development (`F5`) details,
   - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
   - [LICENSE.md](LICENSE.md)
 - **Sibling Packages**:
+  - [email-language-server](https://github.com/mariozaizar/email-language-server) *(Shared LSP, MCP, and core email engine)*
   - [email.sublime-syntax](https://github.com/mariozaizar/email.sublime-syntax) *(Sublime Text 4 & bat)*
   - [eml-tmLanguage](https://github.com/mariozaizar/eml-tmLanguage) *(Sublime Text 3 & TextMate 2)*
   - [zed-email](https://github.com/mariozaizar/zed-email) *(Zed)*
