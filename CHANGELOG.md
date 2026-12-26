@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-26
+
+### Added
+- **Automated `email-language-server` Sync Workflow (`.github/workflows/sync-email-language-server.yml`)**: Checks weekly (and via manual dispatch) for new releases of [`mariozaizar/email-language-server`](https://github.com/mariozaizar/email-language-server), verifies the release tarball SHA-256 checksum, updates `package.json` and `package-lock.json`, runs tests and packaging, and opens or updates a Pull Request.
+
+### Changed
+- **Shared Core Engine (`email-language-server@0.4.1`)**: Bumped bundled `email-language-server` from `v0.2.0` to `v0.4.1`, bringing extended Base64 image format notices (`WebP`, `BMP`, `ICO`, `SVG`) and configurable inline image hover options.
+
 ## [1.2.0] - 2026-12-25
 
 ### Added
@@ -150,7 +158,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation and community policies: `README.md`, `FEATURES.md`, `TODO.md`, `INSTALL.md`, `CONTRIBUTING.md`, `RELEASE.md`, `AGENTS.md`, `ACCESSIBILITY.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `LICENSE.md`.
 - Synced 32 verified email test fixtures from `mariozaizar/emails@v1.2.0` into `tests/fixtures/emails/` via `scripts/sync_fixtures.sh`.
 
-[Unreleased]: https://github.com/mariozaizar/vscode-email/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/vscode-email/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/mariozaizar/vscode-email/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/mariozaizar/vscode-email/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/mariozaizar/vscode-email/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/mariozaizar/vscode-email/compare/v1.0.2...v1.0.3
