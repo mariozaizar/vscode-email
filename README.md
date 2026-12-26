@@ -2,7 +2,7 @@
 
 ![vscode-email](https://raw.githubusercontent.com/mariozaizar/vscode-email/main/docs/images/social.png)
 
-A feature-rich email toolkit for [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=mariozaizar.email) and [Open VSX](https://open-vsx.org/extension/mariozaizar/email) (VSCodium, Grok Build, Windsurf, Antigravity), built on open RFC standards.
+Feature-rich email support for [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=mariozaizar.email) and [Open VSX](https://open-vsx.org/extension/mariozaizar/email) (VSCodium, Grok Build, Windsurf, Antigravity), built on open RFC standards.
 
 ## Features
 
