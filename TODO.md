@@ -1,7 +1,5 @@
 # TODO
 
-Planned features and upcoming milestones for `vscode-email`. Completed features are listed in **[FEATURES.md](FEATURES.md)**. Core parser, folding, attachment extraction, and delivery-report items are tracked upstream in [`mariozaizar/email-language-server/TODO.md`](https://github.com/mariozaizar/email-language-server/blob/main/TODO.md).
-
 ## Privacy & Navigation
 
 - [ ] Remove `Subject` matching and exposure from cross-file Workspace Symbols (`Cmd+T` / `Ctrl+T`), limiting cross-file lookup to `Message-ID` only to avoid surfacing potentially sensitive email subjects across workspace searches.
