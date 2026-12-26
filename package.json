@@ -2,7 +2,7 @@
   "name": "email",
   "displayName": "Email Toolkit",
   "description": "Feature-rich email support for Visual Studio Code and Open VSX",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "publisher": "mariozaizar",
   "icon": "docs/images/icon.png",
   "galleryBanner": {
@@ -358,7 +358,7 @@
     "@types/node": "^20.17.0",
     "@types/vscode": "^1.85.0",
     "@vscode/vsce": "^4.1.1",
-    "email-language-server": "https://github.com/mariozaizar/email-language-server/releases/download/v0.2.0/email-language-server-0.2.0.tgz",
+    "email-language-server": "https://github.com/mariozaizar/email-language-server/releases/download/v0.4.1/email-language-server-0.4.1.tgz",
     "esbuild": "^0.25.0",
     "ovsx": "^1.4.0",
     "typescript": "^5.7.0",
