@@ -365,8 +365,10 @@ test('MIME multipart boundaries and embedded languages', () => {
   assertTokenScope(lines[31], '+new line', 'markup.inserted.diff');
 
   // Delivery status
-  assertTokenScope(lines[35], 'Reporting-MTA', 'entity.name.tag.header.eml');
-  assertTokenScope(lines[36], 'Action', 'entity.name.tag.header.eml');
+  assertTokenScope(lines[35], 'Reporting-MTA', 'keyword.other.dsn.eml');
+  assertTokenScope(lines[35], 'dns', 'storage.type.dsn.eml');
+  assertTokenScope(lines[36], 'Action', 'keyword.other.dsn.eml');
+  assertTokenScope(lines[36], 'failed', 'constant.language.dsn.action.eml');
 
   // Embedded message/rfc822
   assertTokenScope(lines[40], 'From', 'entity.name.tag.header.eml');
@@ -476,15 +478,74 @@ test('Key corpus fixtures produce expected domain-specific scopes', () => {
     'received_headers.eml should highlight IPv6 addresses'
   );
 
-  // 2. Delivery status bounce report
+  // 2. Delivery status bounce report (RFC 3464)
   const bounceLines = tokenize(
     fs.readFileSync(path.join(fixturesRoot, 'reports', 'delivery_status_bounce.eml'), 'utf8')
   );
   assert.ok(
     bounceLines.some((l) =>
-      l.tokens.some((t) => t.text === 'Reporting-MTA' && t.scopes.includes('meta.mapping.key.header.eml'))
+      l.tokens.some(
+        (t) =>
+          t.text === 'Reporting-MTA' &&
+          t.scopes.includes('meta.delivery-status.eml') &&
+          t.scopes.includes('keyword.other.dsn.eml')
+      )
     ),
-    'delivery_status_bounce.eml should highlight message/delivery-status headers'
+    'delivery_status_bounce.eml should highlight Reporting-MTA with DSN scopes'
+  );
+  assert.ok(
+    bounceLines.some((l) =>
+      l.tokens.some((t) => t.text === 'failed' && t.scopes.includes('constant.language.dsn.action.eml'))
+    ),
+    'delivery_status_bounce.eml should highlight Action keyword failed'
+  );
+  assert.ok(
+    bounceLines.some((l) =>
+      l.tokens.some((t) => t.text === 'dns' && t.scopes.includes('storage.type.dsn.eml'))
+    ),
+    'delivery_status_bounce.eml should highlight dns; type prefix'
+  );
+  assert.ok(
+    bounceLines.some((l) =>
+      l.tokens.some((t) => t.text === 'rfc822' && t.scopes.includes('storage.type.dsn.eml'))
+    ),
+    'delivery_status_bounce.eml should highlight rfc822; type prefix'
+  );
+  assert.ok(
+    bounceLines.some((l) =>
+      l.tokens.some((t) => t.text === '5.1.1' && t.scopes.includes('constant.numeric.status-code.dsn.eml'))
+    ),
+    'delivery_status_bounce.eml should highlight enhanced status code 5.1.1'
+  );
+  assert.ok(
+    bounceLines.some((l) =>
+      l.tokens.some((t) => t.text === '550' && t.scopes.includes('constant.numeric.smtp-code.dsn.eml'))
+    ),
+    'delivery_status_bounce.eml should highlight SMTP reply code 550'
+  );
+
+  const multiBounceLines = tokenize(
+    fs.readFileSync(path.join(fixturesRoot, 'reports', 'delivery_status_multi_recipient.eml'), 'utf8')
+  );
+  for (const action of ['failed', 'delayed', 'relayed']) {
+    assert.ok(
+      multiBounceLines.some((l) =>
+        l.tokens.some((t) => t.text === action && t.scopes.includes('constant.language.dsn.action.eml'))
+      ),
+      `delivery_status_multi_recipient.eml should highlight Action keyword ${action}`
+    );
+  }
+  assert.ok(
+    multiBounceLines.some((l) =>
+      l.tokens.some((t) => t.text === 'X-Postfix' && t.scopes.includes('storage.type.dsn.eml'))
+    ),
+    'delivery_status_multi_recipient.eml should highlight X-Postfix; type prefix'
+  );
+  assert.ok(
+    multiBounceLines.some((l) =>
+      l.tokens.some((t) => t.text === '4.4.1' && t.scopes.includes('constant.numeric.status-code.dsn.eml'))
+    ),
+    'delivery_status_multi_recipient.eml should highlight enhanced status code 4.4.1'
   );
 
   // 3. Nested multipart

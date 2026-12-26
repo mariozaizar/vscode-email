@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-25
+
+### Added
+- **Bounce Report (`message/delivery-status`) Syntax Highlighting**: Added dedicated RFC 3464 Delivery Status Notification (DSN) scoping in `syntaxes/email.tmLanguage.json` for DSN fields (`Reporting-MTA`, `Final-Recipient`, `Action`, `Status`, `Diagnostic-Code`, `Remote-MTA`, `Arrival-Date`, `Last-Attempt-Date`, `Will-Retry-Until`, and `X-*` fields), `Action` keywords (`failed`, `delayed`, `delivered`, `relayed`, `expanded`), type prefixes (`dns;`, `rfc822;`, `smtp;`, `X-*;`), enhanced status codes (`5.1.1`, `4.4.1`, `2.0.0`), and SMTP reply codes (`550`, `451`, `552`, `250`).
+
+### Changed
+- **Workspace Symbols Privacy**: Restricted cross-file Workspace Symbols (`Cmd+T` / `Ctrl+T`) to match and display `Message-ID` only, removing `Subject` matching and exposure.
+- **Shared Core TODO Cleanup**: Moved shared core parser, folding, attachment extraction, and delivery-report TODO items to `mariozaizar/email-language-server`.
+
+### Fixed
+- **Explorer Context Menu Scope**: Dedicated `email.explorerSubmenu` for `explorer/context` so right-clicking in Explorer only shows `Email ▸ Templates ▸` instead of exposing editor-only actions when an email tab is active in the background.
+- **Header Comment Selection Bug**: Fixed `toggleHeaderCommentSelection` duplicating surrounding whitespace on whitespace-only selections (`'   '` now produces `'   ( )'` instead of `'   ( )   '`).
+
 ## [1.1.0] - 2026-12-25
 
 ### Added
@@ -135,7 +148,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation and community policies: `README.md`, `FEATURES.md`, `TODO.md`, `INSTALL.md`, `CONTRIBUTING.md`, `RELEASE.md`, `AGENTS.md`, `ACCESSIBILITY.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `LICENSE.md`.
 - Synced 32 verified email test fixtures from `mariozaizar/emails@v1.2.0` into `tests/fixtures/emails/` via `scripts/sync_fixtures.sh`.
 
-[Unreleased]: https://github.com/mariozaizar/vscode-email/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/vscode-email/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/mariozaizar/vscode-email/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/mariozaizar/vscode-email/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/mariozaizar/vscode-email/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/mariozaizar/vscode-email/compare/v1.0.1...v1.0.2
