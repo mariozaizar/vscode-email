@@ -3,51 +3,22 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import vm from 'node:vm';
-
-import * as esbuild from 'esbuild';
+import {
+  anonymizeEmailDocument,
+  decodeBase64Text,
+  decodeEncodedWords,
+  decodeQuotedPrintableText,
+  encodeBase64Text,
+  encodeQuotedPrintableText,
+  extractAttachmentFromDocument,
+  generateDeliveryReportMarkdown,
+  getCharsetAtLine,
+  parseReceivedHops,
+} from 'email-language-server';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
 const fixturesRoot = path.join(repoRoot, 'tests', 'fixtures', 'emails');
-
-function loadTsModule(relPath) {
-  const result = esbuild.buildSync({
-    entryPoints: [path.join(repoRoot, relPath)],
-    bundle: true,
-    write: false,
-    format: 'cjs',
-    platform: 'node',
-  });
-  const mod = { exports: {} };
-  const fn = vm.runInThisContext(`(function(exports, require, module) { ${result.outputFiles[0].text}\n })`, {
-    filename: relPath,
-  });
-  fn(
-    mod.exports,
-    (id) => {
-      if (id === 'node:path' || id === 'path') {
-        return path;
-      }
-      throw new Error(`unexpected require "${id}" in ${relPath}`);
-    },
-    mod
-  );
-  return mod.exports;
-}
-
-const {
-  decodeBase64Text,
-  encodeBase64Text,
-  decodeQuotedPrintableText,
-  encodeQuotedPrintableText,
-  decodeEncodedWords,
-  extractAttachmentFromDocument,
-  getCharsetAtLine,
-} = loadTsModule('src/emailTransforms.ts');
-
-const { parseReceivedHops, generateDeliveryReportMarkdown } = loadTsModule('src/deliveryReport.ts');
-const { anonymizeEmailDocument } = loadTsModule('src/anonymizer.ts');
 
 test('Base64 encode/decode round-trip and binary safeguard', () => {
   const original = 'Hello from vscode-email!\nLine 2 with UTF-8: café 🚀';

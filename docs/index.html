@@ -12,25 +12,25 @@
         }
       } catch (_) {}
     </script>
-    <title>Email Toolkit — Feature-rich email support for VS Code &amp; Open VSX</title>
+    <title>vscode-email - Feature-rich email support for VS Code &amp; Open VSX</title>
     <meta
       name="description"
-      content="A feature-rich email toolkit for Visual Studio Code and Open VSX (VSCodium, Grok Build, Windsurf, Antigravity), built on open RFC standards."
+      content="Feature-rich email support for Visual Studio Code and Open VSX (VSCodium, Grok Build, Windsurf, Antigravity), built on open RFC standards."
     >
     <link rel="icon" type="image/png" href="images/icon.png">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Email Toolkit — vscode-email">
+    <meta property="og:title" content="vscode-email - Feature-rich email support for VS Code &amp; Open VSX">
     <meta
       property="og:description"
-      content="A feature-rich email toolkit for Visual Studio Code and Open VSX (VSCodium, Grok Build, Windsurf, Antigravity), built on open RFC standards."
+      content="Feature-rich email support for Visual Studio Code and Open VSX (VSCodium, Grok Build, Windsurf, Antigravity), built on open RFC standards."
     >
     <meta property="og:url" content="https://mariozaizar.github.io/vscode-email/">
     <meta property="og:image" content="https://mariozaizar.github.io/vscode-email/images/social.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Email Toolkit — vscode-email">
+    <meta name="twitter:title" content="vscode-email - Feature-rich email support for VS Code &amp; Open VSX">
     <meta
       name="twitter:description"
-      content="A feature-rich email toolkit for Visual Studio Code and Open VSX, built on open RFC standards."
+      content="Feature-rich email support for Visual Studio Code and Open VSX, built on open RFC standards."
     >
     <meta name="twitter:image" content="https://mariozaizar.github.io/vscode-email/images/social.png">
     <link rel="stylesheet" href="styles.css">
@@ -70,7 +70,7 @@
           <div class="nav-links">
             <a
               class="nav-link"
-              href="https://github.com/mariozaizar/vscode-email/blob/main/INSTALL.md"
+              href="#ecosystem"
             >
               Get Started
             </a>
@@ -168,7 +168,7 @@
               Feature-rich email support for <span class="accent-text">VS Code</span>
             </h1>
             <p class="hero-lead">
-              A complete email toolkit for Visual Studio Code and Open VSX editors
+              Complete email support for Visual Studio Code and Open VSX editors
               (VSCodium, Grok Build, Windsurf, Antigravity), built on open RFC standards.
             </p>
 
@@ -218,7 +218,7 @@
               <img
                 class="screenshot screenshot-light"
                 src="images/light.png"
-                alt="Email Toolkit syntax highlighting and live preview in Visual Studio Code light theme"
+                alt="Email syntax highlighting and live preview in Visual Studio Code light theme"
                 width="3164"
                 height="1916"
                 decoding="async"
@@ -227,7 +227,7 @@
               <img
                 class="screenshot screenshot-dark"
                 src="images/dark.png"
-                alt="Email Toolkit syntax highlighting and live preview in Visual Studio Code dark theme"
+                alt="Email syntax highlighting and live preview in Visual Studio Code dark theme"
                 width="3164"
                 height="1916"
                 decoding="async"
@@ -296,7 +296,7 @@
               </div>
               <h3 class="feature-title">Live preview &amp; hovers</h3>
               <p class="feature-desc">
-                Render sanitized HTML emails with inline cid: images side by side, plus hover previews for timestamps and Base64 blocks.
+                Render sanitized HTML emails with inline cid: images side by side, plus hover previews for RFC 2047 encoded-words, timestamps, and Base64 blocks.
               </p>
             </article>
 
@@ -382,6 +382,63 @@
           </div>
         </div>
       </section>
+
+      <section id="ecosystem" class="ecosystem" aria-labelledby="ecosystem-heading">
+        <div class="container">
+          <div class="features-header ecosystem-header">
+            <h2 id="ecosystem-heading" class="features-heading">
+              Part of the Email ecosystem
+            </h2>
+            <p class="features-subheading">
+              Three focused components working together: vscode-email pairs its TextMate grammar with the shared email-language-server engine and verified email fixture corpus.
+            </p>
+          </div>
+
+          <div class="ecosystem-grid">
+            <article class="ecosystem-card">
+              <span class="ecosystem-badge">Test Corpus</span>
+              <h3 class="feature-title">emails</h3>
+              <p class="feature-desc">
+                Centralized raw RFC 5322, MIME, and MBOX fixture corpus synced across Email extensions to validate highlighting, parsing, and security.
+              </p>
+              <a
+                class="ecosystem-link"
+                href="https://github.com/mariozaizar/emails"
+              >
+                Explore test fixtures &rarr;
+              </a>
+            </article>
+
+            <article class="ecosystem-card ecosystem-card-active">
+              <span class="ecosystem-badge">This repository</span>
+              <h3 class="feature-title">vscode-email</h3>
+              <p class="feature-desc">
+                Visual Studio Code and Open VSX extension providing the TextMate grammar, live Webview preview, Outline, folding, hovers, and native commands.
+              </p>
+              <a
+                class="ecosystem-link"
+                href="https://mariozaizar.github.io/vscode-email/"
+              >
+                Visit vscode-email &rarr;
+              </a>
+            </article>
+
+            <article class="ecosystem-card">
+              <span class="ecosystem-badge">Language Server</span>
+              <h3 class="feature-title">email-language-server</h3>
+              <p class="feature-desc">
+                Editor-agnostic RFC 5322, MIME, and MBOX library, LSP, and MCP server powering parsing, hovers, decoders, attachment export, and delivery reports.
+              </p>
+              <a
+                class="ecosystem-link"
+                href="https://mariozaizar.github.io/email-language-server/"
+              >
+                Explore LSP server &rarr;
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -438,7 +495,7 @@
         <img
           class="lightbox-image screenshot-light"
           src="images/light.png"
-          alt="Email Toolkit in Visual Studio Code light theme (full resolution)"
+          alt="Email in Visual Studio Code light theme (full resolution)"
           width="3164"
           height="1916"
           loading="lazy"
@@ -447,7 +504,7 @@
         <img
           class="lightbox-image screenshot-dark"
           src="images/dark.png"
-          alt="Email Toolkit in Visual Studio Code dark theme (full resolution)"
+          alt="Email in Visual Studio Code dark theme (full resolution)"
           width="3164"
           height="1916"
           loading="lazy"

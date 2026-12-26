@@ -12,7 +12,7 @@ This document provides operational context, technical constraints, verification 
 - **`scripts/sync_fixtures.sh`**: Downloads and SHA-256-verifies release archives from `mariozaizar/emails`.
 - **`.github/`**: Issue templates, PR template, Dependabot, CodeQL (`javascript-typescript` & `actions`), and automated fixture-sync workflow.
 - **TextMate Grammar & Language Config**: `syntaxes/email.tmLanguage.json` (`scopeName: text.eml`) and `language-configuration.json`.
-- **Extension Sources (`src/`)**: `src/extension.ts`, linear-time email parser (`src/emailParser.ts`), Outline/WorkspaceSymbol/Folding providers (`src/providers/`), and commands (`src/commands/`, `src/commentToggle.ts`).
+- **Extension Sources (`src/`)**: `src/extension.ts`, Outline/WorkspaceSymbol/Folding/Hover/Preview providers (`src/providers/`), and commands (`src/commands/`, `src/commentToggle.ts`), consuming shared RFC 5322/MIME/MBOX core logic from [`mariozaizar/email-language-server`](https://github.com/mariozaizar/email-language-server).
 - **Tests (`tests/`)**: Node native test suite (`npm test`) covering manifest/packaging (`tests/manifest.test.mjs`), Oniguruma grammar scopes & ReDoS guardrails (`tests/grammar.test.mjs`), and parser/navigation/folding/comment toggling (`tests/navigation.test.mjs`).
 - **GitHub Pages Site (`docs/`)**: Zero-dependency promotional landing page (`https://mariozaizar.github.io/vscode-email/`, excluded from `.vsix` packages via `.vscodeignore`).
 

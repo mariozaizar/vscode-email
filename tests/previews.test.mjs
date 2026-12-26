@@ -3,51 +3,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import vm from 'node:vm';
-
-import * as esbuild from 'esbuild';
+import {
+  buildBase64Hover,
+  buildEmailPreviewWebviewHtml,
+  buildEncodedWordHover,
+  buildTimestampHover,
+  extractEmailPreviewData,
+  formatRelativeTime,
+  sanitizeEmailHtml,
+} from 'email-language-server';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
 const fixturesRoot = path.join(repoRoot, 'tests', 'fixtures', 'emails');
-
-function loadTsModule(relPath) {
-  const result = esbuild.buildSync({
-    entryPoints: [path.join(repoRoot, relPath)],
-    bundle: true,
-    write: false,
-    format: 'cjs',
-    platform: 'node',
-  });
-  const mod = { exports: {} };
-  const fn = vm.runInThisContext(
-    `(function(exports, require, module) { ${result.outputFiles[0].text}\n })`,
-    { filename: relPath }
-  );
-  fn(
-    mod.exports,
-    (id) => {
-      if (id === 'node:path' || id === 'path') {
-        return path;
-      }
-      throw new Error(`unexpected require "${id}" in ${relPath}`);
-    },
-    mod
-  );
-  return mod.exports;
-}
-
-const {
-  sanitizeEmailHtml,
-  extractEmailPreviewData,
-  buildEmailPreviewWebviewHtml,
-} = loadTsModule('src/previewHtml.ts');
-
-const {
-  formatRelativeTime,
-  buildTimestampHover,
-  buildBase64Hover,
-} = loadTsModule('src/hoverHelpers.ts');
 
 test('buildEmailPreviewWebviewHtml renders nested multipart HTML, resolves cid: images, and enforces strict CSP', () => {
   const raw = fs.readFileSync(
@@ -59,7 +27,12 @@ test('buildEmailPreviewWebviewHtml renders nested multipart HTML, resolves cid: 
   assert.match(data.bodyHtml, /data:image\/png;base64,iVBORw0KGgo/);
   assert.ok(data.attachments.some((a) => a.filename === 'summary.txt'));
 
-  const html = buildEmailPreviewWebviewHtml(raw, { title: 'nested_multipart.eml' });
+  const html = buildEmailPreviewWebviewHtml(raw, {
+    title: 'nested_multipart.eml',
+    settingName: 'email.preview.allowRemoteImages',
+    constrainWidth: false,
+    codeFontFamily: 'var(--vscode-editor-font-family, monospace)',
+  });
   assert.match(
     html,
     /Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline';"/
@@ -178,8 +151,19 @@ test('buildBase64Hover previews first 100 lines of text and inline PNG/JPEG/GIF 
 
   // 4. Non-image binary payload triggers binary notice
   const binB64 = Buffer.from([0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f]).toString('base64');
-  const binHover = buildBase64Hover(`Content-Type: application/octet-stream\n\n${binB64}`, 2);
+  const binHover = buildBase64Hover(`Content-Type: application/octet-stream\n\n${binB64}`, 2, {
+    saveAttachmentAction: '**Email > Save Attachment**',
+  });
   assert.ok(binHover);
   assert.equal(binHover.kind, 'binary');
   assert.match(binHover.markdown, /Binary Base64 Payload/);
+  assert.match(binHover.markdown, /Email > Save Attachment/);
+});
+
+test('buildEncodedWordHover decodes RFC 2047 Base64 and Quoted-Printable runs', () => {
+  const line = 'Subject: =?UTF-8?B?SGVsbG8gV29ybGQh?= =?UTF-8?Q?_Caf=C3=A9?=';
+  const hover = buildEncodedWordHover(line, 15);
+  assert.ok(hover);
+  assert.equal(hover.decoded, 'Hello World! Café');
+  assert.match(hover.markdown, /RFC 2047 Decoded/);
 });

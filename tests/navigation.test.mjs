@@ -5,6 +5,12 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
+import {
+  computeEmailFoldingRanges,
+  extractMessageIds,
+  isLineInHeaderBlock,
+  parseEmailDocument,
+} from 'email-language-server';
 import * as esbuild from 'esbuild';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -29,13 +35,6 @@ function loadTsModule(relPath) {
   }, mod);
   return mod.exports;
 }
-
-const {
-  parseEmailDocument,
-  extractMessageIds,
-  computeEmailFoldingRanges,
-  isLineInHeaderBlock,
-} = loadTsModule('src/emailParser.ts');
 
 const {
   toggleHeaderCommentOnLine,

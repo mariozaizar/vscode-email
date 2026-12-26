@@ -23,8 +23,9 @@
 ## Previews
 
 - **Live HTML Email Preview Pane**: Open a side-by-side preview of any `.eml` file from the editor title bar (`Preview Contents` icon), Command Palette, or right-click **`Email ▸ Preview Contents`** menu — updates live as you edit, renders HTML or plain-text bodies with inline `cid:` images, lists attachments, blocks scripts and external tracking pixels by default, and lets you opt in to external images via the `email.preview.allowRemoteImages` setting.
+- **Encoded-Word Hover**: Hover over `=?charset?B/Q?...?=` RFC 2047 encoded-word runs to preview the decoded Unicode text along with charset and encoding metadata.
 - **Timestamp Hover**: Hover over `Date:`, `Received:`, or MBOX timestamps to see the local time and relative time (e.g., *2 hours ago*).
-- **Base64 Block Hover**: Hover over Base64 payloads to preview decoded text (first 100 lines) or inline images (PNG, JPEG, GIF) directly in place. Hover previews can be toggled via `email.hover.enabled` (enabled by default).
+- **Base64 Block Hover**: Hover over Base64 payloads to preview decoded text (first 100 lines) or inline images (PNG, JPEG, GIF) with pixel dimensions and byte size directly in place. Hover previews can be toggled via `email.hover.enabled` (enabled by default).
 
 ## Commands
 
