@@ -310,6 +310,81 @@ test('toggleHeaderCommentOnLine and toggleHeaderCommentSelection wrap and unwrap
     toggleHeaderCommentSelection('  ( draft note )  '),
     '  draft note  '
   );
+  assert.equal(
+    toggleHeaderCommentSelection('   '),
+    '   ( )'
+  );
+  assert.equal(
+    toggleHeaderCommentSelection(''),
+    '( )'
+  );
+});
+
+test('EmailWorkspaceSymbolProvider matches Message-ID only and does not expose Subject', async () => {
+  const result = esbuild.buildSync({
+    entryPoints: [path.join(repoRoot, 'src', 'providers', 'symbolProvider.ts')],
+    bundle: true,
+    write: false,
+    format: 'cjs',
+    platform: 'node',
+    external: ['vscode'],
+  });
+
+  const sampleEml = [
+    'From: Alice <alice@example.com>',
+    'Subject: Confidential Board Compensation',
+    'Message-ID: <secret-id-42@example.com>',
+    '',
+    'Body text.',
+  ].join('\n');
+
+  const fakeUri = { scheme: 'file', path: '/workspace/secret.eml', toString: () => 'file:///workspace/secret.eml' };
+  const vscodeMock = {
+    SymbolKind: { Key: 19, File: 0, Module: 1, Namespace: 2, Class: 4 },
+    Position: class {
+      constructor(line, character) {
+        this.line = line;
+        this.character = character;
+      }
+    },
+    Location: class {
+      constructor(uri, position) {
+        this.uri = uri;
+        this.position = position;
+      }
+    },
+    SymbolInformation: class {
+      constructor(name, kind, containerName, location) {
+        this.name = name;
+        this.kind = kind;
+        this.containerName = containerName;
+        this.location = location;
+      }
+    },
+    workspace: {
+      findFiles: async () => [fakeUri],
+      fs: {
+        readFile: async () => Buffer.from(sampleEml, 'utf8'),
+      },
+    },
+  };
+
+  const mod = { exports: {} };
+  const fn = vm.runInThisContext(`(function(exports, require, module) { ${result.outputFiles[0].text}\n })`, {
+    filename: 'symbolProvider.ts',
+  });
+  fn(mod.exports, (id) => (id === 'vscode' ? vscodeMock : undefined), mod);
+
+  const provider = new mod.exports.EmailWorkspaceSymbolProvider();
+  const token = { isCancellationRequested: false };
+
+  const bySubject = await provider.provideWorkspaceSymbols('Confidential', token);
+  assert.equal(bySubject.length, 0, 'Subject text must not match Workspace Symbols');
+
+  const byMsgId = await provider.provideWorkspaceSymbols('secret-id-42', token);
+  assert.equal(byMsgId.length, 1);
+  assert.equal(byMsgId[0].name, '<secret-id-42@example.com>');
+  assert.equal(byMsgId[0].containerName, 'Message-ID');
 });
 
 test('parseEmailDocument and computeEmailFoldingRanges process all 32 corpus fixtures cleanly', () => {

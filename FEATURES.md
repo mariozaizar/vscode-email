@@ -15,7 +15,7 @@
 ## Navigation & Editing
 
 - **Document Outline (`Cmd+Shift+O` / `Ctrl+Shift+O`)**: Jump straight to headers, `Message-ID`, single-part bodies, nested MIME parts, attached emails, attachments, and individual MBOX messages.
-- **Cross-File `Message-ID` Lookup (`Cmd+T` / `Ctrl+T`)**: Find any email across your workspace by `Message-ID` or subject.
+- **Cross-File `Message-ID` Lookup (`Cmd+T` / `Ctrl+T`)**: Find any email across your workspace by `Message-ID` without exposing email subjects in workspace search results.
 - **Smart Code Folding**: Collapse long header blocks, MIME sections, Base64 payloads, and individual MBOX messages.
 - **Context-Aware Comment Toggling (`Cmd+/` / `Ctrl+/`)**: Toggles RFC `( ... )` comments inside headers and `> ` reply quotes inside message bodies.
 - **One-Click Email Templates**: Create ready-to-test Plain-Text (`plain.eml`), HTML (`html.eml`), or Multipart with attachment (`multipart.eml`) emails from the Command Palette or right-click **`Email ▸ Templates ▸`** menu, prefilled with live timestamps and interactive tabstops.

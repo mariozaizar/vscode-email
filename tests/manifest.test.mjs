@@ -201,6 +201,7 @@ test('contributes.commands and keybindings are properly configured', () => {
   const submenuIds = pkg.contributes?.submenus?.map((s) => s.id) ?? [];
   for (const id of [
     'email.contextSubmenu',
+    'email.explorerSubmenu',
     'email.templatesSubmenu',
     'email.base64Submenu',
     'email.quotedPrintableSubmenu',
@@ -213,8 +214,16 @@ test('contributes.commands and keybindings are properly configured', () => {
     ['email.newPlainText', 'email.newHtml', 'email.newMultipart']
   );
   assert.ok(
-    pkg.contributes?.menus?.['explorer/context']?.some((m) => m.submenu === 'email.contextSubmenu'),
-    'Email submenu must be attached to explorer/context'
+    pkg.contributes?.menus?.['explorer/context']?.some((m) => m.submenu === 'email.explorerSubmenu'),
+    'Email Explorer submenu must be attached to explorer/context'
+  );
+  assert.ok(
+    !pkg.contributes?.menus?.['explorer/context']?.some((m) => m.submenu === 'email.contextSubmenu'),
+    'Editor context submenu must not be attached to explorer/context'
+  );
+  assert.deepEqual(
+    pkg.contributes?.menus?.['email.explorerSubmenu']?.map((m) => m.submenu),
+    ['email.templatesSubmenu']
   );
   assert.ok(
     pkg.contributes?.menus?.['editor/context']?.some((m) => m.submenu === 'email.contextSubmenu'),

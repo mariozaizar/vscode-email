@@ -179,9 +179,7 @@ export class EmailWorkspaceSymbolProvider implements vscode.WorkspaceSymbolProvi
 
       for (const entry of entries) {
         const matchesQuery =
-          normalizedQuery === '' ||
-          entry.messageId.toLowerCase().includes(normalizedQuery) ||
-          (entry.subject !== null && entry.subject.toLowerCase().includes(normalizedQuery));
+          normalizedQuery === '' || entry.messageId.toLowerCase().includes(normalizedQuery);
 
         if (!matchesQuery) {
           continue;
@@ -192,7 +190,7 @@ export class EmailWorkspaceSymbolProvider implements vscode.WorkspaceSymbolProvi
           new vscode.SymbolInformation(
             `<${entry.messageId}>`,
             vscode.SymbolKind.Key,
-            entry.subject ? truncateDetail(entry.subject, 60) : 'Message-ID',
+            'Message-ID',
             location
           )
         );

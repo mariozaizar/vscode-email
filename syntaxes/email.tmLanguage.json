@@ -407,6 +407,42 @@
           ]
         },
         {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:message/delivery-status))|((?i:message/delivery-status)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=From[ \\t]+\\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \\t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[ \\t]+)",
+              "contentName": "meta.region.body.email meta.delivery-status.eml",
+              "patterns": [
+                {
+                  "include": "#body-delivery-status-items"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
           "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:message/[\\w-]+))|((?i:message/[\\w-]+)))\\b",
           "beginCaptures": {
             "1": {
@@ -1344,6 +1380,42 @@
               "patterns": [
                 {
                   "include": "#embedded-rfc822"
+                }
+              ]
+            },
+            {
+              "include": "#headers"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Content-Type))(:)[ \\t]*(?:((?![^\\n]*\\b(?i:name)\\*?=)(?i:message/delivery-status))|((?i:message/delivery-status)))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.block.header.eml meta.mapping.key.header.eml keyword.other.eml"
+            },
+            "2": {
+              "name": "meta.block.header.eml punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "meta.block.header.eml meta.symbol.part.eml entity.name.enum.eml"
+            },
+            "4": {
+              "name": "meta.block.header.eml meta.symbol.attachment.eml entity.name.enum.eml"
+            }
+          },
+          "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+          "patterns": [
+            {
+              "include": "#content-type-header-rest"
+            },
+            {
+              "begin": "^[ \\t]*\\n",
+              "end": "^(?=--['()+_,./:=?-]*[a-zA-Z0-9][a-zA-Z0-9'()+_,./:=?-]*(?:--)?[ \\t]*$)",
+              "contentName": "meta.region.body.email meta.delivery-status.eml",
+              "patterns": [
+                {
+                  "include": "#body-delivery-status-items"
                 }
               ]
             },
@@ -3067,6 +3139,191 @@
               "name": "punctuation.definition.string.end.eml"
             }
           }
+        }
+      ]
+    },
+    "body-delivery-status-items": {
+      "patterns": [
+        {
+          "begin": "^((?i:Action))(:)[ \\t]*((?i:failed|delayed|delivered|relayed|expanded))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.mapping.key.header.eml keyword.other.dsn.eml"
+            },
+            "2": {
+              "name": "punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "constant.language.dsn.action.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Status))(:)[ \\t]*([245]\\.\\d{1,3}\\.\\d{1,3})\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.mapping.key.header.eml keyword.other.dsn.eml"
+            },
+            "2": {
+              "name": "punctuation.separator.mapping.key-value.eml"
+            },
+            "3": {
+              "name": "constant.numeric.status-code.dsn.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Diagnostic-Code))(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.mapping.key.header.eml keyword.other.dsn.eml"
+            },
+            "2": {
+              "name": "punctuation.separator.mapping.key-value.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#dsn-diagnostic-value"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:(?:Reporting|Received-From|Remote)-MTA|(?:Original|Final)-Recipient|DSN-Gateway))(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.mapping.key.header.eml keyword.other.dsn.eml"
+            },
+            "2": {
+              "name": "punctuation.separator.mapping.key-value.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#dsn-typed-header-value"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:Arrival-Date|Last-Attempt-Date|Will-Retry-Until|Original-Envelope-Id|Final-Log-ID))(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.mapping.key.header.eml keyword.other.dsn.eml"
+            },
+            "2": {
+              "name": "punctuation.separator.mapping.key-value.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#header-value-items"
+            }
+          ]
+        },
+        {
+          "begin": "^((?i:x-[a-z0-9-]+))\\b(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "meta.mapping.key.header.eml entity.other.attribute-name.header.eml"
+            },
+            "2": {
+              "name": "punctuation.separator.mapping.key-value.eml"
+            }
+          },
+          "end": "^(?=\\S|$)",
+          "contentName": "meta.mapping.value.header.eml",
+          "patterns": [
+            {
+              "include": "#dsn-typed-header-value"
+            }
+          ]
+        },
+        {
+          "include": "#headers"
+        }
+      ]
+    },
+    "dsn-typed-header-value": {
+      "patterns": [
+        {
+          "match": "(?i:\\b(dns|rfc822|smtp|x-[a-z0-9-]+))(;)",
+          "captures": {
+            "1": {
+              "name": "storage.type.dsn.eml"
+            },
+            "2": {
+              "name": "punctuation.separator.dsn.eml"
+            }
+          }
+        },
+        {
+          "include": "#header-comment"
+        },
+        {
+          "include": "#common"
+        }
+      ]
+    },
+    "dsn-diagnostic-value": {
+      "patterns": [
+        {
+          "match": "(?i:\\b(smtp|x-[a-z0-9-]+))(;)",
+          "captures": {
+            "1": {
+              "name": "storage.type.dsn.eml"
+            },
+            "2": {
+              "name": "punctuation.separator.dsn.eml"
+            }
+          }
+        },
+        {
+          "match": "\\b([245]\\d{2})(-)([245]\\.\\d{1,3}\\.\\d{1,3})\\b",
+          "captures": {
+            "1": {
+              "name": "constant.numeric.smtp-code.dsn.eml"
+            },
+            "2": {
+              "name": "punctuation.separator.dsn.eml"
+            },
+            "3": {
+              "name": "constant.numeric.status-code.dsn.eml"
+            }
+          }
+        },
+        {
+          "match": "\\b([245]\\.\\d{1,3}\\.\\d{1,3})\\b",
+          "name": "constant.numeric.status-code.dsn.eml"
+        },
+        {
+          "match": "(?<=^|[\\s;])([245]\\d{2})(?=\\s|$)",
+          "name": "constant.numeric.smtp-code.dsn.eml"
+        },
+        {
+          "include": "#header-comment"
+        },
+        {
+          "include": "#common"
         }
       ]
     }

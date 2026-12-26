@@ -48,7 +48,8 @@ export function toggleHeaderCommentOnLine(lineText: string): string {
  */
 export function toggleHeaderCommentSelection(selectedText: string): string {
   const leading = /^\s*/.exec(selectedText)?.[0] ?? '';
-  const trailing = /\s*$/.exec(selectedText)?.[0] ?? '';
-  const core = selectedText.slice(leading.length, selectedText.length - trailing.length);
+  const rest = selectedText.slice(leading.length);
+  const trailing = /\s*$/.exec(rest)?.[0] ?? '';
+  const core = rest.slice(0, rest.length - trailing.length);
   return `${leading}${unwrapOrWrapParens(core)}${trailing}`;
 }
