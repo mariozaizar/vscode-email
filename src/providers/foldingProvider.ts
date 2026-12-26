@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { computeEmailFoldingRanges, parseEmailDocument } from '../emailParser.js';
+import { computeEmailFoldingRanges, parseEmailDocument } from 'email-language-server';
 
 /**
  * Provides code folding for header blocks, MIME multipart sections, Base64

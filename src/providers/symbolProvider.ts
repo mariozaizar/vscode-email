@@ -4,7 +4,7 @@ import {
   parseEmailDocument,
   type EmailMessage,
   type MimePart,
-} from '../emailParser.js';
+} from 'email-language-server';
 
 const MAX_WORKSPACE_FILES = 500;
 const MAX_SCAN_BYTES = 262_144; // 256 KB cap for non-MBOX single-message files

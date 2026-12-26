@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-25
+
+### Added
+- **RFC 2047 Encoded-Word Hover Previews**: Hovering over `=?charset?B/Q?...?=` encoded-word runs now displays the decoded Unicode text along with charset and encoding metadata (`email.hover.enabled`).
+- **Base64 Image Dimensions & Size Formatting**: Base64 image hovers now display PNG, JPEG, and GIF pixel dimensions (`width×height px`) and human-readable byte sizes (`KB`/`MB`).
+
+### Changed
+- **Shared Core Engine (`email-language-server@0.2.0`)**: Replaced the duplicated TypeScript core modules (`emailParser.ts`, `emailTransforms.ts`, `anonymizer.ts`, `deliveryReport.ts`, `hoverHelpers.ts`, and `previewHtml.ts`, plus `formatRfc5322Date`) with the bundled ESM library from [`mariozaizar/email-language-server`](https://github.com/mariozaizar/email-language-server), keeping zero runtime dependencies in the packaged `.vsix` while preserving native VS Code Webview, Save dialog, untitled report buffer, and multi-cursor UX.
+- Inherited stricter linear-time ReDoS-safe email address and forwarded-header regular expressions from `email-language-server`.
+
 ## [1.0.3] - 2026-12-23
 
 ### Added
@@ -125,7 +135,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation and community policies: `README.md`, `FEATURES.md`, `TODO.md`, `INSTALL.md`, `CONTRIBUTING.md`, `RELEASE.md`, `AGENTS.md`, `ACCESSIBILITY.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `LICENSE.md`.
 - Synced 32 verified email test fixtures from `mariozaizar/emails@v1.2.0` into `tests/fixtures/emails/` via `scripts/sync_fixtures.sh`.
 
-[Unreleased]: https://github.com/mariozaizar/vscode-email/compare/v1.0.3...HEAD
+[Unreleased]: https://github.com/mariozaizar/vscode-email/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/mariozaizar/vscode-email/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/mariozaizar/vscode-email/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/mariozaizar/vscode-email/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/mariozaizar/vscode-email/compare/v1.0.0...v1.0.1

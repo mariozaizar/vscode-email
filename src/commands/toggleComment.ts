@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
+import { isLineInHeaderBlock, parseEmailDocument } from 'email-language-server';
 import { toggleHeaderCommentOnLine, toggleHeaderCommentSelection } from '../commentToggle.js';
-import { isLineInHeaderBlock, parseEmailDocument } from '../emailParser.js';
 
 /**
  * Context-aware comment toggling for Email documents:

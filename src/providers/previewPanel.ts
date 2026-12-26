@@ -1,6 +1,6 @@
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import { buildEmailPreviewWebviewHtml } from '../previewHtml.js';
+import { buildEmailPreviewWebviewHtml } from 'email-language-server';
 
 /**
  * Manages a live-updating side-by-side Webview panel that safely renders
@@ -99,6 +99,9 @@ export class EmailPreviewPanel {
     this.panel.webview.html = buildEmailPreviewWebviewHtml(this.activeDocument.getText(), {
       allowRemoteImages,
       title: fileName,
+      settingName: 'email.preview.allowRemoteImages',
+      constrainWidth: false,
+      codeFontFamily: 'var(--vscode-editor-font-family, monospace)',
     });
   }
 

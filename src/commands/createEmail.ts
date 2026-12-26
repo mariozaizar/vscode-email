@@ -1,44 +1,13 @@
 import * as path from 'node:path';
 import * as vscode from 'vscode';
+import { formatRfc5322Date } from 'email-language-server';
+
+export { formatRfc5322Date };
 
 export interface EmailTemplateDefinition {
   command: string;
   defaultFileName: string;
   buildBody: (dateHeader: string, messageId: string) => string[];
-}
-
-const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
-const MONTHS = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-] as const;
-
-function pad2(n: number): string {
-  return String(n).padStart(2, '0');
-}
-
-/**
- * Format a Date as an RFC 5322 UTC timestamp (e.g. "Thu, 10 Dec 2026 05:52:02 +0000").
- */
-export function formatRfc5322Date(date: Date = new Date()): string {
-  const dayName = DAYS[date.getUTCDay()];
-  const day = pad2(date.getUTCDate());
-  const month = MONTHS[date.getUTCMonth()];
-  const year = date.getUTCFullYear();
-  const hours = pad2(date.getUTCHours());
-  const minutes = pad2(date.getUTCMinutes());
-  const seconds = pad2(date.getUTCSeconds());
-  return `${dayName}, ${day} ${month} ${year} ${hours}:${minutes}:${seconds} +0000`;
 }
 
 export const EMAIL_TEMPLATE_COMMANDS: readonly EmailTemplateDefinition[] = [

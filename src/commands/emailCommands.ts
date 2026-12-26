@@ -1,16 +1,17 @@
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import { anonymizeEmailDocument, AnonymizerState } from '../anonymizer.js';
-import { generateDeliveryReportMarkdown } from '../deliveryReport.js';
 import {
+  anonymizeEmailDocument,
+  AnonymizerState,
   decodeBase64Text,
   decodeEncodedWords,
   decodeQuotedPrintableText,
   encodeBase64Text,
   encodeQuotedPrintableText,
   extractAttachmentFromDocument,
+  generateDeliveryReportMarkdown,
   getCharsetAtLine,
-} from '../emailTransforms.js';
+} from 'email-language-server';
 
 const BASE64_LINE_RE = /^[A-Za-z0-9+/]+={0,2}$/;
 
