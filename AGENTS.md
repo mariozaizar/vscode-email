@@ -38,6 +38,7 @@ This document provides operational context, technical constraints, verification 
 
 ## 3. Pull Request & Contribution Rules
 
+- **AI Contribution Policy**: All AI-assisted contributions must follow [AI_POLICY.md](AI_POLICY.md) (human accountability, local verification, human communication, and no unattended bot submissions).
 - **Branch Protection & Direct Pushes**: AI agents must **never** push commits directly to the default branch (`main`). All work must be developed on a dedicated feature or topic branch and submitted via a Pull Request.
 - **No Auto-Push / No Auto-PR Edits**: Always ask for explicit maintainer confirmation before pushing to an existing PR branch or modifying an existing PR's title or description.
 - **No Self-Merging**: AI agents must **never** merge Pull Requests into `main`. PR reviews, approvals, and merging are strictly reserved for human maintainers.
