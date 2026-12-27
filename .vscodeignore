@@ -18,6 +18,7 @@ tsconfig.json
 **/*.ts
 ACCESSIBILITY.md
 AGENTS.md
+AI_POLICY.md
 CODE_OF_CONDUCT.md
 CONTRIBUTING.md
 FEATURES.md
