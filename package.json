@@ -366,6 +366,6 @@
     "vscode-textmate": "^9.4.1"
   },
   "overrides": {
-    "minimatch": "^11.0.12"
+    "minimatch": "^11.0.31"
   }
 }
