@@ -361,7 +361,7 @@
     "email-language-server": "https://github.com/mariozaizar/email-language-server/releases/download/v0.4.1/email-language-server-0.4.1.tgz",
     "esbuild": "^0.28.2",
     "ovsx": "^1.5.0",
-    "typescript": "^5.7.0",
+    "typescript": "^7.1.2",
     "vscode-oniguruma": "^2.0.1",
     "vscode-textmate": "^9.4.1"
   },
