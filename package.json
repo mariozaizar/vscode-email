@@ -355,7 +355,7 @@
     "publish:openvsx": "ovsx publish"
   },
   "devDependencies": {
-    "@types/node": "^20.17.0",
+    "@types/node": "^26.6.12",
     "@types/vscode": "^1.85.0",
     "@vscode/vsce": "^4.1.1",
     "email-language-server": "https://github.com/mariozaizar/email-language-server/releases/download/v0.4.1/email-language-server-0.4.1.tgz",
