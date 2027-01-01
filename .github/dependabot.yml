@@ -20,3 +20,6 @@ updates:
     commit-message:
       prefix: "chore"
       include: "scope"
+    ignore:
+      # Keep @types/vscode pinned to engines.vscode (^1.85.0) for vsce packaging and Open VSX fork compatibility.
+      - dependency-name: "@types/vscode"
